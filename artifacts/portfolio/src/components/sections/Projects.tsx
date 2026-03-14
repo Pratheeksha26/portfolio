@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Section } from "@/components/ui/Section";
 import { Badge } from "@/components/ui/Badge";
-import { ExternalLink, Github, Layers } from "lucide-react";
+import { Github, Layers } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 export function Projects() {
@@ -137,11 +137,6 @@ export function Projects() {
                       <Github size={16} /> View Code
                     </Button>
                   </a>
-                  {project.highlight && (
-                    <Button variant="secondary" size="sm" className="w-full gap-2 bg-white text-secondary hover:bg-white/90">
-                      <ExternalLink size={16} /> Live Demo
-                    </Button>
-                  )}
                 </div>
               </div>
             </div>

@@ -21,7 +21,7 @@ export function Section({ id, title, subtitle, children, className, ...props }: 
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.5 }}
-                className="text-3xl md:text-5xl font-display font-bold text-foreground mb-4"
+                className="text-3xl md:text-5xl font-display font-bold text-current mb-4"
               >
                 {title}
               </motion.h2>
@@ -32,7 +32,7 @@ export function Section({ id, title, subtitle, children, className, ...props }: 
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.5, delay: 0.1 }}
-                className="text-lg text-muted-foreground max-w-2xl"
+                className="text-lg text-current opacity-70 max-w-2xl"
               >
                 {subtitle}
               </motion.p>
