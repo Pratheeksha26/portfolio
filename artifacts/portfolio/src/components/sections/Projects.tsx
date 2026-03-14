@@ -19,7 +19,7 @@ export function Projects() {
       ],
       tech: ["Pinecone", "Ollama (phi3, mistral, llama3)", "Gradio", "LLMs"],
       highlight: true,
-      github: "https://github.com/Pratheeksha26"
+      github: "https://github.com/Pratheeksha26/passion-project-doc-analysis-using-llms"
     },
     {
       title: "Phoenix Aesthetics",
@@ -34,7 +34,7 @@ export function Projects() {
       ],
       tech: ["Python", "Gemini API", "SERP API", "HTML/CSS/JS"],
       highlight: true,
-      github: "https://github.com/Pratheeksha26"
+      github: "https://github.com/Pratheeksha26/Phoenix-Aesthetic"
     },
     {
       title: "Sentiment Analysis of E-Commerce Reviews",
@@ -48,7 +48,7 @@ export function Projects() {
       ],
       tech: ["Naive Bayes", "Logistic Regression", "Random Forest", "SVM"],
       highlight: false,
-      github: "https://github.com/Pratheeksha26/TechnoHacks_EduTech_Internship"
+      github: "https://github.com/Pratheeksha26/Sentiment_Analysis"
     },
     {
       title: "Movie Recommendation System",
