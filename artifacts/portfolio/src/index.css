@@ -34,57 +34,56 @@
 }
 
 :root {
-  /* Elegant off-white/light gray background */
-  --background: 210 33% 99%;
-  /* Dark Navy for primary text */
-  --foreground: 224 55% 16%;
+  /* Slate & Pearl Background */
+  --background: 240 10% 98%;
+  --foreground: 220 20% 15%;
   
-  /* Rich Teal */
-  --primary: 181 65% 33%;
+  /* Rich Indigo / Violet Accent */
+  --primary: 255 75% 55%;
   --primary-foreground: 0 0% 100%;
   
-  /* Deep Navy */
-  --secondary: 224 60% 12%;
-  --secondary-foreground: 0 0% 100%;
+  /* Deep Charcoal Slate */
+  --secondary: 225 25% 15%;
+  --secondary-foreground: 240 10% 98%;
   
-  /* Soft Teal Accent */
-  --accent: 181 40% 90%;
-  --accent-foreground: 181 65% 30%;
+  /* Soft Indigo Muted Accent */
+  --accent: 255 70% 95%;
+  --accent-foreground: 255 75% 40%;
   
-  /* Muted grays with a hint of blue */
-  --muted: 214 32% 94%;
-  --muted-foreground: 215 25% 40%;
+  /* Soft grays with a hint of slate */
+  --muted: 240 10% 94%;
+  --muted-foreground: 225 15% 45%;
   
-  /* Pure white cards */
+  /* Pure white cards with slate hint */
   --card: 0 0% 100%;
-  --card-foreground: 224 55% 16%;
+  --card-foreground: 220 20% 15%;
   
   /* Soft borders */
-  --border: 214 32% 90%;
-  --ring: 181 65% 33%;
+  --border: 240 10% 88%;
+  --ring: 255 75% 55%;
 }
 
 .dark {
-  --background: 224 60% 8%;
-  --foreground: 210 33% 99%;
+  --background: 225 25% 8%;
+  --foreground: 240 10% 95%;
   
-  --primary: 181 60% 45%;
-  --primary-foreground: 224 60% 8%;
+  --primary: 255 80% 65%;
+  --primary-foreground: 225 25% 8%;
   
-  --secondary: 224 40% 16%;
-  --secondary-foreground: 0 0% 100%;
+  --secondary: 225 25% 15%;
+  --secondary-foreground: 240 10% 95%;
   
-  --accent: 181 40% 16%;
-  --accent-foreground: 181 60% 80%;
+  --accent: 255 40% 15%;
+  --accent-foreground: 255 80% 80%;
   
-  --muted: 215 25% 16%;
-  --muted-foreground: 214 32% 70%;
+  --muted: 225 20% 15%;
+  --muted-foreground: 225 15% 65%;
   
-  --card: 224 50% 10%;
-  --card-foreground: 210 33% 99%;
+  --card: 225 25% 10%;
+  --card-foreground: 240 10% 95%;
   
-  --border: 215 25% 20%;
-  --ring: 181 60% 45%;
+  --border: 225 20% 20%;
+  --ring: 255 80% 65%;
 }
 
 @layer base {
@@ -99,13 +98,13 @@
 
   /* Custom scrollbar */
   ::-webkit-scrollbar {
-    width: 10px;
+    width: 8px;
   }
   ::-webkit-scrollbar-track {
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-muted-foreground/30 rounded-full border-2 border-background;
+    @apply bg-muted-foreground/30 rounded-full border border-background;
   }
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-muted-foreground/50;
@@ -114,13 +113,36 @@
 
 /* Glassmorphism utilities */
 .glass {
-  @apply bg-background/80 backdrop-blur-md border border-border/50;
+  @apply bg-background/60 backdrop-blur-xl border border-white/20 shadow-[0_8px_30px_rgb(0,0,0,0.04)];
 }
 .glass-card {
-  @apply bg-card/60 backdrop-blur-sm border border-border/50 shadow-lg shadow-black/5;
+  @apply bg-white/70 backdrop-blur-md border border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.04)];
+}
+.dark .glass-card {
+  @apply bg-card/60 backdrop-blur-md border border-white/5 shadow-2xl;
 }
 
 /* Gradient text */
 .text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-500 to-indigo-500;
+}
+
+/* Animated gradient background */
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
 }

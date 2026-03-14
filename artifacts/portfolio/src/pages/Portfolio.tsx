@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
@@ -22,8 +21,6 @@ export default function Portfolio() {
 
   return (
     <div className="min-h-screen bg-background font-sans selection:bg-primary/30 selection:text-foreground">
-      <Navbar />
-      
       <main>
         <Hero />
         <About />
