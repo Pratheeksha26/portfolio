@@ -62,17 +62,23 @@ export function Hackathons() {
               </div>
               
               <div className="bg-black/10 rounded-xl p-5 border border-white/5">
-                <h4 className="font-bold text-lg mb-2">2026 Edition</h4>
-                <p className="text-sm text-primary-foreground/80 leading-relaxed mb-4">
-                  Returned to compete in the 32-hour hackathon again, building <strong>Ciphera</strong> — an innovative solution developed under pressure as part of a collaborative team.
+                <h4 className="font-bold text-lg mb-1">2026 Edition</h4>
+                <p className="text-xs text-primary-foreground/60 mb-3 font-medium">Team: CIPHERA &nbsp;·&nbsp; Problem ID: CS01SW</p>
+                <p className="text-sm text-primary-foreground/80 leading-relaxed mb-3">
+                  Built <strong>Food Connect</strong> — a digital platform connecting surplus food donors (restaurants, individuals) with NGOs for real-time redistribution and food waste reduction.
                 </p>
+                <ul className="text-xs text-primary-foreground/70 space-y-1.5 mb-4 ml-1">
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-white/50 shrink-0" /> Role-based dashboards for donors, NGOs & volunteers</li>
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-white/50 shrink-0" /> Real-time food listing & instant NGO matching</li>
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-white/50 shrink-0" /> Full-stack: React.js, Node.js, Express, MongoDB</li>
+                </ul>
                 <a
                   href="https://github.com/Parvathi2008/ciphera-CS01SW-"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 text-xs font-semibold bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-full transition-colors border border-white/10"
                 >
-                  <Github size={14} /> View Ciphera on GitHub
+                  <Github size={14} /> View Food Connect on GitHub
                 </a>
               </div>
             </div>
