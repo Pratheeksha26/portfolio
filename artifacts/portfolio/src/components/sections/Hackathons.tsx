@@ -100,22 +100,34 @@ export function Hackathons() {
           <div className="relative z-10">
             <div className="inline-flex items-center gap-2 bg-primary/40 text-white px-4 py-1.5 rounded-full text-sm font-bold mb-6 border border-primary/50 shadow-lg">
               <MapPin size={16} className="text-red-400" />
-              National Finalist
+              Round 2 — Bangalore
             </div>
             
-            <h3 className="text-3xl font-display font-bold mb-2">MSME Hackathon</h3>
-            <p className="text-white/70 font-medium mb-6">Government of India Initiative</p>
+            <h3 className="text-3xl font-display font-bold mb-2">MSME Idea Hackathon</h3>
+            <p className="text-white/70 font-medium mb-6">Ministry of Micro, Small & Medium Enterprises, Govt. of India</p>
             
-            <div className="bg-white/5 rounded-2xl p-6 border border-white/10 mt-8">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center shrink-0 shadow-lg shadow-primary/20">
-                  <Trophy size={20} className="text-white" />
+            <div className="bg-white/5 rounded-2xl p-6 border border-white/10 mt-4">
+              <p className="text-white/80 leading-relaxed text-sm mb-4">
+                A nationwide hackathon launched under the <strong>MSME Innovative Scheme — Incubation Component</strong>, inviting innovators to solve real-world challenges faced by small and medium enterprises across India.
+              </p>
+              <div className="space-y-3">
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-full bg-primary/60 flex items-center justify-center shrink-0 mt-0.5">
+                    <Trophy size={14} className="text-white" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-sm">Round 1 — Cleared</p>
+                    <p className="text-white/60 text-xs">Qualified through the initial screening round</p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="text-xl font-bold mb-2">Bangalore Finals</h4>
-                  <p className="text-white/80 leading-relaxed">
-                    Successfully cleared preliminary rounds to qualify for the national-level final round held in Bangalore. Competed alongside top teams addressing critical challenges faced by Micro, Small, and Medium Enterprises.
-                  </p>
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <MapPin size={14} className="text-white" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-sm">Round 2 — Bangalore</p>
+                    <p className="text-white/60 text-xs">Competed at the national level in Bangalore</p>
+                  </div>
                 </div>
               </div>
             </div>
