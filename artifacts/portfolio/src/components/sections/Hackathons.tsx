@@ -42,9 +42,15 @@ export function Hackathons() {
                   <Star size={18} className="text-yellow-400" fill="currentColor" /> 
                   2025 Edition
                 </h4>
-                <p className="text-sm text-primary-foreground/80 leading-relaxed mb-4">
-                  Participated in this rigorous 32-hour hackathon and secured a Top 5 finish with a Consolation Prize. Developed <strong>Salus</strong>, an innovative project built under pressure within the hackathon timeframe.
+                <p className="text-sm text-primary-foreground/80 leading-relaxed mb-3">
+                  Secured a Top 5 finish with a Consolation Prize. Developed <strong>Salus</strong> — a healthcare accessibility web app and Chrome extension designed to bring healthcare closer to remote and rural communities.
                 </p>
+                <ul className="text-xs text-primary-foreground/70 space-y-1.5 mb-4 ml-1">
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-yellow-400 shrink-0" /> AI Chatbot for health guidance</li>
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-yellow-400 shrink-0" /> Live navigation to nearest hospital</li>
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-yellow-400 shrink-0" /> Body pain guide (web + Chrome extension)</li>
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-yellow-400 shrink-0" /> Empowering rural communities with health knowledge</li>
+                </ul>
                 <a
                   href="https://github.com/Pratheeksha26/Salus"
                   target="_blank"
