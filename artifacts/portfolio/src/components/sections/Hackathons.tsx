@@ -63,9 +63,17 @@ export function Hackathons() {
               
               <div className="bg-black/10 rounded-xl p-5 border border-white/5">
                 <h4 className="font-bold text-lg mb-2">2026 Edition</h4>
-                <p className="text-sm text-primary-foreground/80 leading-relaxed">
-                  Returned to compete in the ongoing year's edition, continuing to build innovative solutions under pressure.
+                <p className="text-sm text-primary-foreground/80 leading-relaxed mb-4">
+                  Returned to compete in the 32-hour hackathon again, building <strong>Ciphera</strong> — an innovative solution developed under pressure as part of a collaborative team.
                 </p>
+                <a
+                  href="https://github.com/Parvathi2008/ciphera-CS01SW-"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 text-xs font-semibold bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-full transition-colors border border-white/10"
+                >
+                  <Github size={14} /> View Ciphera on GitHub
+                </a>
               </div>
             </div>
           </div>
