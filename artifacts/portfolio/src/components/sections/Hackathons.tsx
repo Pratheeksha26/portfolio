@@ -1,0 +1,100 @@
+import { motion } from "framer-motion";
+import { Section } from "@/components/ui/Section";
+import { Trophy, Star, Medal, MapPin } from "lucide-react";
+
+export function Hackathons() {
+  return (
+    <Section id="hackathons" className="bg-primary text-primary-foreground relative overflow-hidden" title="Hackathon Achievements">
+      {/* Background patterns */}
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-white/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-secondary/50 to-transparent" />
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
+        
+        {/* Codesprint Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 lg:p-10 relative overflow-hidden group hover:bg-white/15 transition-all"
+        >
+          <div className="absolute -right-6 -top-6 text-white/5 transform rotate-12 group-hover:scale-110 transition-transform duration-500">
+            <Trophy size={160} />
+          </div>
+          
+          <div className="relative z-10">
+            <div className="inline-flex items-center gap-2 bg-secondary/80 text-white px-4 py-1.5 rounded-full text-sm font-bold mb-6 border border-white/10 shadow-lg">
+              <Medal size={16} className="text-yellow-400" />
+              Consolation Prize (Top 5)
+            </div>
+            
+            <h3 className="text-3xl font-display font-bold mb-2">CodeSprint Hackathon</h3>
+            <p className="text-primary-foreground/80 font-medium mb-6 flex items-center gap-2">
+              <MapPin size={16} /> St. Aloysius Deemed to be University
+            </p>
+            
+            <div className="space-y-6">
+              <div className="bg-black/20 rounded-xl p-5">
+                <h4 className="font-bold text-lg mb-2 flex items-center gap-2">
+                  <Star size={18} className="text-yellow-400" fill="currentColor" /> 
+                  2025 Edition
+                </h4>
+                <p className="text-sm text-primary-foreground/80 leading-relaxed">
+                  Participated in this rigorous 32-hour hackathon and secured a Top 5 finish. Developed <strong>Phoenix Aesthetics</strong>, a personalized AI fashion and skincare platform utilizing Gemini API and web scraping techniques.
+                </p>
+              </div>
+              
+              <div className="bg-black/10 rounded-xl p-5 border border-white/5">
+                <h4 className="font-bold text-lg mb-2">2026 Edition</h4>
+                <p className="text-sm text-primary-foreground/80 leading-relaxed">
+                  Returned to compete in the ongoing year's edition, continuing to build innovative solutions under pressure.
+                </p>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* MSME Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="bg-secondary/80 backdrop-blur-md border border-white/10 rounded-3xl p-8 lg:p-10 relative overflow-hidden group hover:bg-secondary transition-all"
+        >
+          <div className="absolute -right-6 -bottom-6 text-white/5 transform -rotate-12 group-hover:scale-110 transition-transform duration-500">
+            <Star size={160} />
+          </div>
+          
+          <div className="relative z-10">
+            <div className="inline-flex items-center gap-2 bg-primary/40 text-white px-4 py-1.5 rounded-full text-sm font-bold mb-6 border border-primary/50 shadow-lg">
+              <MapPin size={16} className="text-red-400" />
+              National Finalist
+            </div>
+            
+            <h3 className="text-3xl font-display font-bold mb-2">MSME Hackathon</h3>
+            <p className="text-white/70 font-medium mb-6">Government of India Initiative</p>
+            
+            <div className="bg-white/5 rounded-2xl p-6 border border-white/10 mt-8">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center shrink-0 shadow-lg shadow-primary/20">
+                  <Trophy size={20} className="text-white" />
+                </div>
+                <div>
+                  <h4 className="text-xl font-bold mb-2">Bangalore Finals</h4>
+                  <p className="text-white/80 leading-relaxed">
+                    Successfully cleared preliminary rounds to qualify for the national-level final round held in Bangalore. Competed alongside top teams addressing critical challenges faced by Micro, Small, and Medium Enterprises.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+      </div>
+    </Section>
+  );
+}

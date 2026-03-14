@@ -1,0 +1,13 @@
+packages:
+  "framer-motion": "For smooth page transitions and scroll animations"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility for merging Tailwind classes"
+
+images:
+  - path: "artifacts/portfolio/public/images/hero-bg.png"
+    description: "Abstract minimal geometric background with soft gradients of dark navy blue and elegant teal, very professional, modern tech corporate vibe, clean white space at the center"
+    aspect_ratio: "16:9"
+
+notes:
+  - This is a static, single-page portfolio app. No backend APIs are needed.
+  - All data is handled statically within the components.
