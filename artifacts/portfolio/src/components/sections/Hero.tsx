@@ -49,7 +49,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-            className="text-2xl md:text-4xl font-semibold text-secondary/80 dark:text-secondary-foreground/80 mb-8"
+            className="text-2xl md:text-4xl font-semibold text-foreground mb-8"
           >
             Data Analyst <span className="text-primary font-bold px-1">&</span> MCA Student
           </motion.h2>
