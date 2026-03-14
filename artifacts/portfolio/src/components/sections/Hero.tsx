@@ -94,8 +94,7 @@ export function Hero() {
             <a href="mailto:pratheeksha632@gmail.com" className="w-12 h-12 rounded-full bg-card shadow-sm flex items-center justify-center text-foreground hover:text-primary hover:scale-110 hover:shadow-md transition-all border border-border">
               <Mail size={20} />
             </a>
-            {/* Added github as placeholder since most devs have one, leads nowhere for now */}
-            <a href="#" className="w-12 h-12 rounded-full bg-card shadow-sm flex items-center justify-center text-foreground hover:text-primary hover:scale-110 hover:shadow-md transition-all border border-border">
+            <a href="https://github.com/Pratheeksha26" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-card shadow-sm flex items-center justify-center text-foreground hover:text-primary hover:scale-110 hover:shadow-md transition-all border border-border">
               <Github size={20} />
             </a>
           </motion.div>

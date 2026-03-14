@@ -18,7 +18,8 @@ export function Projects() {
         "Natural language to SQL"
       ],
       tech: ["Pinecone", "Ollama (phi3, mistral, llama3)", "Gradio", "LLMs"],
-      highlight: true
+      highlight: true,
+      github: "https://github.com/Pratheeksha26"
     },
     {
       title: "Phoenix Aesthetics",
@@ -32,7 +33,8 @@ export function Projects() {
         "Web scraping for product search"
       ],
       tech: ["Python", "Gemini API", "SERP API", "HTML/CSS/JS"],
-      highlight: true
+      highlight: true,
+      github: "https://github.com/Pratheeksha26"
     },
     {
       title: "Sentiment Analysis of E-Commerce Reviews",
@@ -45,7 +47,8 @@ export function Projects() {
         "Achieved 91% accuracy"
       ],
       tech: ["Naive Bayes", "Logistic Regression", "Random Forest", "SVM"],
-      highlight: false
+      highlight: false,
+      github: "https://github.com/Pratheeksha26/TechnoHacks_EduTech_Internship"
     },
     {
       title: "Movie Recommendation System",
@@ -58,7 +61,8 @@ export function Projects() {
         "Achieved 93% accuracy metric"
       ],
       tech: ["TF-IDF", "Cosine Similarity", "Python", "Pandas"],
-      highlight: false
+      highlight: false,
+      github: "https://github.com/Pratheeksha26/Ybi_foundation_project"
     }
   ];
 
@@ -128,9 +132,11 @@ export function Projects() {
                 </div>
                 
                 <div className="flex gap-4">
-                  <Button variant={project.highlight ? "default" : "outline"} size="sm" className="w-full gap-2">
-                    <Github size={16} /> View Code
-                  </Button>
+                  <a href={project.github} target="_blank" rel="noreferrer" className="w-full">
+                    <Button variant={project.highlight ? "default" : "outline"} size="sm" className="w-full gap-2">
+                      <Github size={16} /> View Code
+                    </Button>
+                  </a>
                   {project.highlight && (
                     <Button variant="secondary" size="sm" className="w-full gap-2 bg-white text-secondary hover:bg-white/90">
                       <ExternalLink size={16} /> Live Demo

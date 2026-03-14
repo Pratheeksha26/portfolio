@@ -1,4 +1,4 @@
-import { Linkedin, Mail, Phone, Heart } from "lucide-react";
+import { Linkedin, Mail, Phone, Heart, Github } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 export function Footer() {
@@ -50,6 +50,14 @@ export function Footer() {
                 className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:-translate-y-1 transition-all"
               >
                 <Linkedin size={20} />
+              </a>
+              <a 
+                href="https://github.com/Pratheeksha26" 
+                target="_blank" 
+                rel="noreferrer"
+                className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:-translate-y-1 transition-all"
+              >
+                <Github size={20} />
               </a>
             </div>
             <div className="mt-6">
