@@ -23,9 +23,9 @@ export function Projects() {
     },
     {
       title: "Phoenix Aesthetics",
-      type: "Hackathon Project",
-      date: "Codesprint 2025",
-      desc: "Personalized fashion and skincare recommendation platform using AI. Won Consolation Prize (Top 5).",
+      type: "Academic Project",
+      date: "2025",
+      desc: "Personalized fashion and skincare recommendation platform using AI with dual chatbots for fashion and skincare advice.",
       features: [
         "Dual AI Chatbots (Fashion & Skincare)",
         "Outfit suggestions based on body type",

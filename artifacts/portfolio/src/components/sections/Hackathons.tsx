@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Section } from "@/components/ui/Section";
-import { Trophy, Star, Medal, MapPin } from "lucide-react";
+import { Trophy, Star, Medal, MapPin, Github } from "lucide-react";
 
 export function Hackathons() {
   return (
@@ -42,9 +42,17 @@ export function Hackathons() {
                   <Star size={18} className="text-yellow-400" fill="currentColor" /> 
                   2025 Edition
                 </h4>
-                <p className="text-sm text-primary-foreground/80 leading-relaxed">
-                  Participated in this rigorous 32-hour hackathon and secured a Top 5 finish. Developed <strong>Phoenix Aesthetics</strong>, a personalized AI fashion and skincare platform utilizing Gemini API and web scraping techniques.
+                <p className="text-sm text-primary-foreground/80 leading-relaxed mb-4">
+                  Participated in this rigorous 32-hour hackathon and secured a Top 5 finish with a Consolation Prize. Developed <strong>Salus</strong>, an innovative project built under pressure within the hackathon timeframe.
                 </p>
+                <a
+                  href="https://github.com/Pratheeksha26/Salus"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 text-xs font-semibold bg-white/15 hover:bg-white/25 text-white px-4 py-2 rounded-full transition-colors border border-white/20"
+                >
+                  <Github size={14} /> View Salus on GitHub
+                </a>
               </div>
               
               <div className="bg-black/10 rounded-xl p-5 border border-white/5">
