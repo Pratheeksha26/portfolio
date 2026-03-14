@@ -107,9 +107,13 @@ export function Hackathons() {
             <p className="text-white/70 font-medium mb-6">Ministry of Micro, Small & Medium Enterprises, Govt. of India</p>
             
             <div className="bg-white/5 rounded-2xl p-6 border border-white/10 mt-4">
-              <p className="text-white/80 leading-relaxed text-sm mb-4">
-                A nationwide hackathon launched under the <strong>MSME Innovative Scheme — Incubation Component</strong>, inviting innovators to solve real-world challenges faced by small and medium enterprises across India.
+              <p className="text-white/80 leading-relaxed text-sm mb-3">
+                A nationwide hackathon launched under the <strong>MSME Innovative Scheme — Incubation Component</strong>. Our proposed solution leveraged <strong>CCTV cameras in public transport</strong> to:
               </p>
+              <ul className="text-xs text-white/70 space-y-1.5 mb-4 ml-1">
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" /> Real-time face detection to identify individuals with criminal records and alert authorities</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" /> Automatically capture and provide passenger details in the event of an accident</li>
+              </ul>
               <div className="space-y-3">
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-full bg-primary/60 flex items-center justify-center shrink-0 mt-0.5">
