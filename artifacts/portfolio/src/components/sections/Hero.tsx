@@ -51,7 +51,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
             className="text-2xl md:text-4xl font-semibold text-foreground mb-6"
           >
-            Data Analyst <span className="text-primary font-bold px-1">&</span> MCA Student
+            MCA Student
           </motion.h2>
 
           <motion.p 

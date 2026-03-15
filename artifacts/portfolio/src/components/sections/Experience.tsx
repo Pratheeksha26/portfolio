@@ -31,11 +31,9 @@ export function Experience() {
   ];
 
   return (
-    <Section id="experience" title="Internships & Experience" subtitle="My professional journey and hands-on learning experiences." className="bg-white relative">
-      <div className="absolute left-0 top-1/2 w-96 h-96 bg-primary/5 rounded-full blur-[120px] -z-10" />
-      
+    <Section id="experience" title="Internships & Experience" subtitle="My professional journey and hands-on learning experiences." className="bg-[#f5f3ff] relative">
       <div className="max-w-4xl mx-auto">
-        <div className="relative border-l-[3px] border-primary/20 ml-4 md:ml-8 pl-8 md:pl-16 space-y-16 py-8">
+        <div className="relative border-l-[3px] border-primary/25 ml-4 md:ml-8 pl-8 md:pl-16 space-y-12 py-4">
           {experiences.map((exp, idx) => (
             <motion.div
               key={idx}
@@ -45,45 +43,43 @@ export function Experience() {
               transition={{ duration: 0.6, delay: idx * 0.2 }}
               className="relative"
             >
-              {/* Glowing Timeline dot */}
-              <div className="absolute -left-[45px] md:-left-[77px] top-2 w-8 h-8 rounded-full bg-background border-[4px] border-primary flex items-center justify-center z-10 shadow-[0_0_15px_rgba(102,51,238,0.5)]">
+              {/* Timeline dot */}
+              <div className="absolute -left-[45px] md:-left-[77px] top-6 w-7 h-7 rounded-full bg-white border-[3px] border-primary flex items-center justify-center z-10 shadow-[0_0_12px_hsl(255_75%_55%_/_0.35)]">
                 <div className="w-2 h-2 rounded-full bg-primary" />
               </div>
-              
-              <div className="bg-card rounded-3xl p-8 md:p-10 border border-border shadow-sm hover:shadow-xl hover:border-primary/30 transition-all duration-300 group">
-                <div className="flex flex-col md:flex-row md:items-start justify-between mb-6 gap-6">
+
+              <div className="card-accent p-7 md:p-8">
+                <div className="flex flex-col md:flex-row md:items-start justify-between mb-5 gap-4">
                   <div>
-                    <h3 className="text-2xl md:text-3xl font-bold text-foreground font-display flex items-center gap-3">
-                      <div className="p-2 bg-accent rounded-xl text-primary hidden sm:block">
-                        <Briefcase size={24} />
+                    <h3 className="text-xl md:text-2xl font-bold text-foreground font-display flex items-center gap-3">
+                      <div className="p-2 bg-primary/10 rounded-lg text-primary hidden sm:flex">
+                        <Briefcase size={20} />
                       </div>
                       {exp.role}
                     </h3>
-                    <p className="text-xl font-semibold text-primary mt-2 flex items-center gap-2">
-                      {exp.company}
-                    </p>
+                    <p className="text-base font-semibold text-primary mt-1">{exp.company}</p>
                   </div>
-                  <div className="flex flex-col gap-3 text-sm text-muted-foreground font-medium shrink-0">
-                    <span className="flex items-center gap-2 bg-muted/50 px-4 py-2 rounded-full w-fit">
-                      <Calendar size={16} className="text-primary" /> {exp.period}
+                  <div className="flex flex-col gap-2 text-xs text-muted-foreground font-medium shrink-0">
+                    <span className="flex items-center gap-1.5 bg-muted px-3 py-1.5 rounded-full w-fit">
+                      <Calendar size={13} className="text-primary" /> {exp.period}
                     </span>
-                    <span className="flex items-center gap-2 bg-muted/50 px-4 py-2 rounded-full w-fit">
-                      <MapPin size={16} className="text-primary" /> {exp.location}
+                    <span className="flex items-center gap-1.5 bg-muted px-3 py-1.5 rounded-full w-fit">
+                      <MapPin size={13} className="text-primary" /> {exp.location}
                     </span>
                   </div>
                 </div>
-                
-                <div className="w-full h-px bg-border my-6" />
-                
-                <p className="text-lg text-foreground font-medium mb-6">{exp.description}</p>
-                
-                <ul className="space-y-4">
+
+                <div className="w-full h-px bg-border mb-5" />
+
+                <p className="text-sm text-foreground font-medium mb-4">{exp.description}</p>
+
+                <ul className="space-y-3">
                   {exp.bullets.map((bullet, bIdx) => (
-                    <li key={bIdx} className="flex items-start gap-4 text-muted-foreground group/item">
-                      <div className="mt-1.5 p-1 bg-primary/10 rounded-full text-primary group-hover/item:bg-primary group-hover/item:text-white transition-colors">
-                        <ChevronRight size={12} strokeWidth={4} />
+                    <li key={bIdx} className="flex items-start gap-3 text-muted-foreground">
+                      <div className="mt-1 p-1 bg-primary/10 rounded-full text-primary shrink-0">
+                        <ChevronRight size={11} strokeWidth={3} />
                       </div>
-                      <span className="leading-relaxed text-base">{bullet}</span>
+                      <span className="leading-relaxed text-sm">{bullet}</span>
                     </li>
                   ))}
                 </ul>

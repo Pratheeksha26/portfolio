@@ -34,61 +34,40 @@
 }
 
 :root {
-  /* Slate & Pearl Background */
-  --background: 240 10% 98%;
-  --foreground: 220 20% 15%;
+  /* Soft lavender-tinted pearl */
+  --background: 248 50% 98.5%;
+  --foreground: 240 25% 14%;
   
-  /* Rich Indigo / Violet Accent */
+  /* Rich Indigo / Violet */
   --primary: 255 75% 55%;
   --primary-foreground: 0 0% 100%;
   
   /* Deep Charcoal Slate */
-  --secondary: 225 25% 15%;
+  --secondary: 230 25% 14%;
   --secondary-foreground: 240 10% 98%;
   
-  /* Soft Indigo Muted Accent */
+  /* Soft Indigo Tinted Accent */
   --accent: 255 70% 95%;
   --accent-foreground: 255 75% 40%;
   
-  /* Soft grays with a hint of slate */
-  --muted: 240 10% 94%;
-  --muted-foreground: 225 15% 45%;
+  /* Muted lavender grays */
+  --muted: 248 30% 94%;
+  --muted-foreground: 240 12% 44%;
   
-  /* Pure white cards with slate hint */
+  /* Card — barely-there lavender white */
   --card: 0 0% 100%;
-  --card-foreground: 220 20% 15%;
+  --card-foreground: 240 25% 14%;
   
-  /* Soft borders */
-  --border: 240 10% 88%;
+  /* Borders with lavender hint */
+  --border: 248 25% 88%;
   --ring: 255 75% 55%;
-}
-
-.dark {
-  --background: 225 25% 8%;
-  --foreground: 240 10% 95%;
-  
-  --primary: 255 80% 65%;
-  --primary-foreground: 225 25% 8%;
-  
-  --secondary: 225 25% 15%;
-  --secondary-foreground: 240 10% 95%;
-  
-  --accent: 255 40% 15%;
-  --accent-foreground: 255 80% 80%;
-  
-  --muted: 225 20% 15%;
-  --muted-foreground: 225 15% 65%;
-  
-  --card: 225 25% 10%;
-  --card-foreground: 240 10% 95%;
-  
-  --border: 225 20% 20%;
-  --ring: 255 80% 65%;
 }
 
 @layer base {
   body {
-    @apply bg-background text-foreground antialiased font-sans transition-colors duration-300;
+    @apply bg-background text-foreground antialiased font-sans;
+    background-image: radial-gradient(ellipse 80% 50% at 20% -10%, hsl(255 75% 55% / 0.06) 0%, transparent 60%),
+                      radial-gradient(ellipse 60% 40% at 80% 110%, hsl(255 75% 55% / 0.05) 0%, transparent 60%);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -96,30 +75,22 @@
     @apply tracking-tight;
   }
 
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb {
-    @apply bg-muted-foreground/30 rounded-full border border-background;
+    @apply bg-primary/20 rounded-full;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-muted-foreground/50;
+    @apply bg-primary/40;
   }
 }
 
-/* Glassmorphism utilities */
+/* Glass cards */
 .glass {
   @apply bg-background/60 backdrop-blur-xl border border-white/20 shadow-[0_8px_30px_rgb(0,0,0,0.04)];
 }
 .glass-card {
   @apply bg-white/70 backdrop-blur-md border border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.04)];
-}
-.dark .glass-card {
-  @apply bg-card/60 backdrop-blur-md border border-white/5 shadow-2xl;
 }
 
 /* Gradient text */
@@ -127,22 +98,18 @@
   @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-500 to-indigo-500;
 }
 
-/* Animated gradient background */
+/* Card with primary top accent */
+.card-accent {
+  @apply bg-white rounded-2xl border border-[hsl(248_25%_88%)] border-t-2 border-t-primary/50 shadow-sm hover:shadow-md hover:border-t-primary hover:shadow-primary/5 transition-all duration-300;
+}
+
+/* Animated blobs */
 @keyframes blob {
-  0% { transform: translate(0px, 0px) scale(1); }
-  33% { transform: translate(30px, -50px) scale(1.1); }
-  66% { transform: translate(-20px, 20px) scale(0.9); }
-  100% { transform: translate(0px, 0px) scale(1); }
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(30px, -50px) scale(1.1); }
+  66%  { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
 }
-
-.animate-blob {
-  animation: blob 7s infinite;
-}
-
-.animation-delay-2000 {
-  animation-delay: 2s;
-}
-
-.animation-delay-4000 {
-  animation-delay: 4s;
-}
+.animate-blob { animation: blob 7s infinite; }
+.animation-delay-2000 { animation-delay: 2s; }
+.animation-delay-4000 { animation-delay: 4s; }

@@ -43,7 +43,7 @@ export function Projects() {
   ];
 
   return (
-    <Section id="projects" className="bg-slate-50" title="Featured Projects" subtitle="Showcasing my technical capabilities through practical applications.">
+    <Section id="projects" className="bg-[#f5f3ff]" title="Featured Projects" subtitle="Showcasing my technical capabilities through practical applications.">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
         {projects.map((project, idx) => (
           <motion.div
@@ -52,7 +52,7 @@ export function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: idx * 0.1 }}
-            className="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col hover:border-primary/30 hover:shadow-md transition-all duration-300"
+            className="card-accent p-7 flex flex-col"
           >
             <div className="flex items-start justify-between mb-4">
               <div>
@@ -67,10 +67,10 @@ export function Projects() {
             <p className="text-sm text-muted-foreground leading-relaxed mb-5">{project.desc}</p>
 
             <div className="mb-5">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Key Features</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground/60 mb-2">Key Features</p>
               <ul className="space-y-1">
                 {project.features.map((f, fIdx) => (
-                  <li key={fIdx} className="flex items-center gap-2 text-sm text-slate-600">
+                  <li key={fIdx} className="flex items-center gap-2 text-sm text-foreground/70">
                     <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" /> {f}
                   </li>
                 ))}
@@ -80,13 +80,13 @@ export function Projects() {
             <div className="mt-auto">
               <div className="flex flex-wrap gap-1.5 mb-5">
                 {project.tech.map((t, tIdx) => (
-                  <span key={tIdx} className="px-2.5 py-1 text-xs rounded-md bg-slate-100 text-slate-600 border border-slate-200 font-medium">
+                  <span key={tIdx} className="px-2.5 py-1 text-xs rounded-md bg-[#f5f3ff] text-slate-600 border border-primary/15 font-medium">
                     {t}
                   </span>
                 ))}
               </div>
               <a href={project.github} target="_blank" rel="noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-semibold border border-slate-200 text-slate-700 hover:bg-primary hover:text-white hover:border-primary transition-all duration-200">
+                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-semibold border border-border text-foreground/70 hover:bg-primary hover:text-white hover:border-primary transition-all duration-200">
                 <Github size={16} /> View on GitHub <ArrowUpRight size={14} />
               </a>
             </div>

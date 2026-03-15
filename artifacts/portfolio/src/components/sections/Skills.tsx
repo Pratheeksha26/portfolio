@@ -36,9 +36,9 @@ export function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: idx * 0.1 }}
-            className="bg-white rounded-2xl border border-slate-200 p-7 hover:border-primary/30 hover:shadow-md transition-all duration-300"
+            className="card-accent p-7"
           >
-            <div className="flex items-center gap-3 mb-5 pb-4 border-b border-slate-100">
+            <div className="flex items-center gap-3 mb-5 pb-4 border-b border-border">
               <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
                 {category.icon}
               </div>
@@ -48,7 +48,7 @@ export function Skills() {
               {category.skills.map((skill, sIdx) => (
                 <span
                   key={sIdx}
-                  className="px-3 py-1.5 text-sm rounded-lg bg-slate-50 text-slate-700 border border-slate-200 font-medium hover:bg-primary/8 hover:border-primary/30 hover:text-primary transition-all duration-200 cursor-default"
+                  className="px-3 py-1.5 text-sm rounded-lg bg-[#f5f3ff] text-slate-700 border border-primary/15 font-medium hover:bg-primary/10 hover:text-primary hover:border-primary/30 transition-all duration-200 cursor-default"
                 >
                   {skill}
                 </span>
