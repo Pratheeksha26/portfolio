@@ -1,83 +1,143 @@
 import { motion } from "framer-motion";
 import { Section } from "@/components/ui/Section";
-import { Award, ShieldCheck, Sparkles } from "lucide-react";
+import { Award, ShieldCheck, ExternalLink, Trophy, Star } from "lucide-react";
 
 export function Certificates() {
-  const achievements = [
+  const certifications = [
     {
       title: "Elements of AI",
-      issuer: "University of Helsinki and MinnaLearn",
+      issuer: "University of Helsinki & MinnaLearn",
       date: "Aug 2025",
-      type: "certificate"
-    },
+      description: "Completed the free online course covering the basics of Artificial Intelligence — what AI is, how it can be applied, and how it affects our lives.",
+      verify: "https://www.linkedin.com/in/pratheeksha-89b02b259"
+    }
+  ];
+
+  const awards = [
     {
       title: "Outstanding Student of the Year",
       issuer: "NITTE Institute of Professional Education",
       date: "Sep 2024",
-      type: "award"
+      icon: <Trophy size={20} />
     },
     {
       title: "Overall Performer",
       issuer: "The Global Point",
       date: "Jul 2024",
-      type: "award"
+      icon: <Star size={20} />
     }
   ];
 
   return (
-    <Section id="achievements" title="Recognition & Awards" subtitle="Acknowledging academic and professional excellence." className="bg-white">
-      <div className="max-w-4xl mx-auto space-y-6">
-        {achievements.map((item, idx) => (
-          <motion.div
-            key={idx}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: idx * 0.1 }}
-            className="flex flex-col sm:flex-row sm:items-center justify-between p-8 rounded-3xl bg-card border border-border shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
-          >
-            <div className="flex items-start sm:items-center gap-6 mb-6 sm:mb-0">
-              <div className={`w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 shadow-inner ${
-                item.type === 'award' ? 'bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-500' : 'bg-primary/10 text-primary'
-              }`}>
-                {item.type === 'award' ? <Award size={32} /> : <ShieldCheck size={32} />}
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors font-display">{item.title}</h3>
-                <p className="text-lg text-muted-foreground mt-1">{item.issuer}</p>
-              </div>
+    <Section id="achievements" className="bg-slate-50" title="Certifications & Awards" subtitle="Recognized learning and academic achievements.">
+      <div className="max-w-4xl mx-auto space-y-14">
+
+        {/* — Certifications — */}
+        <div>
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+              <ShieldCheck size={18} />
             </div>
-            <div className="sm:text-right pl-22 sm:pl-0 shrink-0">
-              <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-primary font-bold text-sm border border-primary/10">
-                <Sparkles size={16} />
-                {item.date}
-              </span>
+            <h3 className="text-xl font-bold font-display text-foreground">Certifications</h3>
+            <div className="flex-1 h-px bg-slate-200" />
+          </div>
+
+          <div className="space-y-4">
+            {certifications.map((cert, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: idx * 0.1 }}
+                className="bg-white rounded-2xl border border-slate-200 p-6 hover:border-primary/30 hover:shadow-md transition-all duration-300"
+              >
+                <div className="flex items-start justify-between gap-4 flex-wrap">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
+                      <ShieldCheck size={24} />
+                    </div>
+                    <div>
+                      <h4 className="text-lg font-bold text-foreground font-display">{cert.title}</h4>
+                      <p className="text-sm text-primary font-semibold mt-0.5">{cert.issuer}</p>
+                      <p className="text-sm text-muted-foreground mt-2 leading-relaxed max-w-xl">{cert.description}</p>
+                    </div>
+                  </div>
+                  <div className="flex flex-col items-end gap-3 shrink-0">
+                    <span className="text-xs font-semibold text-slate-500 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-full">
+                      Issued {cert.date}
+                    </span>
+                    <a
+                      href={cert.verify}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+                    >
+                      <ExternalLink size={13} /> Verify on LinkedIn
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* — Awards & Recognition — */}
+        <div>
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+              <Award size={18} />
             </div>
-          </motion.div>
-        ))}
-      </div>
-      
-      <div className="max-w-4xl mx-auto mt-24">
-        <div className="text-center mb-10">
-          <h3 className="text-3xl font-display font-bold inline-block relative">
-            Languages
-            <div className="absolute -bottom-3 left-1/4 right-1/4 h-1 bg-primary/20 rounded-full" />
-          </h3>
+            <h3 className="text-xl font-bold font-display text-foreground">Awards & Recognition</h3>
+            <div className="flex-1 h-px bg-slate-200" />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {awards.map((award, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: idx * 0.1 }}
+                className="bg-white rounded-2xl border border-slate-200 p-6 flex items-start gap-4 hover:border-primary/30 hover:shadow-md transition-all duration-300"
+              >
+                <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 text-amber-500 flex items-center justify-center shrink-0">
+                  {award.icon}
+                </div>
+                <div>
+                  <h4 className="font-bold text-foreground font-display">{award.title}</h4>
+                  <p className="text-sm text-muted-foreground mt-0.5">{award.issuer}</p>
+                  <span className="inline-block mt-2 text-xs font-semibold text-slate-400">{award.date}</span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-wrap justify-center gap-6">
-          {["English", "Kannada", "Hindi"].map((lang, idx) => (
-            <motion.div 
-              key={idx}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1, duration: 0.4 }}
-              className="px-10 py-4 rounded-2xl bg-card border border-border text-foreground font-semibold text-xl shadow-sm hover:shadow-md hover:border-primary/30 transition-all duration-300"
-            >
-              {lang}
-            </motion.div>
-          ))}
+
+        {/* — Languages — */}
+        <div>
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-sm font-bold">A</div>
+            <h3 className="text-xl font-bold font-display text-foreground">Languages</h3>
+            <div className="flex-1 h-px bg-slate-200" />
+          </div>
+          <div className="flex flex-wrap gap-3">
+            {["English", "Kannada", "Hindi"].map((lang, idx) => (
+              <motion.span
+                key={idx}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.08, duration: 0.3 }}
+                className="px-6 py-2.5 rounded-xl bg-white border border-slate-200 text-foreground font-semibold text-sm shadow-sm hover:border-primary/30 transition-colors"
+              >
+                {lang}
+              </motion.span>
+            ))}
+          </div>
         </div>
+
       </div>
     </Section>
   );
