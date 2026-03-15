@@ -18,7 +18,7 @@ export function Footer() {
               Pratheeksha
             </h2>
             <p className="text-secondary-foreground/70 max-w-md mb-8 leading-relaxed text-lg font-light">
-              A dedicated Data Analyst and MCA student ready to bring innovative AI and ML solutions to real-world challenges. Let's build something amazing together.
+              A dedicated MCA student ready to bring innovative AI and ML solutions to real-world challenges. Let's build something amazing together.
             </p>
           </div>
           

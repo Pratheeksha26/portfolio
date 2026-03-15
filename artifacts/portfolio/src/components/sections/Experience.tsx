@@ -31,7 +31,7 @@ export function Experience() {
   ];
 
   return (
-    <Section id="experience" title="Internships & Experience" subtitle="My professional journey and hands-on learning experiences." className="relative">
+    <Section id="experience" title="Internships & Experience" subtitle="My professional journey and hands-on learning experiences." className="bg-white relative">
       <div className="absolute left-0 top-1/2 w-96 h-96 bg-primary/5 rounded-full blur-[120px] -z-10" />
       
       <div className="max-w-4xl mx-auto">

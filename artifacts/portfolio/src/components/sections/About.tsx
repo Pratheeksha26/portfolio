@@ -17,7 +17,7 @@ export function About() {
   ];
 
   return (
-    <Section id="about" title="About Me" className="bg-white/40 relative">
+    <Section id="about" title="About Me" className="bg-white relative">
       <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] -z-10 pointer-events-none" />
 
       <div className="max-w-5xl mx-auto space-y-12">
@@ -31,7 +31,7 @@ export function About() {
           className="text-center max-w-3xl mx-auto"
         >
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-            I'm a <strong className="text-foreground font-semibold">first-year MCA student</strong> from Mangalore, Karnataka, with a strong foundation in Data Science and AI from my BCA studies. I've completed <strong className="text-foreground font-semibold">2 internships</strong>, built <strong className="text-foreground font-semibold">4 projects</strong>, competed in <strong className="text-foreground font-semibold">3 hackathons</strong>, and earned recognition as Outstanding Student of the Year — all while actively exploring LLMs, NLP, and real-world machine learning.
+            I'm a <strong className="text-foreground font-semibold">first-year MCA student</strong> from Mangalore, Karnataka, passionate about <strong className="text-foreground font-semibold">Data Science, AI, and Machine Learning</strong>. I've built <strong className="text-foreground font-semibold">multiple AI projects</strong> including sentiment analysis models, document analysis using LLMs, and an IoT-based sign language and emotion detection system, while gaining hands-on experience in <strong className="text-foreground font-semibold">Python, NLP, computer vision, and ML model development</strong>. I'm continuously exploring new technologies and aiming to grow as an <strong className="text-foreground font-semibold">AI/ML engineer</strong> building impactful data-driven solutions.
           </p>
           <div className="flex items-center justify-center gap-1.5 mt-4 text-sm text-muted-foreground">
             <MapPin size={14} className="text-primary" /> Mangalore, Karnataka, India
@@ -86,50 +86,7 @@ export function About() {
           </div>
         </motion.div>
 
-        {/* Experience + Projects quick summary */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-5"
-        >
-          <div className="bg-card rounded-2xl border border-border p-6 hover:border-primary/20 hover:shadow-md transition-all duration-300">
-            <div className="flex items-center gap-2 mb-4">
-              <Briefcase size={18} className="text-primary" />
-              <h3 className="font-bold text-foreground font-display">Experience</h3>
-            </div>
-            <ul className="space-y-3">
-              <li className="flex flex-col">
-                <span className="font-semibold text-sm text-foreground">Data Science Intern — Sabudh Foundation</span>
-                <span className="text-xs text-muted-foreground">Jan 2025 – Jun 2025 · LLMs, NLP, Document Analysis</span>
-              </li>
-              <div className="w-full h-px bg-border" />
-              <li className="flex flex-col">
-                <span className="font-semibold text-sm text-foreground">Data Science Intern — Zephyr Technologies</span>
-                <span className="text-xs text-muted-foreground">Jul 2024 – Aug 2024 · Sentiment Analysis, ML Models</span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="bg-card rounded-2xl border border-border p-6 hover:border-primary/20 hover:shadow-md transition-all duration-300">
-            <div className="flex items-center gap-2 mb-4">
-              <FolderGit2 size={18} className="text-primary" />
-              <h3 className="font-bold text-foreground font-display">Featured Projects</h3>
-            </div>
-            <ul className="space-y-3">
-              <li className="flex flex-col">
-                <span className="font-semibold text-sm text-foreground">Multi-Modal RAG System</span>
-                <span className="text-xs text-muted-foreground">Document QA · YouTube Analysis · NL to SQL</span>
-              </li>
-              <div className="w-full h-px bg-border" />
-              <li className="flex flex-col">
-                <span className="font-semibold text-sm text-foreground">Phoenix Aesthetics</span>
-                <span className="text-xs text-muted-foreground">AI Fashion & Skincare Recommendations · Gemini API</span>
-              </li>
-            </ul>
-          </div>
-        </motion.div>
+      
 
       </div>
     </Section>

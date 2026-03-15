@@ -45,23 +45,22 @@ export function Hero() {
             Hi, I'm <br className="md:hidden" /><span className="text-gradient drop-shadow-sm">Pratheeksha</span>
           </motion.h1>
           
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-            className="text-2xl md:text-4xl font-semibold text-foreground mb-8"
+            className="text-2xl md:text-4xl font-semibold text-foreground mb-6"
           >
             Data Analyst <span className="text-primary font-bold px-1">&</span> MCA Student
           </motion.h2>
-          
+
           <motion.p 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-            className="text-lg md:text-2xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed font-light"
+            className="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto leading-relaxed font-light"
           >
-            Passionate about technology and eager to apply AI and Data Science knowledge 
-            in real-world settings to build innovative, impactful solutions.
+            Passionate about AI and Data Science, building real-world solutions through internships, projects, and hackathons.
           </motion.p>
           
           <motion.div 

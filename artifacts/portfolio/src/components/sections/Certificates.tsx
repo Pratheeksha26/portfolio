@@ -25,7 +25,7 @@ export function Certificates() {
   ];
 
   return (
-    <Section id="achievements" title="Recognition & Awards" subtitle="Acknowledging academic and professional excellence." className="bg-background">
+    <Section id="achievements" title="Recognition & Awards" subtitle="Acknowledging academic and professional excellence." className="bg-white">
       <div className="max-w-4xl mx-auto space-y-6">
         {achievements.map((item, idx) => (
           <motion.div

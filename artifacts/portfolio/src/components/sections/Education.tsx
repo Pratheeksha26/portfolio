@@ -7,40 +7,39 @@ export function Education() {
     {
       degree: "Master of Computer Applications (MCA)",
       institution: "St. Aloysius Institute of Management and Information Technology",
-      period: "Aug 2025 - Present",
-      status: "First-year student"
+      period: "Aug 2025 – Present",
+      status: "Currently Enrolled"
     },
     {
       degree: "Bachelor of Computer Applications (BCA)",
       institution: "NITTE Institute of Professional Education",
-      period: "Sep 2022 - May 2025",
+      period: "Sep 2022 – May 2025",
       status: "Graduated"
     }
   ];
 
   return (
-    <Section id="education" className="bg-secondary text-secondary-foreground" title="Education" subtitle="My academic background.">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <Section id="education" className="bg-slate-50" title="Education" subtitle="My academic background.">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
         {education.map((edu, idx) => (
           <motion.div
             key={idx}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: idx * 0.2 }}
-            className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-colors"
+            transition={{ duration: 0.5, delay: idx * 0.15 }}
+            className="bg-white rounded-2xl border border-slate-200 p-8 hover:border-primary/30 hover:shadow-md transition-all duration-300"
           >
-            <div className="w-14 h-14 rounded-full bg-primary/20 text-primary flex items-center justify-center mb-6">
-              <GraduationCap size={28} />
+            <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-5">
+              <GraduationCap size={24} />
             </div>
-            <h3 className="text-2xl font-bold font-display mb-2">{edu.degree}</h3>
-            <p className="text-lg text-white/80 mb-6">{edu.institution}</p>
-            
-            <div className="flex items-center gap-4 text-sm font-medium">
-              <span className="flex items-center gap-2 bg-black/20 px-4 py-1.5 rounded-full">
-                <Calendar size={16} /> {edu.period}
+            <h3 className="text-xl font-bold font-display text-foreground mb-2">{edu.degree}</h3>
+            <p className="text-muted-foreground text-sm mb-5 leading-relaxed">{edu.institution}</p>
+            <div className="flex items-center gap-3 flex-wrap">
+              <span className="flex items-center gap-1.5 text-xs font-medium bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full">
+                <Calendar size={13} /> {edu.period}
               </span>
-              <span className="text-primary font-semibold">
+              <span className="text-xs font-semibold text-primary bg-primary/8 px-3 py-1.5 rounded-full border border-primary/20">
                 {edu.status}
               </span>
             </div>
