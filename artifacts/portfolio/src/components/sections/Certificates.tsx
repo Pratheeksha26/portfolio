@@ -5,11 +5,39 @@ import { Award, ShieldCheck, ExternalLink, Trophy, Star } from "lucide-react";
 export function Certificates() {
   const certifications = [
     {
+      title: "Artificial Intelligence Fundamentals",
+      issuer: "IBM",
+      date: "Jan 2026",
+      description: "Completed IBM's foundational AI course covering core concepts in Machine Learning, Deep Learning, and Natural Language Processing.",
+      verify: "https://www.credly.com/badges/27da7e5c-c256-"
+    },
+    {
+      title: "Introduction to Cyber Security",
+      issuer: "SWAYAM / Uttarakhand Open University (IGNOU)",
+      date: "Jan 2026",
+      description: "Completed the 4-credit proctored course on Cyber Security with a consolidated score of 71/100. Offered by Dr. Jeetendra Pande.",
+      verify: "https://www.linkedin.com/in/pratheeksha-89b02b259"
+    },
+    {
       title: "Elements of AI",
       issuer: "University of Helsinki & MinnaLearn",
       date: "Aug 2025",
       description: "Completed the free online course covering the basics of Artificial Intelligence — what AI is, how it can be applied, and how it affects our lives.",
       verify: "https://www.linkedin.com/in/pratheeksha-89b02b259"
+    },
+    {
+      title: "Data Structures & Algorithms in Python: Fundamental Data Structures",
+      issuer: "Infosys Springboard",
+      date: "Jan 2025",
+      description: "Course completion certificate for mastering fundamental data structures implemented in Python.",
+      verify: "https://verify.onwingspan.com"
+    },
+    {
+      title: "Generative AI for All",
+      issuer: "Infosys Springboard",
+      date: "Jan 2025",
+      description: "Course completion certificate covering the fundamentals of Generative AI and its real-world applications.",
+      verify: "https://verify.onwingspan.com"
     }
   ];
 
