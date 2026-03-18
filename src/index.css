@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'Outfit', sans-serif;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-border: hsl(var(--border));
+  --color-ring: hsl(var(--ring));
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+}
+
+:root {
+  /* Ultra-dark deep navy/black */
+  --background: 222 84% 3%;
+  --foreground: 210 40% 98%;
+
+  /* Tech Cyan — the "Expert" highlight */
+  --primary: 180 100% 50%;
+  --primary-foreground: 222 84% 3%;
+
+  /* Deep slate secondary */
+  --secondary: 222 47% 11%;
+  --secondary-foreground: 210 40% 98%;
+
+  /* Subtle emerald accent for "analysis" vibes */
+  --accent: 160 84% 15%;
+  --accent-foreground: 160 100% 60%;
+
+  /* Muted cool grey */
+  --muted: 222 25% 15%;
+  --muted-foreground: 215 20% 65%;
+
+  /* Glassmorphism card */
+  --card: 222 47% 6%;
+  --card-foreground: 210 40% 98%;
+
+  /* Technical border */
+  --border: 222 30% 18%;
+  --ring: 180 100% 50%;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased font-sans;
+    background-image:
+      radial-gradient(circle at 50% -20%, hsl(180 100% 50% / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 0% 100%, hsl(160 100% 50% / 0.05) 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tighter;
+    font-family: var(--font-display);
+    font-weight: 800;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-primary/20 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-primary/40; }
+}
+
+/* Glass card with cyan top-border glow */
+.card-accent {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-top: 2px solid hsl(189 94% 52% / 0.7);
+  border-radius: 1rem;
+  box-shadow: 0 4px 24px hsl(189 94% 52% / 0.04), 0 1px 4px hsl(220 82% 5% / 0.5);
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+.card-accent:hover {
+  border-color: hsl(189 94% 52% / 0.5);
+  border-top-color: hsl(189 94% 52%);
+  box-shadow: 0 8px 32px hsl(189 94% 52% / 0.12), 0 2px 8px hsl(220 82% 5% / 0.6);
+  transform: translateY(-2px);
+}
+
+/* Glass card for hero social links */
+.glass-card {
+  background: hsl(220 65% 8% / 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid hsl(220 40% 20%);
+  box-shadow: 0 4px 20px hsl(220 82% 5% / 0.4);
+}
+
+/* Gradient text — cyan → indigo */
+.text-gradient {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, #22d3ee 0%, #818cf8 50%, #a78bfa 100%);
+}
+
+/* Monospace label style */
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+/* Animated blobs */
+@keyframes blob {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(30px, -50px) scale(1.1); }
+  66%  { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+.animate-blob { animation: blob 8s infinite; }
+.animation-delay-2000 { animation-delay: 2s; }
+.animation-delay-4000 { animation-delay: 4s; }
+
+/* Dot-grid pattern overlay for sections */
+.dot-grid {
+  background-image: radial-gradient(hsl(189 94% 52% / 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
