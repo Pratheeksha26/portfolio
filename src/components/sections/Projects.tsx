@@ -60,6 +60,24 @@ export function Projects() {
       metrics: ["Multi-API Sync", "Heuristic Optimization"],
       tech: ["Gemini Pro", "SERP API", "Decision Trees"],
       github: "https://github.com/Pratheeksha26/Phoenix-Aesthetic"
+    },
+    {
+      title: "Tailor Service",
+      type: "Mobile App",
+      date: "2025",
+      desc: "An Android application built with Kotlin for managing tailoring services, including measurements and orders.",
+      metrics: ["Mobile UI", "Native Android"],
+      tech: ["Kotlin", "Android SDK", "Gradle"],
+      github: "https://github.com/Pratheeksha26/tailorservice"
+    },
+    {
+      title: "Grievance Tracker",
+      type: "Web Application",
+      date: "2025",
+      desc: "A one-stop platform for reporting civic issues and tracking their resolution in real-time.",
+      metrics: ["Issue Tracking", "Role-based Access"],
+      tech: ["C#", "ASP.NET", "SQL Server", "Bootstrap"],
+      github: "https://github.com/Pratheeksha26/GrievanceTracker"
     }
   ];
 
