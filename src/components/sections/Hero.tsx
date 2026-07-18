@@ -9,7 +9,7 @@ export function Hero() {
     if (element) element.scrollIntoView({ behavior: "smooth" });
   };
 
-  const techStack = ["Advanced Python", "PyTorch / TensorFlow", "LLM Applications", "Vector Databases", "Predictive Modeling"];
+  const techStack = ["Advanced Python", "TypeScript / React", "PyTorch / TensorFlow", "LLM Applications", "System Architecture"];
 
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-transparent">
@@ -36,7 +36,7 @@ export function Hero() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
                 </span>
-                Neural Engine Active | MCA Student
+                Neural Engine Active | AI / Machine Learning Engineer
               </span>
             </motion.div>
 
@@ -48,7 +48,7 @@ export function Hero() {
               className="mb-2 flex items-center gap-3"
             >
               <div className="h-[1px] w-12 bg-primary/40" />
-              <span className="font-mono text-primary text-sm tracking-widest uppercase">Expert AI / ML Systems</span>
+              <span className="font-mono text-primary text-sm tracking-widest uppercase">Software & ML Systems</span>
             </motion.div>
 
             <motion.h1
@@ -72,7 +72,7 @@ export function Hero() {
               </div>
               <div className="px-4 py-2 bg-white/[0.03] border border-white/[0.05] rounded-lg backdrop-blur-sm">
                 <div className="text-[10px] uppercase tracking-widest text-white/50 font-mono mb-1">Expertise</div>
-                <div className="font-mono text-sm text-white">Data Science Research</div>
+                <div className="font-mono text-sm text-white">Full-Stack AI Apps</div>
               </div>
             </motion.div>
 
@@ -83,7 +83,7 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="text-xl text-white/80 leading-relaxed mb-10 max-w-2xl font-sans"
             >
-              Developing data-driven intelligence through advanced neural architectures and statistical modeling. Specialized in LLM orchestration, NLP research, and complex data analysis pipelines.
+              Developing data-driven intelligence through advanced neural architectures and robust software engineering. Specialized in building end-to-end LLM applications, predictive models, and scalable AI infrastructure.
             </motion.p>
 
             {/* Tech Stack Command Line */}

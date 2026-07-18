@@ -28,7 +28,7 @@ export function About() {
             Bridging the gap between <span className="text-primary italic">raw data</span> and <span className="text-primary italic">actionable intelligence</span>.
           </p>
           <p className="text-base md:text-lg text-white/80 leading-relaxed">
-            I am a first-year MCA student, passionate about <strong className="text-foreground">Data Science, AI, and Machine Learning</strong>. I've built <strong className="text-foreground"> multiple AI projects</strong> including sentiment analysis models, an image tagging system, and an IoT-based sign language and emotion detection system, while gaining hands-on experience in <strong className="text-foreground">Python, NLP, computer vision, and ML model development</strong>. I'm continuously exploring new technologies and aiming to grow as an <strong className="text-foreground">AI/ML engineer</strong> building impactful data-driven solutions.
+            I am a passionate <strong className="text-foreground">AI / Machine Learning Engineer</strong>, combining deep expertise in <strong className="text-foreground">Data Science and Software Engineering</strong>. I've built <strong className="text-foreground">multiple intelligent systems</strong>—from Multi-Modal RAG architectures to full-stack AI applications—gaining hands-on experience in <strong className="text-foreground">Python, React, NLP, and Model Deployment</strong>. I am continuously exploring scalable architectures to build robust, impactful data-driven applications.
           </p>
           <div className="flex items-center gap-4 mt-6">
             <div className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
@@ -73,14 +73,14 @@ export function About() {
               <span className="font-mono text-[10px] text-primary py-1">01</span>
               <div>
                 <p className="font-bold text-sm text-foreground">Multi-Agent Systems (MAS)</p>
-                <p className="text-xs text-muted-foreground">Architecting collaborative LLM agents for complex legal and financial retrieval-augmented generation.</p>
+                <p className="text-xs text-muted-foreground">Architecting collaborative LLM agents and integrating them into full-stack applications for complex data retrieval.</p>
               </div>
             </li>
             <li className="flex gap-4 items-start">
               <span className="font-mono text-[10px] text-primary py-1">02</span>
               <div>
-                <p className="font-bold text-sm text-foreground">Statistical Interpretability</p>
-                <p className="text-xs text-muted-foreground">Investigating feature importance and predictive bias in ensemble-based sentiment classification.</p>
+                <p className="font-bold text-sm text-foreground">Production ML & MLOps</p>
+                <p className="text-xs text-muted-foreground">Focusing on robust deployment pipelines, model optimization, and scalable AI system architectures.</p>
               </div>
             </li>
           </ul>

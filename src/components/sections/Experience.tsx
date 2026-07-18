@@ -9,11 +9,11 @@ export function Experience() {
       company: "Sabudh Foundation",
       location: "Remote",
       period: "Jan 2025 - Jun 2025",
-      description: "Focused on advanced AI concepts and natural language processing.",
+      description: "Focused on building advanced AI applications and natural language processing systems.",
       bullets: [
         "Architected a complex Multi-Modal RAG pipeline for automated document analysis and YouTube transcript parsing.",
         "Implemented high-dimensional semantic search utilizing Vector DB (Pinecone) and local model orchestration via Ollama.",
-        "Refined algorithmic efficiency in daily technical sprints, focusing on optimization and data-driven problem solving."
+        "Built robust API endpoints and refined algorithmic efficiency, focusing on optimization and production-ready deployments."
       ]
     },
     {
@@ -21,17 +21,17 @@ export function Experience() {
       company: "Zephyr Technologies & Solutions PVT LTD",
       location: "Mangalore",
       period: "Jul 2024 - Aug 2024",
-      description: "Implemented statistical modeling and supervised learning for consumer analytics.",
+      description: "Implemented statistical modeling and supervised learning systems for consumer analytics.",
       bullets: [
         "Engineered a production-ready Sentiment Analysis engine for e-commerce classification, achieving 91.2% validation accuracy.",
-        "Benchmarked performance across multiple ensemble models including Random Forest, SVM, and Naive Bayes.",
-        "Developed end-to-end data pipelines involving feature engineering, noise reduction, and weighted classification."
+        "Benchmarked performance across multiple ensemble models and integrated the final model into a scalable backend.",
+        "Developed end-to-end automated data pipelines involving feature engineering, noise reduction, and weighted classification."
       ]
     }
   ];
 
   return (
-    <Section id="experience" title="Professional Track" subtitle="Institutional research and industrial machine learning experience.">
+    <Section id="experience" title="Professional Track" subtitle="Industrial software engineering and machine learning experience.">
       <div className="max-w-4xl mx-auto">
         <div className="relative border-l border-primary/20 ml-4 md:ml-8 pl-8 md:pl-16 space-y-16 py-4">
           {experiences.map((exp, idx) => (

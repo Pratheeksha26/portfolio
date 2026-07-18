@@ -17,7 +17,7 @@ export function Projects() {
   const projects: Project[] = [
     {
       title: "CareerGuide AI",
-      type: "Full Stack Project",
+      type: "Full-Stack AI Project",
       date: "2025",
       desc: "Comprehensive AI career companion providing personalized roadmaps, integrated aptitude training modules, and intelligent study material synthesis for students and professionals.",
       metrics: ["AI Roadmap Logic", "Adaptive Aptitude"],
@@ -27,7 +27,7 @@ export function Projects() {
     },
     {
       title: "Multi-Modal RAG System",
-      type: "Internship Project",
+      type: "AI Engineering Internship",
       date: "Mar 2025 – Jun 2025",
       desc: "Advanced multi-modal retrieval engine integrating semantic search across document corpus, automated YouTube insight extraction, and predictive NL→SQL bridging.",
       metrics: ["Cross-Modal Sync", "VDB: Pinecone"],
@@ -54,7 +54,7 @@ export function Projects() {
     },
     {
       title: "Phoenix Aesthetics",
-      type: "Academic Project",
+      type: "Full-Stack ML App",
       date: "2025",
       desc: "Heuristic-based skincare and fashion optimization platform utilizing the Gemini API for multi-chatbot aesthetic decision support.",
       metrics: ["Multi-API Sync", "Heuristic Optimization"],
@@ -63,7 +63,7 @@ export function Projects() {
     },
     {
       title: "Tailor Service",
-      type: "Mobile App",
+      type: "Mobile Engineering",
       date: "2025",
       desc: "An Android application built with Kotlin for managing tailoring services, including measurements and orders.",
       metrics: ["Mobile UI", "Native Android"],
@@ -72,7 +72,7 @@ export function Projects() {
     },
     {
       title: "Grievance Tracker",
-      type: "Web Application",
+      type: "Full-Stack Web App",
       date: "2025",
       desc: "A one-stop platform for reporting civic issues and tracking their resolution in real-time.",
       metrics: ["Issue Tracking", "Role-based Access"],
@@ -82,7 +82,7 @@ export function Projects() {
   ];
 
   return (
-    <Section id="projects" title="Project Intelligence" subtitle="A selection of high-impact AI/ML implementations built with technical precision.">
+    <Section id="projects" title="Project Intelligence" subtitle="A selection of high-impact AI/ML implementations built with rigorous software engineering.">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
         {projects.map((project, idx) => (
           <motion.div

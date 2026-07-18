@@ -15,14 +15,14 @@ export function Skills() {
       skills: ["PyTorch", "TensorFlow", "Scikit-Learn", "Hugging Face", "Keras"]
     },
     {
-      title: "Advanced Data Engineering",
+      title: "Data Engineering & Systems",
       icon: <Database size={20} />,
-      skills: ["Pandas / NumPy", "Vector DBs (Pinecone)", "SQL / NoSQL", "ETL Pipelines", "Data Ingestion"]
+      skills: ["Pandas / NumPy", "Vector DBs (Pinecone)", "SQL / NoSQL", "ETL Pipelines", "Cloud Deployment"]
     },
     {
-      title: "Technical Stack",
+      title: "Software Engineering",
       icon: <Wrench size={20} />,
-      skills: ["Python (Expert)", "REST APIs", "Cloud Deployment", "Docker"]
+      skills: ["TypeScript / React", "Git / CI-CD", "System Architecture", "REST APIs", "Docker"]
     }
   ];
 
