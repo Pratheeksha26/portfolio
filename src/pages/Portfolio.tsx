@@ -9,6 +9,7 @@ import { Projects } from "@/components/sections/Projects";
 import { Hackathons } from "@/components/sections/Hackathons";
 import { Certificates } from "@/components/sections/Certificates";
 import { NeuralBackground } from "@/components/ui/NeuralBackground";
+import { ScrollingRobot } from "@/components/ui/ScrollingRobot";
 
 export default function Portfolio() {
   useEffect(() => {
@@ -24,6 +25,7 @@ export default function Portfolio() {
     <div className="min-h-screen font-sans selection:bg-primary/30 selection:text-foreground relative">
       <div className="fixed inset-0 bg-background -z-20" /> {/* Explicit background layer */}
       <NeuralBackground />
+      <ScrollingRobot />
       <main className="relative z-10 w-full">
         <Hero />
         <About />

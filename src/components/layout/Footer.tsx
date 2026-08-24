@@ -69,7 +69,7 @@ export function Footer() {
               <p className="text-xs text-white/60 leading-relaxed mb-6">
                 A dedicated MCA student ready to bring innovative AI and ML solutions to real-world challenges. Let's build something amazing together
               </p>
-              <Button onClick={() => window.location.href = "mailto:pratheeksha2606@gmail.com"} className="w-full bg-primary text-secondary-foreground hover:bg-primary/90 font-mono text-[10px] uppercase tracking-widest gap-3 py-6 rounded-none">
+              <Button onClick={() => window.location.href = "mailto:pratheeksha2606@gmail.com"} className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-mono text-[10px] uppercase tracking-widest gap-3 py-6 rounded-none">
                 Initialize_Contact <ArrowUpRight size={16} />
               </Button>
             </div>

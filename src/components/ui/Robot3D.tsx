@@ -3,20 +3,32 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, PerspectiveCamera, Float, ContactShadows, Environment, useGLTF, Html } from '@react-three/drei';
 import * as THREE from 'three';
 
-function Model({ url }: { url: string }) {
+function Model({ url, direction }: { url: string; direction: number }) {
   const { scene } = useGLTF(url);
   const group = useRef<THREE.Group>(null);
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
     const t = state.clock.getElapsedTime();
     if (group.current) {
-      group.current.rotation.y = Math.sin(t / 4) / 4;
+      // Idle bobbing and slight head movement
+      const idleRotation = Math.sin(t / 4) / 4;
+      
+      // Target rotation based on travel direction (Math.PI / 3 gives a nice 60 degree turn)
+      const targetRotationY = (direction === 1 ? Math.PI / 3 : -Math.PI / 3);
+      
+      // Smoothly interpolate current rotation towards target
+      group.current.rotation.y = THREE.MathUtils.lerp(
+        group.current.rotation.y, 
+        targetRotationY + idleRotation, 
+        delta * 5
+      );
+      
       group.current.position.y = Math.sin(t / 2) / 10;
     }
   });
 
   return (
-    <group ref={group} dispose={null} scale={2}>
+    <group ref={group} dispose={null} scale={4}>
       <primitive object={scene} />
     </group>
   );
@@ -31,7 +43,7 @@ const LoadingState = () => (
   </Html>
 );
 
-const Scene = () => {
+const Scene = ({ direction }: { direction: number }) => {
   return (
     <>
       <PerspectiveCamera makeDefault position={[0, 0, 5]} fov={45} />
@@ -42,7 +54,7 @@ const Scene = () => {
       
       <Suspense fallback={<LoadingState />}>
         <Float speed={1.5} rotationIntensity={0.8} floatIntensity={0.8}>
-          <Model url="/robot.glb" />
+          <Model url="/ai_robot.glb" direction={direction} />
         </Float>
         <Environment preset="night" />
         <ContactShadows position={[0, -2, 0]} opacity={0.6} scale={10} blur={2.5} far={4} />
@@ -51,21 +63,19 @@ const Scene = () => {
       <OrbitControls 
         enableZoom={false} 
         enablePan={false} 
-        autoRotate 
-        autoRotateSpeed={0.8}
+        autoRotate={false}
         minPolarAngle={Math.PI / 2.5}
         maxPolarAngle={Math.PI / 1.5}
       />
     </>
   );
-}
-;
+};
 
-export function Robot3D() {
+export function Robot3D({ direction = 1 }: { direction?: number }) {
   return (
     <div className="w-full h-full min-h-[400px] relative cursor-grab active:cursor-grabbing">
       <Canvas shadows dpr={[1, 2]} camera={{ position: [0, 0, 5], fov: 50 }}>
-        <Scene />
+        <Scene direction={direction} />
       </Canvas>
     </div>
   );

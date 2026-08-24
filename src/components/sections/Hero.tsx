@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Github, Linkedin, Mail, Terminal } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { Robot3D } from "@/components/ui/Robot3D";
 
 export function Hero() {
   const scrollTo = (href: string) => {
@@ -153,33 +152,7 @@ export function Hero() {
 
           {/* Right Column: 3D Asset */}
           <div className="lg:col-span-5 relative hidden lg:block h-[500px]">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, delay: 0.4 }}
-              className="w-full h-full"
-            >
-              <Robot3D />
-
-              {/* Parallax / Depth Elements */}
-              <motion.div
-                className="absolute -top-10 -right-5 p-4 border border-primary/20 bg-black/40 backdrop-blur-md font-mono text-[9px] text-primary space-y-1 z-20 pointer-events-none"
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <div>NEURAL_STATE: STABLE</div>
-                <div>SYNC_FACTOR: 0.98</div>
-              </motion.div>
-
-              <motion.div
-                className="absolute -bottom-5 -left-5 p-4 border border-purple-500/20 bg-black/40 backdrop-blur-md font-mono text-[9px] text-purple-400 space-y-1 z-20 pointer-events-none"
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <div>CORE_TEMP: 32.4°C</div>
-                <div>THREAD_CNT: 1024</div>
-              </motion.div>
-            </motion.div>
+            {/* The ScrollingRobot will position itself here initially */}
           </div>
 
         </div>
