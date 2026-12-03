@@ -29,12 +29,22 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
   const barrelRollStartRef = useRef<number | null>(null);
   const lastCommandSeqRef = useRef(0);
 
-  // Locate named sub-nodes in ai_robot.glb for procedural look-at & waving
-  const nodes = useMemo(() => {
+  // Measure actual GLB bounding box so scale is exact regardless of model units
+  const { modelHeight, modelCenter, nodes } = useMemo(() => {
+    const box = new THREE.Box3().setFromObject(scene);
+    const size = new THREE.Vector3();
+    const center = new THREE.Vector3();
+    box.getSize(size);
+    box.getCenter(center);
+
     const head = scene.getObjectByName("Head_Head_0") ?? null;
-    const eyes = scene.getObjectByName("Head_Eyes_0") ?? null;
     const leftArm = scene.getObjectByName("LeftArm_HandCircleMat_0") ?? null;
-    return { head, eyes, leftArm };
+
+    return {
+      modelHeight: Math.max(size.y, 0.01),
+      modelCenter: center,
+      nodes: { head, leftArm },
+    };
   }, [scene]);
 
   useEffect(() => {
@@ -130,7 +140,6 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
     const currentViewY = anchor.docCenterY - scrollState.scrollY;
     const normY = 1 - (currentViewY / winH) * 2;
 
-    // Hide once scrolled well above the viewport
     if (normY > 1.85) {
       group.visible = false;
       return;
@@ -140,32 +149,32 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
     const drag = stageState.robotDrag;
     const targetX = anchor.normX * (viewport.width * 0.5) + drag.offsetX;
     const targetY =
-      normY * (viewport.height * 0.5) + drag.offsetY + Math.sin(t * 1.5) * 0.06;
+      normY * (viewport.height * 0.5) + drag.offsetY + Math.sin(t * 1.4) * 0.05;
 
     group.position.x = THREE.MathUtils.damp(group.position.x, targetX, 10, dt);
     group.position.y = THREE.MathUtils.damp(group.position.y, targetY, 12, dt);
-    group.position.z = THREE.MathUtils.damp(group.position.z, 0.25, 8, dt);
+    group.position.z = THREE.MathUtils.damp(group.position.z, 0.4, 8, dt);
 
-    // Bigger hero presence (~38vh on full, ~24vh on lite)
-    const targetScale =
-      (viewport.height * (tier === "lite" ? 0.24 : 0.38)) / 1.4;
+    // Fill ~54% of viewport height on full, ~36% on lite
+    const desiredWorldHeight = viewport.height * (tier === "lite" ? 0.36 : 0.54);
+    const targetScale = desiredWorldHeight / modelHeight;
     const nextScale = THREE.MathUtils.damp(group.scale.x, targetScale, 8, dt);
     group.scale.setScalar(nextScale);
 
-    // Look toward the mouse cursor relative to the robot's position
+    // Stand upright while smoothly looking toward the mouse cursor
     const relCursorX = THREE.MathUtils.clamp(
       scrollState.pointerX - anchor.normX,
-      -1.2,
-      1.2
+      -1.0,
+      1.0
     );
     const relCursorY = THREE.MathUtils.clamp(
       scrollState.pointerY - normY,
-      -1.2,
-      1.2
+      -1.0,
+      1.0
     );
 
-    const lookYaw = relCursorX * 0.48;
-    const lookPitch = -relCursorY * 0.28;
+    const lookYaw = relCursorX * 0.45;
+    const lookPitch = -relCursorY * 0.12;
 
     const targetYaw = drag.yaw + lookYaw;
     const targetPitch = drag.pitch + lookPitch;
@@ -184,7 +193,7 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
     group.rotation.x = THREE.MathUtils.damp(group.rotation.x, targetPitch, 7, dt);
     group.rotation.z = THREE.MathUtils.damp(group.rotation.z, targetRoll, 7, dt);
 
-    // Procedural head & eye follow + wave on "Say hi"
+    // Head look-at & arm wave
     if (nodes.head) {
       nodes.head.rotation.y = THREE.MathUtils.damp(
         nodes.head.rotation.y,
@@ -194,7 +203,7 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
       );
       nodes.head.rotation.x = THREE.MathUtils.damp(
         nodes.head.rotation.x,
-        -relCursorY * 0.18,
+        -relCursorY * 0.14,
         9,
         dt
       );
@@ -217,8 +226,10 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
   });
 
   return (
-    <group ref={groupRef} scale={3.8}>
-      <primitive object={scene} />
+    <group ref={groupRef}>
+      <group position={[-modelCenter.x, -modelCenter.y, -modelCenter.z]}>
+        <primitive object={scene} />
+      </group>
     </group>
   );
 }
