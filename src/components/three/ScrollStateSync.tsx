@@ -46,7 +46,7 @@ export function ScrollStateSync({ tier }: ScrollStateSyncProps) {
   }, []);
 
   useEffect(() => {
-    if (tier !== "full") return;
+    if (tier === "off") return;
 
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;

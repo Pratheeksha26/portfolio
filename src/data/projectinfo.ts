@@ -59,6 +59,11 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
           "Topic-wise quantitative, logical, verbal, and data interpretation practice with difficulty selection and progress tracking.",
       },
     ],
+    architecture: {
+      description:
+        "React.js + Vite frontend communicating with a Node.js/Express REST API, JWT + Nodemailer 2FA, PostgreSQL/Sequelize persistence, and Groq Llama 3 inference.",
+      diagram: "/diagrams/careerguide-ai.svg",
+    },
     stack: [
       { name: "React.js & Vite", why: "Component-based UI and fast local dev/build workflow" },
       { name: "Node.js & Express", why: "API server handling auth, file uploads, and AI orchestration" },
@@ -103,6 +108,7 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
     architecture: {
       description:
         "Four-tab Gradio interface backed by a multi-agent router, Pinecone vector retrieval with sentence-transformers embeddings, local Ollama LLM inference (180s timeout with rule-based fallback), and SQLite for CSV querying.",
+      diagram: "/diagrams/multimodal-rag-system.svg",
     },
     stack: [
       { name: "Gradio", why: "Unified four-tab web interface for chat, document QA, YouTube, and SQL" },
@@ -140,6 +146,11 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
           "Performs real-time product search and comparison across online stores using SERP API and web scraping.",
       },
     ],
+    architecture: {
+      description:
+        "User profile constraints route into specialized Fashion and Skincare Gemini chatbots, paired with SERP API and web scraping for live product comparison.",
+      diagram: "/diagrams/phoenix-aesthetics.svg",
+    },
     stack: [
       { name: "Gemini API", why: "Conversational reasoning for fashion and skincare guidance" },
       { name: "SERP API", why: "Real-time product search grounding recommendations in live listings" },
@@ -188,6 +199,11 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
       { label: "Naive Bayes", value: "89.75%", note: "Test accuracy" },
       { label: "K-Nearest Neighbors", value: "89.58%", note: "Test accuracy" },
     ],
+    architecture: {
+      description:
+        "Preprocessing and rating binarization over 23,486 reviews, stratified 70/30 split, TF-IDF + Positive Feedback Count feature combination, and 4-classifier evaluation.",
+      diagram: "/diagrams/sentiment-analysis.svg",
+    },
     stack: [
       { name: "Python & Pandas", why: "Data cleaning, rating binarization, and exploratory analysis" },
       { name: "Scikit-Learn", why: "TfidfVectorizer, stratified splitting, and classifier benchmarking" },
@@ -222,6 +238,11 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
           "Ranks and suggests related movies across classics, thrillers, and rom-coms without needing user-rating matrices.",
       },
     ],
+    architecture: {
+      description:
+        "Handles typos and misspellings via a Close Match algorithm before ranking content-similar titles using TF-IDF vectors and cosine similarity.",
+      diagram: "/diagrams/movie-recommendation-system.svg",
+    },
     stack: [
       { name: "Python & Pandas", why: "Movie metadata preprocessing and feature combination" },
       { name: "TF-IDF & Cosine Similarity", why: "Vectorizing movie attributes and ranking nearest neighbors" },
@@ -257,6 +278,7 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
     architecture: {
       description:
         "Android Activities and Fragments organized into activities/, adapters/, fragments/, models/, and utils/ packages, backed by Firebase Authentication, Cloud Firestore, and Firebase Storage.",
+      diagram: "/diagrams/tailor-service.svg",
     },
     stack: [
       { name: "Kotlin & Android SDK (API 24–34)", why: "Native Android UI with ViewBinding, DataBinding, and Coroutines" },
@@ -299,6 +321,7 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
     architecture: {
       description:
         "ASP.NET Web Forms (.aspx / .aspx.cs) backed by centralized parameterized SQL Server queries in App_Code/DatabaseHelper.cs and session/hashing helpers in App_Code/SecurityHelper.cs.",
+      diagram: "/diagrams/grievance-tracker.svg",
     },
     stack: [
       { name: "C# & ASP.NET Web Forms (.NET 4.7.2)", why: "Role-based web dashboards and server-side event handling" },

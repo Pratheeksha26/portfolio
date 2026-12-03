@@ -51,8 +51,7 @@ export const PROJECTS: Project[] = [
       live: "https://career-guide-ai-beta.vercel.app",
     },
     media: {
-      // TODO(pratheeksha): Add cover screenshot or demo video at public/projects/careerguide-ai.png or public/demos/careerguide-ai.mp4
-      // TODO(pratheeksha): Export Excalidraw architecture diagram to public/diagrams/careerguide-ai.svg
+      cover: "/projects/careerguide-ai.jpg",
       architecture: "/diagrams/careerguide-ai.svg",
     },
     caseStudy: {
@@ -85,8 +84,7 @@ export const PROJECTS: Project[] = [
         "https://github.com/Pratheeksha26/passion-project-doc-analysis-using-llms",
     },
     media: {
-      // TODO(pratheeksha): Add cover screenshot or demo video at public/projects/multimodal-rag.png or public/demos/multimodal-rag.mp4
-      // TODO(pratheeksha): Export Excalidraw architecture diagram to public/diagrams/multimodal-rag-system.svg
+      cover: "/projects/multimodal-rag-system.jpg",
       architecture: "/diagrams/multimodal-rag-system.svg",
     },
     caseStudy: {
@@ -118,8 +116,7 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/Pratheeksha26/Phoenix-Aesthetic",
     },
     media: {
-      // TODO(pratheeksha): Add cover screenshot or demo video at public/projects/phoenix-aesthetics.png
-      // TODO(pratheeksha): Export Excalidraw architecture diagram to public/diagrams/phoenix-aesthetics.svg
+      cover: "/projects/phoenix-aesthetics.jpg",
       architecture: "/diagrams/phoenix-aesthetics.svg",
     },
     caseStudy: {

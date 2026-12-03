@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import {
   AnimatePresence,
   motion,
@@ -6,6 +6,7 @@ import {
 } from "framer-motion";
 import { ArrowDown, ArrowRight, FileText, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { resetRobotDrag, setRobotDrag, stageState } from "@/lib/stageState";
 
 const ROTATING_PHRASES = ["LLM apps", "RAG pipelines", "ML models"];
 
@@ -45,6 +46,66 @@ export function Hero() {
   const scrollTo = (href: string) => {
     const element = document.querySelector(href);
     if (element) element.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const dragOriginRef = useRef<{
+    x: number;
+    y: number;
+    yaw: number;
+    pitch: number;
+    offsetX: number;
+    offsetY: number;
+  } | null>(null);
+
+  const handleRobotPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragOriginRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      yaw: stageState.robotDrag.yaw,
+      pitch: stageState.robotDrag.pitch,
+      offsetX: stageState.robotDrag.offsetX,
+      offsetY: stageState.robotDrag.offsetY,
+    };
+    setRobotDrag(
+      stageState.robotDrag.yaw,
+      stageState.robotDrag.pitch,
+      stageState.robotDrag.offsetX,
+      stageState.robotDrag.offsetY,
+      true
+    );
+  };
+
+  const handleRobotPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!dragOriginRef.current) return;
+    const dx = e.clientX - dragOriginRef.current.x;
+    const dy = e.clientY - dragOriginRef.current.y;
+    const nextYaw = dragOriginRef.current.yaw + dx * 0.012;
+    const nextPitch = Math.max(
+      -0.65,
+      Math.min(0.65, dragOriginRef.current.pitch + dy * 0.008)
+    );
+    const nextOffsetX = Math.max(
+      -0.6,
+      Math.min(0.6, dragOriginRef.current.offsetX + dx * 0.003)
+    );
+    const nextOffsetY = Math.max(
+      -0.5,
+      Math.min(0.5, dragOriginRef.current.offsetY - dy * 0.003)
+    );
+    setRobotDrag(nextYaw, nextPitch, nextOffsetX, nextOffsetY, true);
+  };
+
+  const handleRobotPointerUp = () => {
+    if (!dragOriginRef.current) return;
+    dragOriginRef.current = null;
+    setRobotDrag(
+      stageState.robotDrag.yaw,
+      stageState.robotDrag.pitch,
+      stageState.robotDrag.offsetX,
+      stageState.robotDrag.offsetY,
+      false
+    );
   };
 
   const containerVariants = {
@@ -175,11 +236,17 @@ export function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Anchor spacer for global 3D Robot */}
+          {/* Right Column: Interactive anchor for Hero 3D Robot */}
           <div
-            className="lg:col-span-5 relative hidden lg:block h-[480px]"
+            className="lg:col-span-5 relative hidden lg:block h-[500px] pointer-events-auto cursor-grab active:cursor-grabbing select-none touch-none"
             data-robot-anchor="hero"
             data-robot-side="right"
+            title="Drag to move or rotate the robot · Double-click to reset"
+            onPointerDown={handleRobotPointerDown}
+            onPointerMove={handleRobotPointerMove}
+            onPointerUp={handleRobotPointerUp}
+            onPointerCancel={handleRobotPointerUp}
+            onDoubleClick={resetRobotDrag}
             aria-hidden="true"
           />
         </div>

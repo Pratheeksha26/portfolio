@@ -5,6 +5,13 @@ export interface StageInteractionState {
   hoveredProjectNormY: number | null;
   hoveredSkillName: string | null;
   robotCommand: { type: RobotCommandType; seq: number } | null;
+  robotDrag: {
+    yaw: number;
+    pitch: number;
+    offsetX: number;
+    offsetY: number;
+    isDragging: boolean;
+  };
 }
 
 export const stageState: StageInteractionState = {
@@ -12,6 +19,13 @@ export const stageState: StageInteractionState = {
   hoveredProjectNormY: null,
   hoveredSkillName: null,
   robotCommand: null,
+  robotDrag: {
+    yaw: 0,
+    pitch: 0,
+    offsetX: 0,
+    offsetY: 0,
+    isDragging: false,
+  },
 };
 
 type StageListener = () => void;
@@ -52,5 +66,27 @@ export function triggerRobotWave(): void {
 export function triggerRobotBarrelRoll(): void {
   commandSeq += 1;
   stageState.robotCommand = { type: "barrelRoll", seq: commandSeq };
+  emit();
+}
+
+export function setRobotDrag(
+  yaw: number,
+  pitch: number,
+  offsetX: number,
+  offsetY: number,
+  isDragging: boolean
+): void {
+  stageState.robotDrag = { yaw, pitch, offsetX, offsetY, isDragging };
+  emit();
+}
+
+export function resetRobotDrag(): void {
+  stageState.robotDrag = {
+    yaw: 0,
+    pitch: 0,
+    offsetX: 0,
+    offsetY: 0,
+    isDragging: false,
+  };
   emit();
 }
