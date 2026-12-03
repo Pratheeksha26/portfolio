@@ -11,6 +11,8 @@ export function Skills() {
       eyebrow="04 — Skills"
       title="Skills & tools"
       subtitle="Technologies I work with across ML pipelines, data systems, and web apps."
+      data-robot-anchor="skills"
+      data-robot-side="right"
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {SKILL_GROUPS.map((group, idx) => (

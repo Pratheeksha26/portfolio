@@ -1,4 +1,4 @@
-# 🚀 Career Guidance AI Chatbot
+# 1. 🚀 Career Guidance AI Chatbot
 
 A state-of-the-art career guidance platform powered by Artificial Intelligence. This comprehensive ecosystem helps students and professionals navigate their career paths through intelligent counseling, resume optimization, and high-fidelity interview simulations.
 
@@ -150,7 +150,9 @@ career-guidance-chatbot/
 ## ⚖️ License
 Distributed under the MIT License. See `LICENSE` for more information.
 
-# GrievanceTracker
+---
+
+# 2. GrievanceTracker
 
 <p align="center">
   <strong>A role-based grievance registration and tracking system built with ASP.NET Web Forms.</strong>
@@ -625,8 +627,10 @@ No license has been specified for this repository. Add a license file before mak
 - GitHub: https://github.com/Pratheeksha26/GrievanceTracker
 - Main project: `GrievanceTracker.csproj`
 
+---
 
-# Tailor Service
+
+# 3. Tailor Service
 
 Tailor Service is a native Android application for connecting customers with tailors. It provides role-based dashboards for **customers, tailors, and administrators**, along with authentication, garment measurements, appointments, and appointment status tracking.
 
@@ -922,8 +926,9 @@ No license has been specified for this repository. Add a `LICENSE` file if you i
 
 - GitHub: [@Pratheeksha26](https://github.com/Pratheeksha26)
 
+---
 
-# Phoenix-Aesthetic
+# 4. Phoenix-Aesthetic
 
 **Phoenix Aesthetics** is a personalized fashion and skincare recommendation platform that leverages AI to deliver tailored style and beauty suggestions. The platform features two intelligent chatbots—one dedicated to **fashion** and the other to **skincare**—designed to provide users with recommendations based on individual preferences, such as **body type**, **skin concerns**, **allergies**, and more.
 
@@ -977,8 +982,9 @@ To set up Phoenix Aesthetics on your local machine:
 - Vyshnavi-S
 - vanshigatti
 
+---
 
-# Multi-Modal RAG System
+# 5. Multi-Modal RAG System
 
 ## 🎯 System Overview
 
@@ -1368,8 +1374,9 @@ CUDA out of memory
 
 *This documentation provides a comprehensive overview of the Multi-Modal RAG system. For specific implementation details and advanced configuration options, refer to the source code and configuration files.*
 
+---
 
-# Sentiment Analysis of Women’s Clothing Reviews
+# 6. Sentiment Analysis of Women’s Clothing Reviews
 A machine-learning project that analyzes customer reviews from an e-commerce clothing dataset and predicts whether a review has a Good (positive) or Poor (negative) sentiment.
 
 ## Table of Contents
@@ -1701,10 +1708,9 @@ Contributions are welcome.
 
 No license has been specified for this repository. Add a license file before permitting commercial or open-source reuse.
 
+---
 
-# Ybi_foundation_project
-
-# Movie Recommendation System
+# 7. Movie Recommendation System
 
 ## Movie Recommendation System: Powered by Close Match Algorithm
 Movie Recommendation System is a groundbreaking recommendation system engineered specifically for movie enthusiasts. Powered by the Close Match algorithm, Movie Recommendation System meticulously analyzes user inputs, accommodating even the subtlest variations, to suggest movies that closely align with users' preferences.

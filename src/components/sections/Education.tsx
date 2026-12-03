@@ -9,6 +9,8 @@ export function Education() {
       eyebrow="05 — Education"
       title="Education"
       subtitle="Academic background in computer applications, AI, and data science."
+      data-robot-anchor="education"
+      data-robot-side="right"
     >
       <div className="relative border-l border-border ml-3 pl-8 space-y-6 max-w-4xl">
         {EDUCATION.map((edu, idx) => (

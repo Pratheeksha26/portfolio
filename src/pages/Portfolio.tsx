@@ -11,6 +11,7 @@ import { Hackathons } from "@/components/sections/Hackathons";
 import { Certificates } from "@/components/sections/Certificates";
 import { Contact } from "@/components/sections/Contact";
 import { ScrollStateSync } from "@/components/three/ScrollStateSync";
+import { RobotBubbleControl } from "@/components/three/RobotBubbleControl";
 import { scheduleRobotPreload, useGraphicsTier } from "@/lib/3d";
 
 const Stage = lazy(() => import("@/components/three/Stage"));
@@ -57,6 +58,7 @@ export default function Portfolio() {
           <Stage tier={tier} />
         </Suspense>
       )}
+      {tier !== "off" && <RobotBubbleControl />}
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-primary-foreground focus:text-sm focus:font-medium"

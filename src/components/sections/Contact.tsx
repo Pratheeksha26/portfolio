@@ -102,6 +102,8 @@ export function Contact() {
       eyebrow="08 — Contact"
       title="Get in touch"
       subtitle="Open to internships and full-time roles. The fastest way to reach me is email."
+      data-robot-anchor="contact"
+      data-robot-side="right"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <Reveal className="lg:col-span-6 space-y-6">

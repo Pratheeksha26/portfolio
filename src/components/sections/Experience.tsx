@@ -9,6 +9,8 @@ export function Experience() {
       eyebrow="03 — Experience"
       title="Where I've worked"
       subtitle="Data science and machine learning internships focused on NLP and retrieval systems."
+      data-robot-anchor="experience"
+      data-robot-side="right"
     >
       <div className="relative border-l border-border ml-3 pl-8 space-y-8 max-w-4xl">
         {EXPERIENCES.map((exp, idx) => (

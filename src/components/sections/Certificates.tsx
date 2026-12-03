@@ -10,6 +10,8 @@ export function Certificates() {
       eyebrow="07 — Certificates"
       title="Certificates & awards"
       subtitle="Verified coursework and academic recognition."
+      data-robot-anchor="certificates"
+      data-robot-side="right"
     >
       <div className="space-y-10">
         {/* Certificates */}

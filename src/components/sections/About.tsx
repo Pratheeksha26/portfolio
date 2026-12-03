@@ -10,6 +10,8 @@ export function About() {
       id="about"
       eyebrow="01 — About"
       title="Engineering ML systems end to end"
+      data-robot-anchor="about"
+      data-robot-side="left"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Plain 3–4 sentence narrative */}

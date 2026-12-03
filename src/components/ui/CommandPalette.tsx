@@ -18,7 +18,9 @@ import {
   Github,
   Hash,
   Linkedin,
+  Rocket,
   Search,
+  Sparkles,
 } from "lucide-react";
 import {
   Dialog,
@@ -27,6 +29,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { PROJECTS } from "@/data/projects";
+import { toggle3DEffects, useGraphicsTier } from "@/lib/3d";
+import { triggerRobotBarrelRoll } from "@/lib/stageState";
 
 interface CommandPaletteContextValue {
   open: boolean;
@@ -87,6 +91,7 @@ function CommandPalette({
 }) {
   const [location, setLocation] = useLocation();
   const lenis = useLenis();
+  const tier = useGraphicsTier();
 
   useEffect(() => {
     if (!lenis) return;
@@ -143,6 +148,19 @@ function CommandPalette({
     },
     [onOpenChange]
   );
+
+  const flyRobotHome = useCallback(() => {
+    jumpToSection("#home");
+    window.setTimeout(() => {
+      triggerRobotBarrelRoll();
+    }, 120);
+  }, [jumpToSection]);
+
+  const handleToggle3D = useCallback(() => {
+    onOpenChange(false);
+    const next = toggle3DEffects();
+    toast.success(next ? "3D effects enabled" : "3D effects paused");
+  }, [onOpenChange]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -215,6 +233,29 @@ function CommandPalette({
               heading="Actions"
               className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-muted-foreground"
             >
+              <Command.Item
+                value="fly robot home barrel roll top"
+                onSelect={flyRobotHome}
+                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-foreground/90 cursor-pointer aria-selected:bg-secondary aria-selected:text-primary"
+              >
+                <Rocket size={14} className="text-muted-foreground" />
+                <span>Fly robot home</span>
+              </Command.Item>
+
+              <Command.Item
+                value="toggle 3d effects graphics performance"
+                onSelect={handleToggle3D}
+                className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm text-foreground/90 cursor-pointer aria-selected:bg-secondary aria-selected:text-primary"
+              >
+                <span className="flex items-center gap-3">
+                  <Sparkles size={14} className="text-muted-foreground" />
+                  <span>Toggle 3D effects</span>
+                </span>
+                <span className="text-xs font-mono text-muted-foreground">
+                  {tier === "off" ? "Off" : tier === "lite" ? "Lite" : "On"}
+                </span>
+              </Command.Item>
+
               <Command.Item
                 value="copy email pratheeksha2606@gmail.com"
                 onSelect={copyEmail}

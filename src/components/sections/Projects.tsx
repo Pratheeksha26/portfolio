@@ -74,6 +74,8 @@ export function Projects() {
       eyebrow="02 — Projects"
       title="Selected work"
       subtitle="End-to-end AI/ML systems, retrieval pipelines, and full-stack applications."
+      data-robot-anchor="projects"
+      data-robot-side="right"
     >
       {/* Category Filter */}
       <div className="flex flex-wrap items-center gap-2 mb-10" role="group" aria-label="Filter projects by category">

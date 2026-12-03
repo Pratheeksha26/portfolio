@@ -10,6 +10,8 @@ export function Hackathons() {
       eyebrow="06 — Hackathons"
       title="Hackathons"
       subtitle="Rapid prototypes built under time constraints."
+      data-robot-anchor="hackathons"
+      data-robot-side="left"
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {HACKATHONS.map((item, idx) => (

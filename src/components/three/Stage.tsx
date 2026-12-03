@@ -1,9 +1,7 @@
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { PerspectiveCamera, useGLTF } from "@react-three/drei";
-import * as THREE from "three";
+import { PerspectiveCamera } from "@react-three/drei";
 import {
-  ROBOT_MODEL_URL,
   readCssHslColor,
   type GraphicsTier,
 } from "@/lib/3d";
@@ -12,6 +10,7 @@ import {
   scrollState,
   subscribeScrollActivity,
 } from "@/lib/scrollState";
+import { FlyingRobot } from "@/components/three/FlyingRobot";
 
 interface StageProps {
   tier: Exclude<GraphicsTier, "off">;
@@ -65,76 +64,6 @@ function FrameController() {
   return null;
 }
 
-function RobotAnchorPreview({ tier }: { tier: Exclude<GraphicsTier, "off"> }) {
-  const { scene } = useGLTF(ROBOT_MODEL_URL);
-  const groupRef = useRef<THREE.Group>(null);
-  const { viewport } = useThree();
-
-  useEffect(() => {
-    return () => {
-      scene.traverse((obj) => {
-        if ((obj as THREE.Mesh).isMesh) {
-          const mesh = obj as THREE.Mesh;
-          mesh.geometry?.dispose();
-          if (Array.isArray(mesh.material)) {
-            mesh.material.forEach((m) => m.dispose());
-          } else {
-            mesh.material?.dispose();
-          }
-        }
-      });
-    };
-  }, [scene]);
-
-  useFrame((state, delta) => {
-    if (!groupRef.current) return;
-    const t = state.clock.getElapsedTime();
-
-    const targetX = viewport.width * 0.24;
-    const targetY = Math.sin(t * 1.4) * 0.06;
-
-    groupRef.current.position.x = THREE.MathUtils.damp(
-      groupRef.current.position.x,
-      targetX,
-      5,
-      delta
-    );
-    groupRef.current.position.y = THREE.MathUtils.damp(
-      groupRef.current.position.y,
-      targetY,
-      5,
-      delta
-    );
-
-    const rotY =
-      tier === "full"
-        ? scrollState.pointerX * 0.42
-        : Math.sin(t * 0.6) * 0.15;
-    const rotX = tier === "full" ? -scrollState.pointerY * 0.18 : 0;
-
-    groupRef.current.rotation.y = THREE.MathUtils.damp(
-      groupRef.current.rotation.y,
-      rotY,
-      5,
-      delta
-    );
-    groupRef.current.rotation.x = THREE.MathUtils.damp(
-      groupRef.current.rotation.x,
-      rotX,
-      5,
-      delta
-    );
-  });
-
-  const scale = tier === "lite" ? 2.4 : 3.2;
-
-  return (
-    <group ref={groupRef} scale={scale}>
-      <primitive object={scene} />
-    </group>
-  );
-}
-
 export default function Stage({ tier }: StageProps) {
   const colors = useMemo(
     () => ({
@@ -169,7 +98,7 @@ export default function Stage({ tier }: StageProps) {
         <FrameController />
 
         <Suspense fallback={null}>
-          <RobotAnchorPreview tier={tier} />
+          <FlyingRobot tier={tier} />
         </Suspense>
       </Canvas>
     </div>
