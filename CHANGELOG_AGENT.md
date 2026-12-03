@@ -180,3 +180,17 @@ Running log of decisions, changes, and verification results across upgrade phase
 ### Verification
 - `pnpm typecheck`: passed.
 - `pnpm build`: passed (`index-D5vlyba8.js`: `588.45 kB` / `188.40 kB` gzip, `index-CLPyEVtI.css`: `50.57 kB` / `8.93 kB` gzip).
+
+---
+
+## Phase 11 — SEO, social, and accessibility
+
+### Changes
+- Updated `index.html` with descriptive title (`Pratheeksha — AI/ML Engineer`), meta description (137 chars), canonical URL, Open Graph tags, Twitter card tags, favicon/apple-touch-icon links, and JSON-LD `Person` structured data.
+- Added `public/robots.txt` and `public/sitemap.xml` covering `/` and all 7 `/projects/:slug` routes.
+- Added skip-to-content links (`#main-content`) to `Portfolio.tsx`, `ProjectCaseStudy.tsx`, and `not-found.tsx`, plus dynamic `document.title` updates per case study.
+- Restyled `src/pages/not-found.tsx` to match the design system with `<Navbar />`, `<Footer />`, and `.surface` layout.
+
+### Verification
+- `pnpm typecheck`: passed.
+- `pnpm build`: passed (`index-Da3NuFP_.js`: `589.53 kB` / `188.54 kB` gzip, `index-BAFCN7jv.css`: `51.35 kB` / `9.08 kB` gzip).

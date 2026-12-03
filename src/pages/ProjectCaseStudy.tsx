@@ -41,7 +41,13 @@ export default function ProjectCaseStudy() {
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
-  }, [params?.slug]);
+    if (project) {
+      document.title = `${project.title} — Pratheeksha`;
+    }
+    return () => {
+      document.title = "Pratheeksha — AI/ML Engineer";
+    };
+  }, [params?.slug, project]);
 
   if (!project) {
     return <NotFound />;
@@ -51,8 +57,14 @@ export default function ProjectCaseStudy() {
 
   return (
     <div className="min-h-screen font-sans selection:bg-primary/30 selection:text-foreground">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-primary-foreground focus:text-sm focus:font-medium"
+      >
+        Skip to content
+      </a>
       <Navbar />
-      <main className="mx-auto max-w-4xl px-4 sm:px-6 pt-32 pb-24">
+      <main id="main-content" className="mx-auto max-w-4xl px-4 sm:px-6 pt-32 pb-24">
         <Link
           href="/#projects"
           className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-8"
