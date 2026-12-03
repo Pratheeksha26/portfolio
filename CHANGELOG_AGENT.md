@@ -33,3 +33,21 @@ Running log of decisions, changes, and verification results across upgrade phase
 - `pnpm typecheck`: passed (0 errors).
 - `pnpm build`: passed (`dist/assets/index-BfcVYMjV.js`: `1,493.59 kB`, gzip `431.24 kB`; `dist/assets/index-DIcDgiGc.css`: `53.88 kB`, gzip `9.27 kB`).
 - Visual check of Draco-compressed `ai_robot.glb` via browser subagent could not run because Chrome remote debugging (`DevToolsActivePort`) was unavailable; added verification item to `TODO_FOR_OWNER.md`.
+
+---
+
+## Phase 2 — Performance of the 3D + background layer
+
+### Changes
+- Removed `src/components/ui/NeuralBackground.tsx` (continuous particle canvas) and replaced it with a lightweight static CSS radial + subtle grid background in `src/index.css`.
+- Removed `src/components/ui/ScrollingRobot.tsx` (full-page fixed wandering scroll rig) and rebuilt `src/components/ui/Robot3D.tsx` to live in the Hero right column.
+- Lazy-loaded `Robot3D` via `React.lazy` + `Suspense` inside `src/components/sections/Hero.tsx`, gated on `(min-width: 1024px)` and `!prefers-reduced-motion`, fading/scaling gently on scroll.
+- Configured `<Canvas dpr={[1, 1.5]} frameloop={isVisible ? "always" : "never"}>` with an `IntersectionObserver` so WebGL pauses when scrolled out of view.
+- Added smooth cursor-tracking head/body lerp on fine-pointer desktop devices (`(pointer: fine)`), replaced remote `<Environment preset="night" />` fetch with local hemisphere/directional/point lighting, and preloaded `/ai_robot.glb` via `useGLTF.preload`.
+
+### Verification & Bundle Sizes
+- `pnpm typecheck`: passed.
+- `pnpm build`:
+  - `dist/assets/index-Cv2W8Wdb.js`: `446.11 kB` | gzip `141.20 kB` (target < 200 KB gzip met; down from 431.24 kB gzip).
+  - `dist/assets/Robot3D-EiMBaZeC.js` (lazy chunk): `978.47 kB` | gzip `266.33 kB`.
+  - `dist/assets/index-Bo57JsAc.css`: `53.82 kB` | gzip `9.21 kB`.

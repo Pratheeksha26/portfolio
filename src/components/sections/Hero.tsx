@@ -1,8 +1,35 @@
-import { motion } from "framer-motion";
-import { ArrowRight, Github, Linkedin, Mail, Terminal } from "lucide-react";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { Github, Linkedin, Mail, Terminal } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
+const Robot3D = lazy(() => import("@/components/ui/Robot3D"));
+
 export function Hero() {
+  const prefersReducedMotion = useReducedMotion();
+  const [showRobot, setShowRobot] = useState(false);
+
+  useEffect(() => {
+    const desktopMql = window.matchMedia("(min-width: 1024px)");
+    const motionMql = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const update = () => {
+      setShowRobot(desktopMql.matches && !motionMql.matches);
+    };
+
+    update();
+    desktopMql.addEventListener("change", update);
+    motionMql.addEventListener("change", update);
+    return () => {
+      desktopMql.removeEventListener("change", update);
+      motionMql.removeEventListener("change", update);
+    };
+  }, []);
+
+  const { scrollY } = useScroll();
+  const robotOpacity = useTransform(scrollY, [0, 500], [1, 0]);
+  const robotScale = useTransform(scrollY, [0, 500], [1, 0.88]);
+
   const scrollTo = (href: string) => {
     const element = document.querySelector(href);
     if (element) element.scrollIntoView({ behavior: "smooth" });
@@ -150,9 +177,27 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Right Column: 3D Asset */}
-          <div className="lg:col-span-5 relative hidden lg:block h-[500px]">
-            {/* The ScrollingRobot will position itself here initially */}
+          {/* Right Column: 3D Asset (desktop & no reduced-motion only) */}
+          <div className="lg:col-span-5 relative hidden lg:block h-[480px]">
+            {showRobot && !prefersReducedMotion && (
+              <motion.div
+                style={{ opacity: robotOpacity, scale: robotScale }}
+                className="w-full h-full relative"
+              >
+                <Suspense
+                  fallback={
+                    <div
+                      aria-hidden="true"
+                      className="w-full h-full flex items-center justify-center"
+                    >
+                      <div className="w-56 h-56 rounded-full bg-primary/10 blur-3xl" />
+                    </div>
+                  }
+                >
+                  <Robot3D />
+                </Suspense>
+              </motion.div>
+            )}
           </div>
 
         </div>

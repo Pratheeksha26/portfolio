@@ -1,30 +1,43 @@
-import React, { Suspense, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, PerspectiveCamera, Float, ContactShadows, Environment, useGLTF, Html } from '@react-three/drei';
-import * as THREE from 'three';
+import { Suspense, useEffect, useRef, useState } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import {
+  ContactShadows,
+  Float,
+  OrbitControls,
+  PerspectiveCamera,
+  useGLTF,
+} from "@react-three/drei";
+import * as THREE from "three";
 
-function Model({ url, direction }: { url: string; direction: number }) {
-  const { scene } = useGLTF(url);
+const MODEL_URL = "/ai_robot.glb";
+
+interface ModelProps {
+  pointerRef: React.MutableRefObject<{ x: number; y: number }>;
+  isFinePointer: boolean;
+}
+
+function RobotModel({ pointerRef, isFinePointer }: ModelProps) {
+  const { scene } = useGLTF(MODEL_URL);
   const group = useRef<THREE.Group>(null);
 
   useFrame((state, delta) => {
+    if (!group.current) return;
     const t = state.clock.getElapsedTime();
-    if (group.current) {
-      // Idle bobbing and slight head movement
-      const idleRotation = Math.sin(t / 4) / 4;
-      
-      // Target rotation based on travel direction (Math.PI / 3 gives a nice 60 degree turn)
-      const targetRotationY = (direction === 1 ? Math.PI / 3 : -Math.PI / 3);
-      
-      // Smoothly interpolate current rotation towards target
-      group.current.rotation.y = THREE.MathUtils.lerp(
-        group.current.rotation.y, 
-        targetRotationY + idleRotation, 
-        delta * 5
-      );
-      
-      group.current.position.y = Math.sin(t / 2) / 10;
-    }
+
+    const targetY = isFinePointer ? pointerRef.current.x * 0.45 : Math.sin(t / 4) * 0.15;
+    const targetX = isFinePointer ? -pointerRef.current.y * 0.2 : 0;
+
+    group.current.rotation.y = THREE.MathUtils.lerp(
+      group.current.rotation.y,
+      targetY,
+      Math.min(delta * 4, 1)
+    );
+    group.current.rotation.x = THREE.MathUtils.lerp(
+      group.current.rotation.x,
+      targetX,
+      Math.min(delta * 4, 1)
+    );
+    group.current.position.y = Math.sin(t / 2) * 0.08;
   });
 
   return (
@@ -34,48 +47,81 @@ function Model({ url, direction }: { url: string; direction: number }) {
   );
 }
 
-const LoadingState = () => (
-  <Html center>
-    <div className="flex flex-col items-center gap-3">
-      <div className="w-10 h-10 border-4 border-primary/30 border-t-primary rounded-full animate-spin" />
-      <span className="font-mono text-[10px] text-primary uppercase tracking-widest">Compiling_Entity...</span>
-    </div>
-  </Html>
-);
+useGLTF.preload(MODEL_URL);
 
-const Scene = ({ direction }: { direction: number }) => {
+export default function Robot3D() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const pointerRef = useRef({ x: 0, y: 0 });
+  const [isVisible, setIsVisible] = useState(true);
+  const [isFinePointer, setIsFinePointer] = useState(false);
+
+  useEffect(() => {
+    const pointerMql = window.matchMedia("(pointer: fine)");
+    setIsFinePointer(pointerMql.matches);
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!pointerMql.matches) return;
+      pointerRef.current.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointerRef.current.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    };
+
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <>
-      <PerspectiveCamera makeDefault position={[0, 0, 5]} fov={45} />
-      <ambientLight intensity={1} />
-      <pointLight position={[10, 10, 10]} intensity={2} color="#06b6d4" />
-      <pointLight position={[-10, -10, -10]} intensity={1.5} color="#a855f7" />
-      <spotLight position={[0, 5, 0]} angle={0.4} penumbra={1} intensity={3} color="#fbbf24" castShadow />
-      
-      <Suspense fallback={<LoadingState />}>
-        <Float speed={1.5} rotationIntensity={0.8} floatIntensity={0.8}>
-          <Model url="/ai_robot.glb" direction={direction} />
-        </Float>
-        <Environment preset="night" />
-        <ContactShadows position={[0, -2, 0]} opacity={0.6} scale={10} blur={2.5} far={4} />
-      </Suspense>
+    <div
+      ref={containerRef}
+      className="w-full h-full min-h-[420px] relative cursor-grab active:cursor-grabbing"
+      aria-hidden="true"
+    >
+      <Canvas
+        dpr={[1, 1.5]}
+        frameloop={isVisible ? "always" : "never"}
+        camera={{ position: [0, 0, 5], fov: 45 }}
+      >
+        <PerspectiveCamera makeDefault position={[0, 0, 5]} fov={45} />
+        <ambientLight intensity={1.1} />
+        <hemisphereLight args={["#22d3ee", "#0b1120", 1.1]} />
+        <directionalLight position={[4, 6, 4]} intensity={1.8} color="#e0f2fe" />
+        <pointLight position={[8, 6, 8]} intensity={1.8} color="#06b6d4" />
+        <pointLight position={[-8, -6, -6]} intensity={1.1} color="#38bdf8" />
 
-      <OrbitControls 
-        enableZoom={false} 
-        enablePan={false} 
-        autoRotate={false}
-        minPolarAngle={Math.PI / 2.5}
-        maxPolarAngle={Math.PI / 1.5}
-      />
-    </>
-  );
-};
+        <Suspense fallback={null}>
+          <Float speed={1.2} rotationIntensity={0.35} floatIntensity={0.45}>
+            <RobotModel pointerRef={pointerRef} isFinePointer={isFinePointer} />
+          </Float>
+          <ContactShadows
+            position={[0, -2, 0]}
+            opacity={0.45}
+            scale={9}
+            blur={2.4}
+            far={4}
+          />
+        </Suspense>
 
-export function Robot3D({ direction = 1 }: { direction?: number }) {
-  return (
-    <div className="w-full h-full min-h-[400px] relative cursor-grab active:cursor-grabbing">
-      <Canvas shadows dpr={[1, 2]} camera={{ position: [0, 0, 5], fov: 50 }}>
-        <Scene direction={direction} />
+        <OrbitControls
+          enableZoom={false}
+          enablePan={false}
+          autoRotate={false}
+          minPolarAngle={Math.PI / 2.4}
+          maxPolarAngle={Math.PI / 1.6}
+        />
       </Canvas>
     </div>
   );
