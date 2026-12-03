@@ -101,3 +101,21 @@ Running log of decisions, changes, and verification results across upgrade phase
 ### Verification
 - `pnpm typecheck`: passed.
 - `pnpm build`: passed (`index-kSTerHgE.js`: `439.97 kB` / `140.18 kB` gzip, `index-0rDHIXGR.css`: `54.41 kB` / `9.41 kB` gzip).
+
+---
+
+## Phase 6 — Projects
+
+### Changes
+- Created `src/data/projects.ts` with typed `Project` model and migrated all 7 projects (`CareerGuide AI`, `Multi-Modal RAG System`, `Phoenix Aesthetics`, `Sentiment Analysis of Reviews`, `Movie Recommendation System`, `Tailor Service`, `Grievance Tracker`) preserving real GitHub/live URLs and tech stacks.
+- Rewrote project summaries to 1–2 plain, specific sentences; removed vague metric chips (`Zero-Bias Filter`, `93% Relevance S-Score` moved to case study with `TODO(pratheeksha)` confirmation notes).
+- Rebuilt `src/components/sections/Projects.tsx`:
+  - 3 featured project cards (`CareerGuide AI`, `Multi-Modal RAG System`, `Phoenix Aesthetics`) with media slot (`video` -> `img` -> clean TODO placeholder frame) and View case study / Live / Code links.
+  - Compact rows for the remaining 4 projects.
+  - Lightweight category filter pills (`All`, `AI/ML`, `Full-Stack`, `Mobile`).
+- Created `src/pages/ProjectCaseStudy.tsx` (`/projects/:slug` route in `src/App.tsx`) with Problem -> Approach -> Architecture -> Stack -> Result -> What I learned sections and architecture diagram placeholder/image support.
+- Added `vercel.json` with SPA rewrite rule (`/(.*) -> /index.html`) and updated `Navbar.tsx` hash navigation from sub-routes.
+
+### Verification
+- `pnpm typecheck`: passed.
+- `pnpm build`: passed (`index-DIVLZPi5.js`: `454.88 kB` / `143.68 kB` gzip, `index-joHYtnTl.css`: `55.94 kB` / `9.68 kB` gzip).

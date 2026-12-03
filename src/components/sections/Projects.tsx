@@ -1,169 +1,263 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { Link } from "wouter";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, ExternalLink, Github, Image as ImageIcon } from "lucide-react";
 import { Section } from "@/components/ui/Section";
-import { Github, ArrowUpRight, ExternalLink } from "lucide-react";
+import { PROJECTS, type Project, type ProjectCategory } from "@/data/projects";
+import { cn } from "@/lib/utils";
 
-interface Project {
-  title: string;
-  type: string;
-  date: string;
-  desc: string;
-  metrics: string[];
-  tech: string[];
-  github: string;
-  live?: string;
+const CATEGORIES: Array<"All" | ProjectCategory> = [
+  "All",
+  "AI/ML",
+  "Full-Stack",
+  "Mobile",
+];
+
+function ProjectMedia({ project }: { project: Project }) {
+  if (project.links.demoVideo) {
+    return (
+      <video
+        src={project.links.demoVideo}
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="w-full h-full object-cover rounded-lg border border-border"
+      />
+    );
+  }
+
+  if (project.media?.cover) {
+    return (
+      <img
+        src={project.media.cover}
+        alt={`${project.title} preview`}
+        loading="lazy"
+        decoding="async"
+        width={1200}
+        height={675}
+        className="w-full h-full object-cover rounded-lg border border-border"
+      />
+    );
+  }
+
+  return (
+    <div
+      className="w-full h-full min-h-[200px] rounded-lg border border-dashed border-border bg-secondary/40 flex flex-col items-center justify-center p-6 text-center"
+      aria-label={`Media placeholder for ${project.title}`}
+    >
+      <ImageIcon size={24} className="text-muted-foreground mb-2" aria-hidden="true" />
+      <p className="text-xs font-mono text-muted-foreground">
+        TODO(pratheeksha): Add screenshot or demo video
+      </p>
+      <p className="text-xs text-muted-foreground/80 mt-1">
+        {project.title}
+      </p>
+    </div>
+  );
 }
 
 export function Projects() {
-  const projects: Project[] = [
-    {
-      title: "CareerGuide AI",
-      type: "Full-Stack AI Project",
-      date: "2025",
-      desc: "Comprehensive AI career companion providing personalized roadmaps, integrated aptitude training modules, and intelligent study material synthesis for students and professionals.",
-      metrics: ["AI Roadmap Logic", "Adaptive Aptitude"],
-      tech: ["React", "Tailwind", "Gemini AI", "Vercel"],
-      github: "https://github.com/Pratheeksha26/career_guide-ai",
-      live: "https://career-guide-ai-beta.vercel.app"
-    },
-    {
-      title: "Multi-Modal RAG System",
-      type: "AI Engineering Internship",
-      date: "Mar 2025 – Jun 2025",
-      desc: "Advanced multi-modal retrieval engine integrating semantic search across document corpus, automated YouTube insight extraction, and predictive NL→SQL bridging.",
-      metrics: ["Cross-Modal Sync", "VDB: Pinecone"],
-      tech: ["Pinecone", "Ollama", "Multi-Agent System"],
-      github: "https://github.com/Pratheeksha26/passion-project-doc-analysis-using-llms"
-    },
-    {
-      title: "Sentiment Analysis of Reviews",
-      type: "Internship Project",
-      date: "Jun 2024 - Jul 2024",
-      desc: "Analyzed women's clothing reviews to provide business insights using various machine learning models.",
-      metrics: ["91.2% Test Accuracy", "Zero-Bias Filter"],
-      tech: ["Naive Bayes", "Random Forest", "SVM"],
-      github: "https://github.com/Pratheeksha26/Sentiment_Analysis"
-    },
-    {
-      title: "Movie Recommendation System",
-      type: "Academic Project",
-      date: "May 2024 - Jun 2024",
-      desc: "Real-time recommendation engine suggesting similar movies based on user preferences and content features.",
-      metrics: ["93% Relevance S-Score", "Real-time Vectorization"],
-      tech: ["TF-IDF", "Cosine Similarity", "Pandas"],
-      github: "https://github.com/Pratheeksha26/Ybi_foundation_project"
-    },
-    {
-      title: "Phoenix Aesthetics",
-      type: "Full-Stack ML App",
-      date: "2025",
-      desc: "Heuristic-based skincare and fashion optimization platform utilizing the Gemini API for multi-chatbot aesthetic decision support.",
-      metrics: ["Multi-API Sync", "Heuristic Optimization"],
-      tech: ["Gemini Pro", "SERP API", "Decision Trees"],
-      github: "https://github.com/Pratheeksha26/Phoenix-Aesthetic"
-    },
-    {
-      title: "Tailor Service",
-      type: "Mobile Engineering",
-      date: "2025",
-      desc: "An Android application built with Kotlin for managing tailoring services, including measurements and orders.",
-      metrics: ["Mobile UI", "Native Android"],
-      tech: ["Kotlin", "Android SDK", "Gradle"],
-      github: "https://github.com/Pratheeksha26/tailorservice"
-    },
-    {
-      title: "Grievance Tracker",
-      type: "Full-Stack Web App",
-      date: "2025",
-      desc: "A one-stop platform for reporting civic issues and tracking their resolution in real-time.",
-      metrics: ["Issue Tracking", "Role-based Access"],
-      tech: ["C#", "ASP.NET", "SQL Server", "Bootstrap"],
-      github: "https://github.com/Pratheeksha26/GrievanceTracker"
-    }
-  ];
+  const prefersReducedMotion = useReducedMotion();
+  const [selectedCategory, setSelectedCategory] = useState<"All" | ProjectCategory>("All");
+
+  const filtered =
+    selectedCategory === "All"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === selectedCategory);
+
+  const featured = filtered.filter((p) => p.featured);
+  const others = filtered.filter((p) => !p.featured);
 
   return (
-    <Section id="projects" title="Project Intelligence" subtitle="A selection of high-impact AI/ML implementations built with rigorous software engineering.">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-        {projects.map((project, idx) => (
-          <motion.div
-            key={idx}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: idx * 0.1 }}
-            className="group p-8 border border-border bg-black/40 backdrop-blur-lg relative overflow-hidden flex flex-col h-full"
-          >
-            {/* Project side code-strip */}
-            <div className="absolute top-0 right-0 h-full w-[2px] bg-primary/10 group-hover:bg-primary transition-colors" />
-
-            <div className="mb-6">
-              <div className="flex justify-between items-start mb-4">
-                <span className="font-mono text-[9px] text-primary uppercase tracking-[0.3em] font-bold">
-                   [{project.type}]
-                </span>
-                <span className="font-mono text-[10px] text-white/50 italic">
-                  {project.date}
-                </span>
-              </div>
-              <h3 className="text-2xl font-display font-black text-white tracking-tight leading-tight group-hover:text-primary transition-colors">
-                {project.title.toUpperCase()}
-              </h3>
-            </div>
-
-            <p className="text-sm text-white/80 leading-relaxed mb-6 flex-grow">
-              {project.desc}
-            </p>
-
-            <div className="space-y-6">
-              {/* Metrics Band */}
-              <div className="flex flex-wrap gap-2">
-                {project.metrics.map((m, mIdx) => (
-                  <span key={mIdx} className="px-2 py-0.5 rounded-sm bg-primary/5 border border-primary/20 text-[9px] font-mono font-bold text-primary uppercase tracking-widest">
-                    {m}
-                  </span>
-                ))}
-              </div>
-
-              {/* Technical Stack Component */}
-              <div className="flex flex-wrap gap-3 border-t border-border pt-6">
-                {project.tech.map((t, tIdx) => (
-                  <span key={tIdx} className="text-[10px] font-mono text-white/60 flex items-center gap-1.5 grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all">
-                    <span className="w-1 h-1 rounded-full bg-primary" /> {t}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex flex-col gap-2 border-t border-white/[0.03] pt-4">
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center justify-between w-full font-mono text-xs text-white/50 hover:text-primary transition-colors"
-                >
-                  <div className="flex items-center gap-2">
-                    <Github size={14} /> git_branch --remote
-                  </div>
-                  <ArrowUpRight size={14} />
-                </a>
-                
-                {project.live && (
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center justify-between w-full font-mono text-xs text-white/50 hover:text-primary transition-colors"
-                  >
-                    <div className="flex items-center gap-2">
-                      <ExternalLink size={14} /> live_deploy --view
-                    </div>
-                    <ArrowUpRight size={14} />
-                  </a>
-                )}
-              </div>
-            </div>
-          </motion.div>
-        ))}
+    <Section
+      id="projects"
+      eyebrow="02 — Projects"
+      title="Selected work"
+      subtitle="End-to-end AI/ML systems, retrieval pipelines, and full-stack applications."
+    >
+      {/* Category Filter */}
+      <div className="flex flex-wrap items-center gap-2 mb-10" role="group" aria-label="Filter projects by category">
+        {CATEGORIES.map((category) => {
+          const active = selectedCategory === category;
+          return (
+            <button
+              key={category}
+              type="button"
+              onClick={() => setSelectedCategory(category)}
+              aria-pressed={active}
+              className={cn(
+                "px-4 py-2 rounded-full text-sm font-medium transition-colors border",
+                active
+                  ? "bg-primary text-primary-foreground border-primary"
+                  : "bg-card/60 text-muted-foreground border-border hover:text-foreground hover:border-primary/40"
+              )}
+            >
+              {category}
+            </button>
+          );
+        })}
       </div>
+
+      {/* Featured Projects */}
+      {featured.length > 0 && (
+        <div className="space-y-6 mb-14">
+          {featured.map((project, idx) => (
+            <motion.article
+              key={project.slug}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.45, delay: Math.min(idx * 0.08, 0.24) }}
+              className="surface p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center"
+            >
+              <div className="lg:col-span-5 aspect-video w-full">
+                <ProjectMedia project={project} />
+              </div>
+
+              <div className="lg:col-span-7 flex flex-col justify-between space-y-4">
+                <div>
+                  <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-muted-foreground mb-2">
+                    <span className="text-primary">{project.year}</span>
+                    {project.role && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>{project.role}</span>
+                      </>
+                    )}
+                    {project.status === "live" && (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                        Live
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="text-2xl font-bold text-foreground tracking-tight mb-3">
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="hover:text-primary transition-colors"
+                    >
+                      {project.title}
+                    </Link>
+                  </h3>
+
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                    {project.summary}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-1 rounded-full text-xs font-mono bg-secondary text-foreground/85 border border-border"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4 pt-2">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                  >
+                    View case study
+                    <ArrowUpRight size={15} />
+                  </Link>
+
+                  {project.links.live && (
+                    <a
+                      href={project.links.live}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:text-primary transition-colors"
+                    >
+                      <ExternalLink size={14} />
+                      Live
+                    </a>
+                  )}
+
+                  {project.links.github && (
+                    <a
+                      href={project.links.github}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      <Github size={14} />
+                      Code
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      )}
+
+      {/* Other Projects Compact List */}
+      {others.length > 0 && (
+        <div>
+          <h3 className="type-eyebrow mb-4">More projects</h3>
+          <div className="divide-y divide-border surface overflow-hidden">
+            {others.map((project) => (
+              <div
+                key={project.slug}
+                className="p-5 md:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-secondary/35 transition-colors"
+              >
+                <div className="space-y-1.5 max-w-2xl">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="text-base md:text-lg font-semibold text-foreground hover:text-primary transition-colors"
+                    >
+                      {project.title}
+                    </Link>
+                    <span className="text-xs font-mono text-muted-foreground">
+                      {project.year}
+                    </span>
+                  </div>
+                  <p className="type-small">{project.summary}</p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 rounded-full text-xs font-mono bg-secondary/80 text-muted-foreground border border-border"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-4 shrink-0">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline py-2"
+                  >
+                    Case study
+                    <ArrowUpRight size={14} />
+                  </Link>
+                  {project.links.github && (
+                    <a
+                      href={project.links.github}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      aria-label={`${project.title} source code on GitHub`}
+                      className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors py-2"
+                    >
+                      <Github size={15} />
+                      <span>Code</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </Section>
   );
 }
