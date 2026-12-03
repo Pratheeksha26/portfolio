@@ -1,15 +1,11 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   AnimatePresence,
   motion,
   useReducedMotion,
-  useScroll,
-  useTransform,
 } from "framer-motion";
 import { ArrowDown, ArrowRight, FileText, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-
-const Robot3D = lazy(() => import("@/components/ui/Robot3D"));
 
 const ROTATING_PHRASES = ["LLM apps", "RAG pipelines", "ML models"];
 
@@ -36,25 +32,7 @@ const SOCIAL_LINKS = [
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
-  const [showRobot, setShowRobot] = useState(false);
   const [phraseIndex, setPhraseIndex] = useState(0);
-
-  useEffect(() => {
-    const desktopMql = window.matchMedia("(min-width: 1024px)");
-    const motionMql = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const update = () => {
-      setShowRobot(desktopMql.matches && !motionMql.matches);
-    };
-
-    update();
-    desktopMql.addEventListener("change", update);
-    motionMql.addEventListener("change", update);
-    return () => {
-      desktopMql.removeEventListener("change", update);
-      motionMql.removeEventListener("change", update);
-    };
-  }, []);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -63,10 +41,6 @@ export function Hero() {
     }, 2800);
     return () => window.clearInterval(id);
   }, [prefersReducedMotion]);
-
-  const { scrollY } = useScroll();
-  const robotOpacity = useTransform(scrollY, [0, 500], [1, 0]);
-  const robotScale = useTransform(scrollY, [0, 500], [1, 0.88]);
 
   const scrollTo = (href: string) => {
     const element = document.querySelector(href);
@@ -201,28 +175,13 @@ export function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column: 3D Robot (desktop & reduced-motion aware) */}
-          <div className="lg:col-span-5 relative hidden lg:block h-[480px]">
-            {showRobot && !prefersReducedMotion && (
-              <motion.div
-                style={{ opacity: robotOpacity, scale: robotScale }}
-                className="w-full h-full relative"
-              >
-                <Suspense
-                  fallback={
-                    <div
-                      aria-hidden="true"
-                      className="w-full h-full flex items-center justify-center"
-                    >
-                      <div className="w-56 h-56 rounded-full bg-primary/10 blur-3xl" />
-                    </div>
-                  }
-                >
-                  <Robot3D />
-                </Suspense>
-              </motion.div>
-            )}
-          </div>
+          {/* Right Column: Anchor spacer for global 3D Robot */}
+          <div
+            className="lg:col-span-5 relative hidden lg:block h-[480px]"
+            data-robot-anchor="hero"
+            data-robot-side="right"
+            aria-hidden="true"
+          />
         </div>
       </div>
 
