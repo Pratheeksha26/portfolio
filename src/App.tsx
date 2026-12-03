@@ -1,22 +1,26 @@
-import type { ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { ReactLenis } from "lenis/react";
 import { useReducedMotion } from "framer-motion";
+import { Analytics } from "@vercel/analytics/react";
 import { Toaster } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CommandPaletteProvider } from "@/components/ui/CommandPalette";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import Portfolio from "@/pages/Portfolio";
-import ProjectCaseStudy from "@/pages/ProjectCaseStudy";
-import NotFound from "@/pages/not-found";
+
+const ProjectCaseStudy = lazy(() => import("@/pages/ProjectCaseStudy"));
+const NotFound = lazy(() => import("@/pages/not-found"));
 
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Portfolio} />
-      <Route path="/projects/:slug" component={ProjectCaseStudy} />
-      <Route component={NotFound} />
-    </Switch>
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
+      <Switch>
+        <Route path="/" component={Portfolio} />
+        <Route path="/projects/:slug" component={ProjectCaseStudy} />
+        <Route component={NotFound} />
+      </Switch>
+    </Suspense>
   );
 }
 
@@ -43,6 +47,8 @@ function App() {
             <ScrollProgress />
             <Router />
             <Toaster theme="dark" position="bottom-right" />
+            {/* TODO(pratheeksha): Enable Web Analytics in your Vercel project dashboard */}
+            <Analytics />
           </CommandPaletteProvider>
         </SmoothScroll>
       </WouterRouter>

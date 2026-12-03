@@ -24,4 +24,6 @@ Items below require real assets, confirmation, or external dashboard setup that 
 ## External Services & Deployment
 - [ ] **Formspree contact form**: Create a Formspree form, set `VITE_FORMSPREE_ENDPOINT` in Vercel Environment Variables (and `.env` locally if testing).
 - [ ] **Vercel Analytics**: Enable Web Analytics in your Vercel project dashboard.
+- [ ] **Case study learnings & screenshots**: Fill in the `TODO(pratheeksha)` `learnings` / notes in `src/data/projects.ts` and add `docs/preview.png` for `README.md`.
+- [ ] **Browser & Lighthouse QA**: Run `pnpm build && pnpm serve`, verify visually across `360px`, `390px`, `768px`, `1024px`, and `1440px` (plus keyboard navigation and `⌘K` palette), and run Lighthouse (mobile) targeting Performance >= 90, Accessibility >= 95, Best Practices >= 95, SEO >= 95.
 - [ ] **Merge & deploy**: Review branch `redesign`, test locally, then merge into `master` / `main` to deploy.

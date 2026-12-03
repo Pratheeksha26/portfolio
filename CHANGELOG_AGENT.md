@@ -194,3 +194,27 @@ Running log of decisions, changes, and verification results across upgrade phase
 ### Verification
 - `pnpm typecheck`: passed.
 - `pnpm build`: passed (`index-Da3NuFP_.js`: `589.53 kB` / `188.54 kB` gzip, `index-BAFCN7jv.css`: `51.35 kB` / `9.08 kB` gzip).
+
+---
+
+## Phase 12 — Analytics, README, final QA
+
+### Changes
+- Installed `@vercel/analytics` (`2.0.1`) and rendered `<Analytics />` from `@vercel/analytics/react` in `src/App.tsx`.
+- Lazy-loaded `/projects/:slug` (`ProjectCaseStudy`) and `NotFound` routes in `src/App.tsx` via `React.lazy` + `Suspense`.
+- Rewrote `README.md` with live URL, tech stack, features, local setup, environment variables, folder structure, how to add projects, and Vercel deployment instructions.
+
+### Final QA Results
+- `pnpm typecheck`: passed (0 errors).
+- `pnpm build`: passed:
+  - `dist/index.html`: `2.54 kB` | gzip `0.89 kB`
+  - `dist/assets/index-BAFCN7jv.css`: `51.35 kB` | gzip `9.08 kB`
+  - `dist/assets/index-D8XoGnG5.js` (initial JS): `585.75 kB` | gzip `188.81 kB` (baseline was `431.24 kB` gzip; target `< 200 kB` gzip met)
+  - `dist/assets/ProjectCaseStudy-DO_GVdYo.js`: `5.80 kB` | gzip `1.76 kB`
+  - `dist/assets/not-found-Dh4qFaAQ.js`: `1.49 kB` | gzip `0.80 kB`
+  - `dist/assets/Robot3D-Dg1MMBFB.js` (lazy desktop 3D chunk): `978.47 kB` | gzip `266.33 kB`
+- `any` type audit across `src/`: 0 matches.
+- Leftover removed file/package reference audit across `src/`: 0 matches.
+- `TODO(pratheeksha)` audit: every placeholder is marked and listed in `TODO_FOR_OWNER.md`.
+- Skipped items (noted in `TODO_FOR_OWNER.md`):
+  - Live Chrome visual check (`360px`–`1440px`), Draco CDN runtime check, and Lighthouse audit could not execute in this environment because Chrome remote debugging (`DevToolsActivePort`) was unavailable and sandbox has no external network access for external link HTTP checks.
