@@ -1,12 +1,10 @@
-import { motion, useReducedMotion } from "framer-motion";
 import { Section } from "@/components/ui/Section";
+import { Reveal } from "@/components/ui/Reveal";
 import { Briefcase, Cpu, MapPin, Wrench } from "lucide-react";
 
 const DAILY_TOOLS = ["Python", "TypeScript", "React", "PyTorch", "Pinecone", "Ollama"];
 
 export function About() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <Section
       id="about"
@@ -15,13 +13,7 @@ export function About() {
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Plain 3–4 sentence narrative */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.45 }}
-          className="lg:col-span-6 space-y-5"
-        >
+        <Reveal className="lg:col-span-6 space-y-5">
           <p className="type-body text-foreground/90">
             I&apos;m an AI/ML engineer and MCA student in Mangalore, focused on
             turning machine learning models into usable software.
@@ -38,16 +30,10 @@ export function About() {
             entry-level AI/ML engineering roles where I can contribute across
             both modeling and application code.
           </p>
-        </motion.div>
+        </Reveal>
 
         {/* Compact 2x2 Bento Grid */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.45, delay: 0.08 }}
-          className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4"
-        >
+        <Reveal delay={0.08} className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="surface p-5">
             <div className="flex items-center gap-2 text-xs font-mono text-primary mb-2.5">
               <Cpu size={14} />
@@ -102,7 +88,7 @@ export function About() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </Reveal>
       </div>
     </Section>
   );

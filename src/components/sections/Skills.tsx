@@ -1,12 +1,10 @@
 import { Link } from "wouter";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/ui/Section";
+import { Reveal } from "@/components/ui/Reveal";
 import { SKILL_GROUPS } from "@/data/skills";
 
 export function Skills() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <Section
       id="skills"
@@ -16,12 +14,9 @@ export function Skills() {
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {SKILL_GROUPS.map((group, idx) => (
-          <motion.div
+          <Reveal
             key={group.title}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.24) }}
+            delay={Math.min(idx * 0.06, 0.2)}
             className="surface p-6 md:p-7"
           >
             <h3 className="type-eyebrow mb-4">{group.title}</h3>
@@ -66,7 +61,7 @@ export function Skills() {
                 );
               })}
             </ul>
-          </motion.div>
+          </Reveal>
         ))}
       </div>
     </Section>

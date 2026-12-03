@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { motion, useReducedMotion } from "framer-motion";
+import { Reveal } from "@/components/ui/Reveal";
 
 interface SectionProps extends React.HTMLAttributes<HTMLElement> {
   id: string;
@@ -19,7 +19,6 @@ export function Section({
   className,
   ...props
 }: SectionProps) {
-  const prefersReducedMotion = useReducedMotion();
   const headingId = title ? `${id}-heading` : undefined;
 
   return (
@@ -31,13 +30,7 @@ export function Section({
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {(eyebrow || title || subtitle) && (
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.45 }}
-            className="mb-12 md:mb-16 max-w-2xl"
-          >
+          <Reveal className="mb-12 md:mb-16 max-w-2xl">
             {eyebrow && <p className="type-eyebrow mb-3">{eyebrow}</p>}
             {title && (
               <h2 id={headingId} className="type-h2 text-foreground">
@@ -47,7 +40,7 @@ export function Section({
             {subtitle && (
               <p className="type-body text-muted-foreground mt-4">{subtitle}</p>
             )}
-          </motion.div>
+          </Reveal>
         )}
         {children}
       </div>

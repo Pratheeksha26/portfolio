@@ -146,3 +146,23 @@ Running log of decisions, changes, and verification results across upgrade phase
 ### Verification
 - `pnpm typecheck`: passed.
 - `pnpm build`: passed (`index-CYY1VVPQ.js`: `478.71 kB` / `155.93 kB` gzip, `index-GHLEoMZs.css`: `54.38 kB` / `9.45 kB` gzip).
+
+---
+
+## Phase 9 — Navigation & interactions
+
+### Changes
+- Installed `lenis` (`1.3.30`) and wrapped `src/App.tsx` with `<ReactLenis root>` inside a `prefers-reduced-motion`-aware `<SmoothScroll>` wrapper.
+- Updated `tsconfig.json` `moduleResolution` from `"Node"` to `"bundler"` so `lenis/react` package exports resolve cleanly in TypeScript.
+- Upgraded `src/components/layout/Navbar.tsx`:
+  - Transparent at top -> `bg-background/70 backdrop-blur-md` after 20px scroll.
+  - Active-section highlighting via `IntersectionObserver`.
+  - Accessible mobile navigation drawer via Radix `Sheet` (focus trap, closes on link click, pauses Lenis while open).
+  - Desktop `⌘K` search button opening the Command Palette.
+- Created `src/components/ui/ScrollProgress.tsx` (2px top accent bar driven by `useScroll()`, disabled under reduced motion).
+- Created `src/components/ui/CommandPalette.tsx` (`Cmd/Ctrl + K` via `cmdk` + Radix `Dialog`) with section jumps, project case-study navigation, GitHub/LinkedIn, Resume, and Copy Email (`sonner` toast).
+- Created shared `src/components/ui/Reveal.tsx` (`y: 16 -> 0`, 450ms, `once: true`, reduced-motion safe) and standardized section reveal animations across all sections.
+
+### Verification
+- `pnpm typecheck`: passed.
+- `pnpm build`: passed (`index-ae4JBklk.js`: `588.36 kB` / `188.44 kB` gzip, `index-BxhiqifN.css`: `55.56 kB` / `9.65 kB` gzip).

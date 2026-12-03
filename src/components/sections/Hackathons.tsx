@@ -1,11 +1,9 @@
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";
 import { Section } from "@/components/ui/Section";
+import { Reveal } from "@/components/ui/Reveal";
 import { HACKATHONS } from "@/data/hackathons";
 
 export function Hackathons() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <Section
       id="hackathons"
@@ -15,14 +13,12 @@ export function Hackathons() {
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {HACKATHONS.map((item, idx) => (
-          <motion.article
+          <Reveal
             key={item.projectTitle}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.24) }}
+            delay={Math.min(idx * 0.06, 0.2)}
             className="surface p-6 flex flex-col justify-between"
           >
+            <article className="flex flex-col justify-between h-full">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-primary/10 text-primary border border-primary/25">
@@ -68,7 +64,8 @@ export function Hackathons() {
                 </a>
               )}
             </div>
-          </motion.article>
+            </article>
+          </Reveal>
         ))}
       </div>
     </Section>

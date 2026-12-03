@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ExternalLink, Github, Image as ImageIcon } from "lucide-react";
 import { Section } from "@/components/ui/Section";
+import { Reveal } from "@/components/ui/Reveal";
 import { PROJECTS, type Project, type ProjectCategory } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
@@ -58,7 +58,6 @@ function ProjectMedia({ project }: { project: Project }) {
 }
 
 export function Projects() {
-  const prefersReducedMotion = useReducedMotion();
   const [selectedCategory, setSelectedCategory] = useState<"All" | ProjectCategory>("All");
 
   const filtered =
@@ -103,14 +102,8 @@ export function Projects() {
       {featured.length > 0 && (
         <div className="space-y-6 mb-14">
           {featured.map((project, idx) => (
-            <motion.article
-              key={project.slug}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.45, delay: Math.min(idx * 0.08, 0.24) }}
-              className="surface p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center"
-            >
+            <Reveal key={project.slug} delay={Math.min(idx * 0.08, 0.2)}>
+              <article className="surface p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
               <div className="lg:col-span-5 aspect-video w-full">
                 <ProjectMedia project={project} />
               </div>
@@ -192,7 +185,8 @@ export function Projects() {
                   )}
                 </div>
               </div>
-            </motion.article>
+              </article>
+            </Reveal>
           ))}
         </div>
       )}

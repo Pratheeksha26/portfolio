@@ -1,10 +1,8 @@
-import { motion, useReducedMotion } from "framer-motion";
 import { Section } from "@/components/ui/Section";
+import { Reveal } from "@/components/ui/Reveal";
 import { EDUCATION } from "@/data/education";
 
 export function Education() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <Section
       id="education"
@@ -14,14 +12,12 @@ export function Education() {
     >
       <div className="relative border-l border-border ml-3 pl-8 space-y-6 max-w-4xl">
         {EDUCATION.map((edu, idx) => (
-          <motion.article
+          <Reveal
             key={edu.degree}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.45, delay: Math.min(idx * 0.08, 0.24) }}
+            delay={Math.min(idx * 0.08, 0.2)}
             className="relative"
           >
+            <article>
             <span
               aria-hidden="true"
               className="absolute -left-[39px] top-6 h-3 w-3 rounded-full bg-background border-2 border-primary"
@@ -39,7 +35,8 @@ export function Education() {
               </p>
               <p className="type-small">{edu.focus}</p>
             </div>
-          </motion.article>
+            </article>
+          </Reveal>
         ))}
       </div>
     </Section>

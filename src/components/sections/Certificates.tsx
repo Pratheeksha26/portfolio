@@ -1,11 +1,9 @@
-import { motion, useReducedMotion } from "framer-motion";
 import { Award, ExternalLink } from "lucide-react";
 import { Section } from "@/components/ui/Section";
+import { Reveal } from "@/components/ui/Reveal";
 import { AWARDS, CERTIFICATES } from "@/data/certificates";
 
 export function Certificates() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <Section
       id="certificates"
@@ -17,14 +15,12 @@ export function Certificates() {
         {/* Certificates */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {CERTIFICATES.map((cert, idx) => (
-            <motion.article
+            <Reveal
               key={cert.title}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.2) }}
+              delay={Math.min(idx * 0.05, 0.2)}
               className="surface p-6 flex flex-col justify-between"
             >
+              <article className="flex flex-col justify-between h-full">
               <div>
                 <div className="flex items-baseline justify-between gap-3 mb-2">
                   <span className="text-xs font-mono text-primary">
@@ -53,7 +49,8 @@ export function Certificates() {
                   </a>
                 </div>
               )}
-            </motion.article>
+              </article>
+            </Reveal>
           ))}
         </div>
 
