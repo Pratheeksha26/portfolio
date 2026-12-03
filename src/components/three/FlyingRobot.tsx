@@ -193,22 +193,7 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
     group.rotation.x = THREE.MathUtils.damp(group.rotation.x, targetPitch, 7, dt);
     group.rotation.z = THREE.MathUtils.damp(group.rotation.z, targetRoll, 7, dt);
 
-    // Head look-at & arm wave
-    if (nodes.head) {
-      nodes.head.rotation.y = THREE.MathUtils.damp(
-        nodes.head.rotation.y,
-        relCursorX * 0.25,
-        9,
-        dt
-      );
-      nodes.head.rotation.x = THREE.MathUtils.damp(
-        nodes.head.rotation.x,
-        -relCursorY * 0.14,
-        9,
-        dt
-      );
-    }
-
+    // Arm wave on "Say hi" (keep Head_Head_0, Head_Ears_0, Head_Eyes_0 aligned as siblings)
     const isWaving = now < waveUntilRef.current;
     if (nodes.leftArm) {
       const armTarget = isWaving ? Math.sin(t * 7.5) * 0.45 + 0.35 : 0;
