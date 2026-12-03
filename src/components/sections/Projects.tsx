@@ -1,10 +1,19 @@
-import { useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Link } from "wouter";
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "framer-motion";
 import { ArrowUpRight, ExternalLink, Github, Image as ImageIcon } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { PROJECTS, type Project, type ProjectCategory } from "@/data/projects";
 import { cn } from "@/lib/utils";
+import { setHoveredProject } from "@/lib/stageState";
+import { useGraphicsTier } from "@/lib/3d";
 
 const CATEGORIES: Array<"All" | ProjectCategory> = [
   "All",
@@ -57,6 +66,95 @@ function ProjectMedia({ project }: { project: Project }) {
   );
 }
 
+function TiltProjectCard({
+  slug,
+  children,
+}: {
+  slug: string;
+  children: ReactNode;
+}) {
+  const cardRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const tier = useGraphicsTier();
+  const isInteractive =
+    !prefersReducedMotion &&
+    tier !== "off" &&
+    typeof window !== "undefined" &&
+    window.matchMedia("(pointer: fine)").matches;
+
+  const rotateXRaw = useMotionValue(0);
+  const rotateYRaw = useMotionValue(0);
+  const spotX = useMotionValue(50);
+  const spotY = useMotionValue(50);
+  const [hovered, setHovered] = useState(false);
+
+  const rotateX = useSpring(rotateXRaw, { stiffness: 260, damping: 24 });
+  const rotateY = useSpring(rotateYRaw, { stiffness: 260, damping: 24 });
+  const spotlight = useMotionTemplate`radial-gradient(420px circle at ${spotX}% ${spotY}%, hsl(188 86% 53% / 0.12), transparent 65%)`;
+
+  const publishRobotRow = () => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const normY = (rect.top + rect.height * 0.5) / Math.max(window.innerHeight, 1);
+    setHoveredProject(slug, normY);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (!isInteractive || !cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / Math.max(rect.width, 1);
+    const py = (e.clientY - rect.top) / Math.max(rect.height, 1);
+    spotX.set(px * 100);
+    spotY.set(py * 100);
+    rotateYRaw.set((px - 0.5) * 10); // max ±5deg
+    rotateXRaw.set((0.5 - py) * 8); // max ±4deg
+  };
+
+  const handleLeave = () => {
+    setHovered(false);
+    rotateXRaw.set(0);
+    rotateYRaw.set(0);
+    setHoveredProject(null, null);
+  };
+
+  return (
+    <motion.article
+      ref={cardRef}
+      style={
+        isInteractive
+          ? {
+              transformPerspective: 1000,
+              rotateX,
+              rotateY,
+            }
+          : undefined
+      }
+      onMouseEnter={() => {
+        setHovered(true);
+        publishRobotRow();
+      }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleLeave}
+      onFocus={publishRobotRow}
+      onBlur={() => setHoveredProject(null, null)}
+      className="surface relative overflow-hidden p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center will-change-transform"
+    >
+      {isInteractive && (
+        <motion.div
+          aria-hidden="true"
+          style={{ background: spotlight }}
+          className={cn(
+            "pointer-events-none absolute inset-0 transition-opacity duration-300",
+            hovered ? "opacity-100" : "opacity-0"
+          )}
+        />
+      )}
+      {children}
+    </motion.article>
+  );
+}
+
 export function Projects() {
   const [selectedCategory, setSelectedCategory] = useState<"All" | ProjectCategory>("All");
 
@@ -105,12 +203,12 @@ export function Projects() {
         <div className="space-y-6 mb-14">
           {featured.map((project, idx) => (
             <Reveal key={project.slug} delay={Math.min(idx * 0.08, 0.2)}>
-              <article className="surface p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-              <div className="lg:col-span-5 aspect-video w-full">
+              <TiltProjectCard slug={project.slug}>
+              <div className="lg:col-span-5 aspect-video w-full relative z-10">
                 <ProjectMedia project={project} />
               </div>
 
-              <div className="lg:col-span-7 flex flex-col justify-between space-y-4">
+              <div className="lg:col-span-7 flex flex-col justify-between space-y-4 relative z-10">
                 <div>
                   <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-muted-foreground mb-2">
                     <span className="text-primary">{project.year}</span>
@@ -187,7 +285,7 @@ export function Projects() {
                   )}
                 </div>
               </div>
-              </article>
+              </TiltProjectCard>
             </Reveal>
           ))}
         </div>
@@ -201,6 +299,22 @@ export function Projects() {
             {others.map((project) => (
               <div
                 key={project.slug}
+                onMouseEnter={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  setHoveredProject(
+                    project.slug,
+                    (rect.top + rect.height * 0.5) / Math.max(window.innerHeight, 1)
+                  );
+                }}
+                onMouseLeave={() => setHoveredProject(null, null)}
+                onFocus={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  setHoveredProject(
+                    project.slug,
+                    (rect.top + rect.height * 0.5) / Math.max(window.innerHeight, 1)
+                  );
+                }}
+                onBlur={() => setHoveredProject(null, null)}
                 className="p-5 md:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-secondary/35 transition-colors"
               >
                 <div className="space-y-1.5 max-w-2xl">

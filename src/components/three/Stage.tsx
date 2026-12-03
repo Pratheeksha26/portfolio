@@ -11,6 +11,8 @@ import {
   subscribeScrollActivity,
 } from "@/lib/scrollState";
 import { FlyingRobot } from "@/components/three/FlyingRobot";
+import { BackgroundField } from "@/components/three/BackgroundField";
+import { SkillsConstellation } from "@/components/three/SkillsConstellation";
 
 interface StageProps {
   tier: Exclude<GraphicsTier, "off">;
@@ -98,6 +100,8 @@ export default function Stage({ tier }: StageProps) {
         <FrameController />
 
         <Suspense fallback={null}>
+          <BackgroundField tier={tier} />
+          <SkillsConstellation tier={tier} />
           <FlyingRobot tier={tier} />
         </Suspense>
       </Canvas>

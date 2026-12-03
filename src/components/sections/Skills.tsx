@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { SKILL_GROUPS } from "@/data/skills";
+import { setHoveredSkill } from "@/lib/stageState";
 
 export function Skills() {
   return (
@@ -26,7 +27,14 @@ export function Skills() {
               {group.items.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <li key={item.name} className="inline-flex items-center">
+                  <li
+                    key={item.name}
+                    className="inline-flex items-center"
+                    onMouseEnter={() => setHoveredSkill(item.name)}
+                    onMouseLeave={() => setHoveredSkill(null)}
+                    onFocus={() => setHoveredSkill(item.name)}
+                    onBlur={() => setHoveredSkill(null)}
+                  >
                     {item.usedIn ? (
                       <Link
                         href={`/projects/${item.usedIn.slug}`}
