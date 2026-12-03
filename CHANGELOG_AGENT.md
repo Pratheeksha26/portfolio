@@ -1,0 +1,35 @@
+# Agent Upgrade Changelog
+
+Running log of decisions, changes, and verification results across upgrade phases on branch `redesign`.
+
+---
+
+## Phase 1 — Hygiene, bugs, and quick wins
+
+### Changes
+- Created branch `redesign` from `master`.
+- Added `PORTFOLIO_UPGRADE_PROMPT.md` and `ai-robot/` to `.gitignore`; untracked `ai-robot/` from git (`git rm -r --cached ai-robot`) while keeping local source files intact for owner backup.
+- Cleaned `package.json`:
+  - Moved runtime dependencies (`react`, `react-dom`, `framer-motion`, `wouter`, `lucide-react`, `clsx`, `tailwind-merge`, `class-variance-authority`, `cmdk`, `sonner`, `react-icons`, `@radix-ui/react-dialog`, `@radix-ui/react-label`, `@radix-ui/react-separator`, `@radix-ui/react-tooltip`) to `dependencies`.
+  - Moved `@types/three` to `devDependencies`.
+  - Removed ~38 unused dependencies (unused Radix primitives, `@tanstack/react-query`, `recharts`, `react-day-picker`, `date-fns`, `embla-carousel-react`, `input-otp`, `react-hook-form`, `@hookform/resolvers`, `zod`, `vaul`, `react-resizable-panels`, `next-themes`, `@tailwindcss/typography`, `@rollup/rollup-win32-x64-msvc`, `lightningcss-win32-x64-msvc`) and regenerated `pnpm-lock.yaml`.
+  - Removed unused `QueryClientProvider` from `src/App.tsx`.
+  - Added `src/vite-env.d.ts` (`/// <reference types="vite/client" />`) so `import.meta.env` passes TypeScript strict checking.
+- Deleted unused UI/hook files: `src/components/ui/skeleton.tsx`, `src/components/ui/toast.tsx`, `src/components/ui/toggle.tsx`, `src/hooks/use-toast.ts`, `src/hooks/use-mobile.tsx`.
+- Removed unused public assets: `public/robot.glb` (3.77 MB), `public/robot.jpg`, `public/ai_robot.png`, `public/images/hero-bg.png`.
+- Resized `public/favicon.png` (640x640 -> 512x512) and generated `public/favicon-32.png` (32x32) and `public/apple-touch-icon.png` (180x180).
+- Compressed `public/ai_robot.glb` with `@gltf-transform/cli` (`--compress draco --texture-compress webp --texture-size 512`): 675.99 KB -> 62.03 KB.
+- Rendered `<Navbar />` in `src/pages/Portfolio.tsx`, removed dead `useEffect`, commented dark-mode code, and duplicate fixed background div.
+- Fixed `Navbar.tsx` for dark theme (`bg-background/80 backdrop-blur-md`, dark-theme badge, links to About/Projects/Experience/Skills/Contact + Resume button).
+- Removed Google Fonts `@import` from `src/index.css` and Inter `<link>` from `index.html`.
+- Updated `index.html`: removed `maximum-scale=1`, added `<meta name="theme-color" content="#05070d">`.
+
+### Decisions
+- Kept `cmdk`, `sonner`, and `react-icons` in `dependencies` as they are explicitly used in Phases 7, 9, and 10.
+- Kept `dialog.tsx`, `sheet.tsx`, `input.tsx`, `label.tsx`, `textarea.tsx`, `separator.tsx`, `tooltip.tsx` in `src/components/ui/` as they are used now or in Phases 9–10.
+- Used `git rm -r --cached ai-robot` + `.gitignore` so source `.rar`/`.fbx` files are removed from git history/tracking without deleting the owner's local copy.
+
+### Verification
+- `pnpm typecheck`: passed (0 errors).
+- `pnpm build`: passed (`dist/assets/index-BfcVYMjV.js`: `1,493.59 kB`, gzip `431.24 kB`; `dist/assets/index-DIcDgiGc.css`: `53.88 kB`, gzip `9.27 kB`).
+- Visual check of Draco-compressed `ai_robot.glb` via browser subagent could not run because Chrome remote debugging (`DevToolsActivePort`) was unavailable; added verification item to `TODO_FOR_OWNER.md`.

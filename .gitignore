@@ -39,3 +39,9 @@ Thumbs.db
 
 # Cache
 .cache/
+
+# Local upgrade prompt (never commit/push)
+PORTFOLIO_UPGRADE_PROMPT.md
+
+# Large source 3D assets (keep locally backed up, excluded from repo)
+ai-robot/
