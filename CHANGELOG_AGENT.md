@@ -166,3 +166,17 @@ Running log of decisions, changes, and verification results across upgrade phase
 ### Verification
 - `pnpm typecheck`: passed.
 - `pnpm build`: passed (`index-ae4JBklk.js`: `588.36 kB` / `188.44 kB` gzip, `index-BxhiqifN.css`: `55.56 kB` / `9.65 kB` gzip).
+
+---
+
+## Phase 10 — Contact & Footer
+
+### Changes
+- Created `src/components/sections/Contact.tsx` (`#contact`) with primary `mailto:` CTA, one-click copy-email button (`sonner` feedback), GitHub/LinkedIn links, and a Formspree contact form (`name`, `email`, `message`, honeypot `_gotcha`, plain TS validation) gated on `import.meta.env.VITE_FORMSPREE_ENDPOINT`.
+- Added `.env.example` documenting `VITE_FORMSPREE_ENDPOINT=`.
+- Rebuilt `src/components/layout/Footer.tsx` to a minimal bar (name, year, "Built with React, Tailwind, and three.js", GitHub/LinkedIn/Email icon links) and removed decorative tags.
+- Rendered `<Contact />` in `src/pages/Portfolio.tsx` with `id="main-content"` on `<main>`.
+
+### Verification
+- `pnpm typecheck`: passed.
+- `pnpm build`: passed (`index-D5vlyba8.js`: `588.45 kB` / `188.40 kB` gzip, `index-CLPyEVtI.css`: `50.57 kB` / `8.93 kB` gzip).

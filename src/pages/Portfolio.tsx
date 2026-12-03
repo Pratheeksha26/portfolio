@@ -8,12 +8,13 @@ import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
 import { Hackathons } from "@/components/sections/Hackathons";
 import { Certificates } from "@/components/sections/Certificates";
+import { Contact } from "@/components/sections/Contact";
 
 export default function Portfolio() {
   return (
     <div className="min-h-screen font-sans selection:bg-primary/30 selection:text-foreground relative">
       <Navbar />
-      <main className="relative z-10 w-full">
+      <main id="main-content" className="relative z-10 w-full">
         <Hero />
         <About />
         <Projects />
@@ -22,6 +23,7 @@ export default function Portfolio() {
         <Education />
         <Hackathons />
         <Certificates />
+        <Contact />
       </main>
 
       <Footer />
