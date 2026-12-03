@@ -9,7 +9,7 @@ export function Experience() {
     <Section
       id="experience"
       eyebrow="03 — Experience"
-      title="Where I&apos;ve worked"
+      title="Where I've worked"
       subtitle="Data science and machine learning internships focused on NLP and retrieval systems."
     >
       <div className="relative border-l border-border ml-3 pl-8 space-y-8 max-w-4xl">

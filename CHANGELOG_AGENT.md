@@ -119,3 +119,17 @@ Running log of decisions, changes, and verification results across upgrade phase
 ### Verification
 - `pnpm typecheck`: passed.
 - `pnpm build`: passed (`index-DIVLZPi5.js`: `454.88 kB` / `143.68 kB` gzip, `index-joHYtnTl.css`: `55.94 kB` / `9.68 kB` gzip).
+
+---
+
+## Phase 7 — Skills
+
+### Changes
+- Created `src/data/skills.ts` grouping skills honestly into 5 categories: `Languages`, `ML / AI`, `Data`, `Web / Backend`, and `Tools`.
+- Rebuilt `src/components/sections/Skills.tsx` using `react-icons/si` brand icons, clean pills, and direct links to matching project case studies where applicable.
+- Removed "Expert-level" copy, percentage bars, and decorative brackets.
+- Fixed literal HTML entities (`&amp;` / `&apos;`) in `Skills.tsx` and `Experience.tsx` string title props.
+
+### Verification
+- `pnpm typecheck`: passed.
+- `pnpm build`: passed (`index-CYkzOY7S.js`: `484.96 kB` / `157.44 kB` gzip, `index-DVWiNOkL.css`: `55.67 kB` / `9.66 kB` gzip).
