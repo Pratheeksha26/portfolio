@@ -16,10 +16,10 @@ export default function Portfolio() {
       <main className="relative z-10 w-full">
         <Hero />
         <About />
-        <Education />
-        <Skills />
-        <Experience />
         <Projects />
+        <Experience />
+        <Skills />
+        <Education />
         <Hackathons />
         <Certificates />
       </main>

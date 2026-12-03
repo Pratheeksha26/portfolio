@@ -1,91 +1,108 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Section } from "@/components/ui/Section";
-import { BrainCircuit, Briefcase, FolderGit2, Trophy, Code2, MapPin } from "lucide-react";
+import { Briefcase, Cpu, MapPin, Wrench } from "lucide-react";
+
+const DAILY_TOOLS = ["Python", "TypeScript", "React", "PyTorch", "Pinecone", "Ollama"];
 
 export function About() {
-  const stats = [
-    { icon: <Briefcase size={20} />, value: "2", label: "Research Internships", sub: "NLP & ML Engineering" },
-    { icon: <FolderGit2 size={20} />, value: "4", label: "Core Projects", sub: "LLMs & RAG Architectures" },
-    { icon: <Trophy size={20} />, value: "3", label: "Technical Wins", sub: "Hackathon Finalist & Scholar" },
-    { icon: <BrainCircuit size={20} />, value: "91%+", label: "Model Metrics", sub: "Validation Benchmark Accuracy" },
-  ];
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <Section id="about" title="Research Profile" className="bg-transparent">
-      <div className="max-w-5xl mx-auto space-y-12">
-
+    <Section
+      id="about"
+      eyebrow="01 — About"
+      title="Engineering ML systems end to end"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        {/* Plain 3–4 sentence narrative */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.45 }}
+          className="lg:col-span-6 space-y-5"
         >
-          <div className="flex items-center gap-2 mb-4 font-mono text-[10px] text-primary uppercase tracking-[0.3em]">
-            <Code2 size={14} /> [PROFILE_INITIALIZATION]
-          </div>
-          <p className="text-xl md:text-2xl text-foreground font-display font-medium leading-tight mb-6">
-            Bridging the gap between <span className="text-primary italic">raw data</span> and <span className="text-primary italic">actionable intelligence</span>.
+          <p className="type-body text-foreground/90">
+            I&apos;m an AI/ML engineer and MCA student in Mangalore, focused on
+            turning machine learning models into usable software.
           </p>
-          <p className="text-base md:text-lg text-white/80 leading-relaxed">
-            I am a passionate <strong className="text-foreground">AI / Machine Learning Engineer</strong>, combining deep expertise in <strong className="text-foreground">Data Science and Software Engineering</strong>. I've built <strong className="text-foreground">multiple intelligent systems</strong>—from Multi-Modal RAG architectures to full-stack AI applications—gaining hands-on experience in <strong className="text-foreground">Python, React, NLP, and Model Deployment</strong>. I am continuously exploring scalable architectures to build robust, impactful data-driven applications.
+          <p className="type-body text-muted-foreground">
+            Across two data science internships and several independent builds, I&apos;ve
+            shipped multi-modal RAG pipelines, NLP classification models, and
+            full-stack web apps with Python, React, and modern LLM tooling.
           </p>
-          <div className="flex items-center gap-4 mt-6">
-            <div className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-              <MapPin size={12} className="text-primary" /> Mangalore, IN
-            </div>
-            <div className="w-1 h-1 rounded-full bg-border" />
-            <div className="font-mono text-xs text-primary">SECURE_DATA_ARCHITECT_v1.0</div>
-          </div>
+          <p className="type-body text-muted-foreground">
+            Right now I&apos;m exploring multi-agent LLM workflows and practical
+            deployment pipelines—how to evaluate, serve, and monitor models
+            cleanly in production. I&apos;m looking for internships and
+            entry-level AI/ML engineering roles where I can contribute across
+            both modeling and application code.
+          </p>
         </motion.div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {stats.map((stat, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
-              className="group p-6 border border-border bg-secondary/20 rounded-none relative overflow-hidden"
-            >
-              <div className="absolute top-0 right-0 p-1 opacity-10 group-hover:opacity-30 transition-opacity">
-                {stat.icon}
-              </div>
-              <div className="text-4xl font-display font-black text-white mb-1">{stat.value}</div>
-              <div className="text-xs font-mono font-bold text-primary mb-2 uppercase tracking-widest">{stat.label}</div>
-              <div className="text-[10px] text-white/70 leading-tight">{stat.sub}</div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Research Interests Snapshot */}
+        {/* Compact 2x2 Bento Grid */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="border-l-2 border-primary/30 pl-8 py-2 max-w-2xl"
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.45, delay: 0.08 }}
+          className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4"
         >
-          <h3 className="font-mono text-xs font-bold text-primary mb-4 uppercase tracking-[0.2em] italic">Current_Research_Focus</h3>
-          <ul className="space-y-4">
-            <li className="flex gap-4 items-start">
-              <span className="font-mono text-[10px] text-primary py-1">01</span>
-              <div>
-                <p className="font-bold text-sm text-foreground">Multi-Agent Systems (MAS)</p>
-                <p className="text-xs text-muted-foreground">Architecting collaborative LLM agents and integrating them into full-stack applications for complex data retrieval.</p>
-              </div>
-            </li>
-            <li className="flex gap-4 items-start">
-              <span className="font-mono text-[10px] text-primary py-1">02</span>
-              <div>
-                <p className="font-bold text-sm text-foreground">Production ML & MLOps</p>
-                <p className="text-xs text-muted-foreground">Focusing on robust deployment pipelines, model optimization, and scalable AI system architectures.</p>
-              </div>
-            </li>
-          </ul>
-        </motion.div>
+          <div className="surface p-5">
+            <div className="flex items-center gap-2 text-xs font-mono text-primary mb-2.5">
+              <Cpu size={14} />
+              <span>Current focus</span>
+            </div>
+            <p className="text-sm font-medium text-foreground mb-1">
+              Multi-agent LLM systems &amp; MLOps
+            </p>
+            <p className="type-small">
+              Collaborative retrieval agents, evaluation, and model serving.
+            </p>
+          </div>
 
+          <div className="surface p-5">
+            <div className="flex items-center gap-2 text-xs font-mono text-primary mb-2.5">
+              <MapPin size={14} />
+              <span>Location</span>
+            </div>
+            <p className="text-sm font-medium text-foreground mb-1">
+              Mangalore, India
+            </p>
+            <p className="type-small">
+              Open to remote or on-site engineering teams.
+            </p>
+          </div>
+
+          <div className="surface p-5">
+            <div className="flex items-center gap-2 text-xs font-mono text-primary mb-2.5">
+              <Briefcase size={14} />
+              <span>Experience</span>
+            </div>
+            {/* TODO(pratheeksha): Confirm if you want additional verified stats here */}
+            <p className="text-2xl font-bold text-foreground mb-1">2 Internships</p>
+            <p className="type-small">
+              Sabudh Foundation &amp; Zephyr Technologies (NLP &amp; RAG).
+            </p>
+          </div>
+
+          <div className="surface p-5">
+            <div className="flex items-center gap-2 text-xs font-mono text-primary mb-2.5">
+              <Wrench size={14} />
+              <span>Daily tools</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5 mt-2">
+              {DAILY_TOOLS.map((tool) => (
+                <span
+                  key={tool}
+                  className="px-2.5 py-1 rounded-full text-xs font-mono bg-secondary text-foreground/90 border border-border"
+                >
+                  {tool}
+                </span>
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </div>
     </Section>
   );

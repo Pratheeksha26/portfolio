@@ -87,3 +87,17 @@ Running log of decisions, changes, and verification results across upgrade phase
 ### Verification
 - `pnpm typecheck`: passed.
 - `pnpm build`: passed (`index-COksbdnY.js`: `444.13 kB` / `141.09 kB` gzip, `index-D2zrNe5s.css`: `55.35 kB` / `9.50 kB` gzip).
+
+---
+
+## Phase 5 — About, Experience, and Education
+
+### Changes
+- Rewrote `src/components/sections/About.tsx` into a 3–4 sentence plain first-person summary alongside a 2x2 bento grid (Current focus, Location, Experience, Daily tools). Removed buzzwords and decorative bracket/version labels.
+- Extracted experience and education records into `src/data/experience.ts` and `src/data/education.ts` while preserving all underlying dates, institutions, companies, and facts.
+- Rebuilt `src/components/sections/Experience.tsx` and `src/components/sections/Education.tsx` as clean left-lined vertical timelines using `.surface` cards and theme tokens.
+- Reordered sections in `src/pages/Portfolio.tsx` (`Hero -> About -> Projects -> Experience -> Skills -> Education -> Hackathons -> Certificates`) so project proof comes immediately after About.
+
+### Verification
+- `pnpm typecheck`: passed.
+- `pnpm build`: passed (`index-kSTerHgE.js`: `439.97 kB` / `140.18 kB` gzip, `index-0rDHIXGR.css`: `54.41 kB` / `9.41 kB` gzip).
