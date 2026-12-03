@@ -1,16 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Education } from "@/components/sections/Education";
-import { Skills } from "@/components/sections/Skills";
-import { Experience } from "@/components/sections/Experience";
-import { Projects } from "@/components/sections/Projects";
-import { Hackathons } from "@/components/sections/Hackathons";
-import { Certificates } from "@/components/sections/Certificates";
-import { Contact } from "@/components/sections/Contact";
-import { ScrollStateSync } from "@/components/three/ScrollStateSync";
+import { FilmStage } from "@/components/film/FilmStage";
 import { RobotBubbleControl } from "@/components/three/RobotBubbleControl";
 import { scheduleRobotPreload, useGraphicsTier } from "@/lib/3d";
 
@@ -51,8 +41,7 @@ export default function Portfolio() {
   }, [tier]);
 
   return (
-    <div className="min-h-screen font-sans selection:bg-primary/30 selection:text-foreground relative">
-      <ScrollStateSync tier={tier} />
+    <div className="relative min-h-screen overflow-x-hidden font-sans selection:bg-primary/30 selection:text-foreground">
       {stageReady && tier !== "off" && (
         <Suspense fallback={null}>
           <Stage tier={tier} />
@@ -67,18 +56,8 @@ export default function Portfolio() {
       </a>
       <Navbar />
       <main id="main-content" className="relative z-10 w-full">
-        <Hero />
-        <About />
-        <Projects />
-        <Experience />
-        <Skills />
-        <Education />
-        <Hackathons />
-        <Certificates />
-        <Contact />
+        <FilmStage />
       </main>
-
-      <Footer />
     </div>
   );
 }

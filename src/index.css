@@ -139,12 +139,89 @@
   .type-eyebrow {
     @apply font-mono text-xs uppercase tracking-[0.16em] text-primary;
   }
+
+    .film-grid {
+      background-image:
+        radial-gradient(ellipse 70% 55% at 72% 46%, hsl(var(--primary) / 0.10), transparent 68%),
+        linear-gradient(to right, hsl(var(--border) / 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, hsl(var(--border) / 0.12) 1px, transparent 1px);
+      background-size: 100% 100%, 64px 64px, 64px 64px;
+    }
+
+    .film-card {
+      @apply rounded-2xl border border-border/70 bg-card/70 backdrop-blur-sm;
+    }
+
+    .film-chip {
+      @apply inline-flex min-h-8 items-center rounded-full border border-border bg-secondary/70 px-3 py-1 text-xs text-foreground/85;
+    }
+
+    .film-button {
+      @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-card/70 px-5 text-sm font-medium text-foreground transition-[transform,border-color,background-color] duration-200;
+    }
+    .film-button:hover {
+      @apply -translate-y-0.5 border-primary/50 text-primary;
+    }
+    .film-button-primary {
+      @apply border-primary bg-primary text-primary-foreground;
+    }
+    .film-button-primary:hover {
+      @apply text-primary-foreground;
+    }
+
+    .film-icon-button {
+      @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card/70 text-foreground transition-colors;
+    }
+    .film-icon-button:hover {
+      @apply border-primary/50 text-primary;
+    }
+
+    .film-input {
+      @apply min-h-11 w-full rounded-lg border border-border bg-background/70 px-3 text-sm text-foreground;
+    }
 }
 
 /* Subtle dot pattern helper */
 .dot-grid {
   background-image: radial-gradient(hsl(188 86% 53% / 0.12) 1px, transparent 1px);
   background-size: 28px 28px;
+}
+
+.film-vignette {
+  box-shadow: inset 0 0 140px hsl(222 45% 2% / 0.42);
+}
+
+.film-grain {
+  opacity: 0.035;
+  background-image:
+    repeating-radial-gradient(circle at 18% 32%, hsl(210 40% 98% / 0.24) 0 1px, transparent 1px 3px);
+  background-size: 7px 7px;
+  mix-blend-mode: soft-light;
+}
+
+.film-case-entry {
+  animation: film-case-enter 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.film-reduced-motion *,
+.film-reduced-motion *::before,
+.film-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@keyframes film-case-enter {
+  from {
+    opacity: 0;
+    clip-path: circle(8% at 50% 35%);
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    clip-path: circle(100% at 50% 35%);
+    transform: scale(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

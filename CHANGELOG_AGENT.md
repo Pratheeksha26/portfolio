@@ -1,5 +1,28 @@
 # Agent Upgrade Changelog
 
+---
+
+# V3 — Cinematic slide-driven portfolio (`cinematic-v3`)
+
+## Changes
+- Replaced the stacked home-page sections with a 1500vh scroll timeline and fixed sticky film stage.
+- Added nine story chapters: Prologue, Origin, Toolkit, Proof, The Work, Under Pressure, Foundations, Recognition, and Next chapter.
+- Added a pinned seven-project sequence with project navigation, cover placeholders, case-study links, and session-backed round-trip state.
+- Added reusable scrubbed transition styles for zoom-through, pixel shatter/assemble, directional slides, circle wipes, diagonal wipes, zoom-out, and vertical slides.
+- Added a single `useFilmProgress` scroll source that feeds `scrollState`, hash updates, chapter state, project state, robot position, and keyboard/jump navigation.
+- Reworked `FlyingRobot` to follow chapter beats instead of DOM anchors and hide itself on small screens.
+- Rewired Navbar and CommandPalette hash jumps to the film timeline.
+- Added a timed, skippable opening sequence, chapter indicator, 3D toggle, reduce-motion toggle, and case-study entry reveal.
+- Kept the existing case-study routes as normal scrolling pages.
+
+## Verification
+- `pnpm typecheck`: passed.
+- `pnpm check:projects`: passed for 7 project entries.
+- `pnpm build`: passed.
+- Initial JS: 193.88 KB gzip, down from the 197.36 KB gzip baseline.
+- 3D Stage: 262.57 KB gzip, essentially unchanged from the 262.46 KB gzip baseline.
+- Browser/Lighthouse, touch-device, and cross-browser QA remain pending in `TODO_FOR_OWNER.md`.
+
 Running log of decisions, changes, and verification results across upgrade phases on branch `redesign`.
 
 ---

@@ -2,7 +2,7 @@ export type RobotSide = "left" | "right" | "center";
 export type RobotPose = "lookCursor" | "tilt" | "inspect" | "cruise" | "orbit" | "wave";
 
 export interface RobotBeat {
-  anchorId: string;
+  slideIndex: number;
   side: RobotSide;
   scaleMultiplier: number;
   pose: RobotPose;
@@ -13,63 +13,63 @@ export interface RobotBeat {
 
 export const ROBOT_BEATS: RobotBeat[] = [
   {
-    anchorId: "hero",
+    slideIndex: 0,
     side: "right",
     scaleMultiplier: 1.08,
     pose: "lookCursor",
     viewportYOffset: 0.0,
   },
   {
-    anchorId: "about",
+    slideIndex: 1,
     side: "left",
     scaleMultiplier: 0.88,
     pose: "tilt",
     viewportYOffset: 0.08,
   },
   {
-    anchorId: "projects",
+    slideIndex: 4,
     side: "right",
     scaleMultiplier: 0.82,
     pose: "inspect",
     viewportYOffset: 0.04,
   },
   {
-    anchorId: "experience",
+    slideIndex: 3,
     side: "right",
     scaleMultiplier: 0.86,
     pose: "cruise",
     viewportYOffset: 0.0,
   },
   {
-    anchorId: "skills",
+    slideIndex: 2,
     side: "right",
     scaleMultiplier: 0.84,
     pose: "orbit",
     viewportYOffset: 0.05,
   },
   {
-    anchorId: "education",
+    slideIndex: 6,
     side: "right",
     scaleMultiplier: 0.86,
     pose: "cruise",
     viewportYOffset: -0.04,
   },
   {
-    anchorId: "hackathons",
+    slideIndex: 5,
     side: "left",
     scaleMultiplier: 0.88,
     pose: "tilt",
     viewportYOffset: 0.06,
   },
   {
-    anchorId: "certificates",
+    slideIndex: 7,
     side: "right",
     scaleMultiplier: 0.86,
     pose: "cruise",
     viewportYOffset: -0.04,
   },
   {
-    anchorId: "contact",
+    slideIndex: 8,
     side: "right",
     scaleMultiplier: 0.92,
     pose: "wave",

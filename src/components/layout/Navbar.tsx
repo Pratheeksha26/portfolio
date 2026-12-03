@@ -16,9 +16,9 @@ import { useCommandPalette } from "@/components/ui/CommandPalette";
 
 const NAV_LINKS = [
   { name: "About", href: "#about", id: "about" },
-  { name: "Projects", href: "#projects", id: "projects" },
-  { name: "Experience", href: "#experience", id: "experience" },
   { name: "Skills", href: "#skills", id: "skills" },
+  { name: "Experience", href: "#experience", id: "experience" },
+  { name: "Projects", href: "#projects", id: "projects" },
   { name: "Contact", href: "#contact", id: "contact" },
 ];
 
@@ -54,6 +54,14 @@ export function Navbar() {
       return;
     }
 
+    const updateActiveFromHash = () => {
+      const hash = window.location.hash.slice(1);
+      const match = NAV_LINKS.find((link) => link.id === hash);
+      setActiveId(match?.id ?? "");
+    };
+    updateActiveFromHash();
+    window.addEventListener("hashchange", updateActiveFromHash);
+
     const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(
       (el): el is HTMLElement => el !== null
     );
@@ -75,25 +83,22 @@ export function Navbar() {
     );
 
     sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener("hashchange", updateActiveFromHash);
+      observer.disconnect();
+    };
   }, [location]);
 
   const scrollTo = (href: string) => {
     setMobileOpen(false);
-    const performScroll = () => {
-      if (lenis) {
-        lenis.scrollTo(href, { offset: -72 });
-      } else {
-        document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-      }
-    };
-
     if (location !== "/") {
       setLocation("/");
-      window.setTimeout(performScroll, 80);
+      window.setTimeout(() => {
+        window.dispatchEvent(new CustomEvent("film-jump", { detail: { name: href.slice(1) } }));
+      }, 80);
       return;
     }
-    performScroll();
+    window.dispatchEvent(new CustomEvent("film-jump", { detail: { name: href.slice(1) } }));
   };
 
   return (

@@ -25,6 +25,7 @@ Personal portfolio for Pratheeksha, an AI/ML engineer based in Mangalore, India.
 - **Rich Case Study Pages (`/projects/:slug`):** Powered by `src/data/projectinfo.ts` with sticky scroll-spy outline, overview, features, architecture, challenges, stack with rationale, metrics, gallery lightbox, and next/previous project navigation.
 - **Contact Form:** Optional Formspree integration gated by `VITE_FORMSPREE_ENDPOINT`, with client-side validation and spam honeypot.
 - **SEO & Accessibility:** Semantic landmarks, skip-to-content links, active section tracking, JSON-LD `Person` schema, `robots.txt`, and `sitemap.xml`.
+- **Cinematic Film Mode:** The home page uses a single scroll-driven timeline in `src/components/film/`, with nine story chapters and a seven-project pinned sequence. Navigation, keyboard controls, deep links, 3D motion, and reduced-motion fallbacks share one film progress source.
 
 ---
 
@@ -73,6 +74,7 @@ public/
   sitemap.xml
 src/
   components/
+    film/                 # Cinematic film stage, slide wrapper, transitions, progress and navigation
     layout/              # Navbar, Footer
     sections/            # Hero, About, Projects, Experience, Skills, Education, Hackathons, Certificates, Contact
     ui/                  # Button, CommandPalette, Reveal, ScrollProgress, Section, Radix primitives

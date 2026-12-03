@@ -106,19 +106,17 @@ function CommandPalette({
   const jumpToSection = useCallback(
     (href: string) => {
       onOpenChange(false);
-      const scroll = () => {
-        if (lenis) {
-          lenis.scrollTo(href, { offset: -72 });
-        } else {
-          document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-        }
+      const jump = () => {
+        window.dispatchEvent(
+          new CustomEvent("film-jump", { detail: { name: href.slice(1) } })
+        );
       };
 
       if (location !== "/") {
         setLocation("/");
-        window.setTimeout(scroll, 80);
+        window.setTimeout(jump, 80);
       } else {
-        window.setTimeout(scroll, 40);
+        window.setTimeout(jump, 40);
       }
     },
     [lenis, location, onOpenChange, setLocation]

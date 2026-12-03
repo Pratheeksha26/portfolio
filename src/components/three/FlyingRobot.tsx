@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { ROBOT_MODEL_URL, type GraphicsTier } from "@/lib/3d";
 import { notifyScrollActivity, scrollState } from "@/lib/scrollState";
 import { stageState, subscribeStageState } from "@/lib/stageState";
+import { ROBOT_BEATS } from "@/data/robotBeats";
 
 interface FlyingRobotProps {
   tier: Exclude<GraphicsTier, "off">;
@@ -14,16 +15,6 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
   const { scene } = useGLTF(ROBOT_MODEL_URL);
   const { viewport } = useThree();
   const groupRef = useRef<THREE.Group>(null);
-
-  const heroAnchorRef = useRef<{
-    normX: number;
-    docCenterY: number;
-    visible: boolean;
-  }>({
-    normX: 0.44,
-    docCenterY: 420,
-    visible: true,
-  });
 
   const waveUntilRef = useRef(0);
   const barrelRollStartRef = useRef<number | null>(null);
@@ -80,48 +71,6 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
     });
   }, []);
 
-  // Measure the Hero anchor so the robot stays anchored at the heading
-  useEffect(() => {
-    const measureHero = () => {
-      const el = document.querySelector<HTMLElement>('[data-robot-anchor="hero"]');
-      const winW = window.innerWidth || 1440;
-      const winH = window.innerHeight || 900;
-
-      if (!el) {
-        heroAnchorRef.current = {
-          normX: 0.44,
-          docCenterY: winH * 0.5,
-          visible: winW >= 1024,
-        };
-        return;
-      }
-
-      const rect = el.getBoundingClientRect();
-      const visible = rect.width > 0 && rect.height > 0;
-      const normX = visible ? ((rect.left + rect.width * 0.5) / winW) * 2 - 1 : 0.44;
-      const docCenterY = visible
-        ? rect.top + window.scrollY + rect.height * 0.5
-        : winH * 0.5;
-
-      heroAnchorRef.current = { normX, docCenterY, visible };
-      notifyScrollActivity();
-    };
-
-    measureHero();
-
-    let resizeTimer: number | undefined;
-    const onResize = () => {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(measureHero, 120);
-    };
-
-    window.addEventListener("resize", onResize, { passive: true });
-    return () => {
-      window.removeEventListener("resize", onResize);
-      window.clearTimeout(resizeTimer);
-    };
-  }, []);
-
   useFrame((state, delta) => {
     const group = groupRef.current;
     if (!group) return;
@@ -129,46 +78,59 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
     const dt = Math.min(delta, 0.05);
     const t = state.clock.getElapsedTime();
     const now = performance.now();
-    const anchor = heroAnchorRef.current;
-
-    if (!anchor.visible) {
-      group.visible = false;
-      return;
-    }
-
-    const winH = window.innerHeight || 900;
-    const currentViewY = anchor.docCenterY - scrollState.scrollY;
-    const normY = 1 - (currentViewY / winH) * 2;
-
-    if (normY > 1.85) {
+    if (window.innerWidth < 768) {
       group.visible = false;
       return;
     }
     group.visible = true;
 
+    const beats = [...ROBOT_BEATS].sort((a, b) => a.slideIndex - b.slideIndex);
+    const segmentPosition = THREE.MathUtils.clamp(scrollState.progress * 14, 0, 14);
+    const chapterSegments = [0, 1, 2, 3, 4, 11, 12, 13, 14];
+    let chapterIndex = 0;
+    for (let i = 0; i < chapterSegments.length - 1; i += 1) {
+      if (segmentPosition >= chapterSegments[i] && segmentPosition <= chapterSegments[i + 1]) {
+        chapterIndex = i;
+        break;
+      }
+    }
+    if (segmentPosition >= 14) chapterIndex = 8;
+
+    const first = beats[chapterIndex];
+    const second = beats[Math.min(chapterIndex + 1, beats.length - 1)];
+    const start = chapterSegments[chapterIndex];
+    const end = chapterSegments[Math.min(chapterIndex + 1, chapterSegments.length - 1)];
+    const mix = end === start ? 1 : THREE.MathUtils.clamp((segmentPosition - start) / (end - start), 0, 1);
+
+    const sideMix = (side: "left" | "right" | "center") =>
+      side === "left" ? -0.62 : side === "right" ? 0.62 : 0;
+    const targetNormX = THREE.MathUtils.lerp(sideMix(first.side), sideMix(second.side), mix);
+    const targetNormY = THREE.MathUtils.lerp(first.viewportYOffset, second.viewportYOffset, mix);
+    const beatScale = THREE.MathUtils.lerp(first.scaleMultiplier, second.scaleMultiplier, mix);
+
     const drag = stageState.robotDrag;
-    const targetX = anchor.normX * (viewport.width * 0.5) + drag.offsetX;
+    const targetX = targetNormX * (viewport.width * 0.5) + drag.offsetX;
     const targetY =
-      normY * (viewport.height * 0.5) + drag.offsetY + Math.sin(t * 1.4) * 0.05;
+      targetNormY * (viewport.height * 0.5) + drag.offsetY + Math.sin(t * 1.4) * 0.05;
 
     group.position.x = THREE.MathUtils.damp(group.position.x, targetX, 10, dt);
     group.position.y = THREE.MathUtils.damp(group.position.y, targetY, 12, dt);
     group.position.z = THREE.MathUtils.damp(group.position.z, 0.4, 8, dt);
 
     // Fill ~54% of viewport height on full, ~36% on lite
-    const desiredWorldHeight = viewport.height * (tier === "lite" ? 0.36 : 0.54);
+    const desiredWorldHeight = viewport.height * (tier === "lite" ? 0.36 : 0.54) * beatScale;
     const targetScale = desiredWorldHeight / modelHeight;
     const nextScale = THREE.MathUtils.damp(group.scale.x, targetScale, 8, dt);
     group.scale.setScalar(nextScale);
 
     // Stand upright while smoothly looking toward the mouse cursor
     const relCursorX = THREE.MathUtils.clamp(
-      scrollState.pointerX - anchor.normX,
+      scrollState.pointerX - targetNormX,
       -1.0,
       1.0
     );
     const relCursorY = THREE.MathUtils.clamp(
-      scrollState.pointerY - normY,
+      scrollState.pointerY - targetNormY,
       -1.0,
       1.0
     );
