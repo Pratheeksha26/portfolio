@@ -42,7 +42,7 @@ export function Navbar() {
           : "bg-transparent py-5"
       )}
     >
-      <div className="container mx-auto px-4 md:px-6 max-w-7xl flex items-center justify-between">
+      <div className="mx-auto px-4 sm:px-6 max-w-6xl flex items-center justify-between">
         <a
           href="#home"
           onClick={(e) => {

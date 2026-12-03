@@ -51,3 +51,21 @@ Running log of decisions, changes, and verification results across upgrade phase
   - `dist/assets/index-Cv2W8Wdb.js`: `446.11 kB` | gzip `141.20 kB` (target < 200 KB gzip met; down from 431.24 kB gzip).
   - `dist/assets/Robot3D-EiMBaZeC.js` (lazy chunk): `978.47 kB` | gzip `266.33 kB`.
   - `dist/assets/index-Bo57JsAc.css`: `53.82 kB` | gzip `9.21 kB`.
+
+---
+
+## Phase 3 — Design system (typography, colour, spacing)
+
+### Changes
+- Installed and imported self-hosted fonts in `src/main.tsx`: `@fontsource-variable/geist`, `@fontsource-variable/geist-mono`, `@fontsource/instrument-serif` (`400.css` + `400-italic.css`).
+- Updated `@theme inline` and `:root` tokens in `src/index.css`:
+  - `--font-sans` -> Geist Variable, `--font-mono` -> Geist Mono Variable, `--font-serif` -> Instrument Serif, `--font-display` aliased to `--font-sans`.
+  - Refined `--primary` cyan (`188 86% 53%`) and `--muted-foreground` (`215 20% 70%`, >= 4.5:1 contrast against `--background` and `--card`).
+  - Added `.surface`, `.type-display`, `.type-h2`, `.type-h3`, `.type-body`, `.type-small`, and `.type-eyebrow` utilities, plus `:focus-visible` ring and `@media (prefers-reduced-motion: reduce)` CSS fallback.
+- Unified button shape language to `rounded-full` in `src/components/ui/Button.tsx` using theme tokens.
+- Reworked `src/components/ui/Section.tsx` to `max-w-6xl`, `py-24 md:py-32`, left-aligned `eyebrow` + `type-h2` + `subtitle` with `aria-labelledby` and `useReducedMotion()`.
+
+### Verification
+- `pnpm typecheck`: passed.
+- `pnpm build`: passed (`index-DUS5xqJD.js`: `445.38 kB` / `141.12 kB` gzip, `index-CVxlC_oJ.css`: `59.00 kB` / `9.92 kB` gzip).
+- Note: Visual spot-check via headless Chrome could not run due to `DevToolsActivePort` unavailability; responsive layout constraints (`clamp`, `max-w-6xl`, `px-4 sm:px-6`) verified in code.

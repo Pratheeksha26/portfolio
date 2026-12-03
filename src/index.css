@@ -2,9 +2,10 @@
 @import "tw-animate-css";
 
 @theme inline {
-  --font-sans: 'Outfit', sans-serif;
-  --font-display: 'Plus Jakarta Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --font-serif: 'Instrument Serif', Georgia, serif;
 
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -19,119 +20,142 @@
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
   --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
 
-  --radius-sm: 0.25rem;
+  --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
 }
 
 :root {
-  /* Ultra-dark deep navy/black */
-  --background: 222 84% 3%;
+  /* Deep navy-black canvas */
+  --background: 222 45% 4%;
   --foreground: 210 40% 98%;
 
-  /* Tech Cyan — the "Expert" highlight */
-  --primary: 180 100% 50%;
-  --primary-foreground: 222 84% 3%;
+  /* Restrained cyan accent */
+  --primary: 188 86% 53%;
+  --primary-foreground: 222 50% 6%;
 
-  /* Deep slate secondary */
-  --secondary: 222 47% 11%;
+  /* Deep slate surface & secondary */
+  --secondary: 222 35% 10%;
   --secondary-foreground: 210 40% 98%;
 
-  /* Subtle emerald accent for "analysis" vibes */
-  --accent: 160 84% 15%;
-  --accent-foreground: 160 100% 60%;
+  --accent: 222 35% 13%;
+  --accent-foreground: 188 86% 62%;
 
-  /* Muted cool grey */
-  --muted: 222 25% 15%;
-  --muted-foreground: 215 20% 65%;
+  --muted: 222 25% 14%;
+  /* >= 4.5:1 contrast against --background and --card */
+  --muted-foreground: 215 20% 70%;
 
-  /* Glassmorphism card */
-  --card: 222 47% 6%;
+  --card: 222 40% 7%;
   --card-foreground: 210 40% 98%;
 
-  /* Technical border */
-  --border: 222 30% 18%;
-  --ring: 180 100% 50%;
+  --border: 222 28% 16%;
+  --input: 222 28% 18%;
+  --ring: 188 86% 53%;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
   body {
     @apply bg-background text-foreground antialiased font-sans;
     background-image:
-      radial-gradient(circle at 50% -20%, hsl(180 100% 50% / 0.08) 0%, transparent 50%),
-      radial-gradient(circle at 0% 100%, hsl(180 100% 50% / 0.04) 0%, transparent 45%),
-      linear-gradient(to right, hsl(222 30% 18% / 0.14) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(222 30% 18% / 0.14) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      radial-gradient(ellipse 80% 50% at 50% -15%, hsl(188 86% 53% / 0.08) 0%, transparent 65%),
+      linear-gradient(to right, hsl(222 28% 16% / 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(222 28% 16% / 0.14) 1px, transparent 1px);
+    background-size: 100% 100%, 48px 48px, 48px 48px;
     background-attachment: fixed;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply tracking-tighter;
-    font-family: var(--font-display);
-    font-weight: 800;
+    font-family: var(--font-sans);
+    letter-spacing: -0.025em;
   }
 
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { @apply bg-primary/20 rounded-full; }
-  ::-webkit-scrollbar-thumb:hover { @apply bg-primary/40; }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/40;
+  }
 }
 
-/* Glass card with cyan top-border glow */
-.card-accent {
-  background: hsl(var(--card));
-  border: 1px solid hsl(var(--border));
-  border-top: 2px solid hsl(189 94% 52% / 0.7);
-  border-radius: 1rem;
-  box-shadow: 0 4px 24px hsl(189 94% 52% / 0.04), 0 1px 4px hsl(220 82% 5% / 0.5);
-  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
-}
-.card-accent:hover {
-  border-color: hsl(189 94% 52% / 0.5);
-  border-top-color: hsl(189 94% 52%);
-  box-shadow: 0 8px 32px hsl(189 94% 52% / 0.12), 0 2px 8px hsl(220 82% 5% / 0.6);
-  transform: translateY(-2px);
+@layer components {
+  .surface {
+    @apply bg-card/60 border border-border rounded-xl transition-colors duration-200;
+  }
+  .surface:hover {
+    @apply border-primary/40;
+  }
+
+  .type-display {
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+  }
+
+  .type-h2 {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+
+  .type-h3 {
+    @apply text-xl md:text-2xl font-semibold tracking-tight text-foreground;
+  }
+
+  .type-body {
+    @apply text-base md:text-lg leading-relaxed text-foreground/80;
+  }
+
+  .type-small {
+    @apply text-sm leading-relaxed text-muted-foreground;
+  }
+
+  .type-eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.16em] text-primary;
+  }
 }
 
-/* Glass card for hero social links */
-.glass-card {
-  background: hsl(220 65% 8% / 0.7);
-  backdrop-filter: blur(12px);
-  border: 1px solid hsl(220 40% 20%);
-  box-shadow: 0 4px 20px hsl(220 82% 5% / 0.4);
-}
-
-/* Gradient text — cyan → indigo */
-.text-gradient {
-  @apply bg-clip-text text-transparent;
-  background-image: linear-gradient(135deg, #22d3ee 0%, #818cf8 50%, #a78bfa 100%);
-}
-
-/* Monospace label style */
-.mono-tag {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-}
-
-/* Animated blobs */
-@keyframes blob {
-  0%   { transform: translate(0, 0) scale(1); }
-  33%  { transform: translate(30px, -50px) scale(1.1); }
-  66%  { transform: translate(-20px, 20px) scale(0.9); }
-  100% { transform: translate(0, 0) scale(1); }
-}
-.animate-blob { animation: blob 8s infinite; }
-.animation-delay-2000 { animation-delay: 2s; }
-.animation-delay-4000 { animation-delay: 4s; }
-
-/* Dot-grid pattern overlay for sections */
+/* Subtle dot pattern helper */
 .dot-grid {
-  background-image: radial-gradient(hsl(189 94% 52% / 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(hsl(188 86% 53% / 0.12) 1px, transparent 1px);
   background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
