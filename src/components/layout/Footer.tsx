@@ -1,6 +1,14 @@
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail, Sparkles } from "lucide-react";
+import { toast } from "sonner";
+import { toggle3DEffects, useGraphicsTier } from "@/lib/3d";
 
 export function Footer() {
+  const tier = useGraphicsTier();
+
+  const handleToggle3D = () => {
+    const next = toggle3DEffects();
+    toast.success(next ? "3D effects enabled" : "3D effects paused");
+  };
   return (
     <footer className="border-t border-border py-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
@@ -13,6 +21,15 @@ export function Footer() {
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleToggle3D}
+            aria-pressed={tier !== "off"}
+            className="inline-flex items-center gap-1.5 h-11 px-3.5 rounded-full border border-border bg-card/60 text-xs font-mono text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
+          >
+            <Sparkles size={13} aria-hidden="true" />
+            <span>3D: {tier === "off" ? "Off" : tier === "lite" ? "Lite" : "On"}</span>
+          </button>
           <a
             href="https://github.com/Pratheeksha26"
             target="_blank"

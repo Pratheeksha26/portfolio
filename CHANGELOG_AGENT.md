@@ -218,3 +218,57 @@ Running log of decisions, changes, and verification results across upgrade phase
 - `TODO(pratheeksha)` audit: every placeholder is marked and listed in `TODO_FOR_OWNER.md`.
 - Skipped items (noted in `TODO_FOR_OWNER.md`):
   - Live Chrome visual check (`360px`–`1440px`), Draco CDN runtime check, and Lighthouse audit could not execute in this environment because Chrome remote debugging (`DevToolsActivePort`) was unavailable and sandbox has no external network access for external link HTTP checks.
+
+---
+
+# V2 — Interactive Flying Robot, 3D Visuals, and Rich Case Studies (`redesign-v2`)
+
+## GLB Inspection (`public/ai_robot.glb`)
+- `animations`: `[]` (no embedded animation clips; procedural motion used instead).
+- `nodes`: `Head_Head_0`, `Head_Ears_0`, `Head_Eyes_0`, `Antenna_light_0`, `LeftArm_HandCircleMat_0`.
+
+## Phase A — One global 3D stage
+- Created `src/lib/3d.ts` (Three.js-free so `three` stays out of the main bundle): `ROBOT_MODEL_URL`, `useGraphicsTier()` (`full` / `lite` / `off`), `localStorage` toggle helpers, `readCssHslColor()`, and `scheduleRobotPreload()` via `requestIdleCallback`.
+- Created `src/lib/scrollState.ts` (module-level store for `progress`, `velocity`, `direction`, `scrollY`, `pointerX/Y`, `lastActivityTime`).
+- Created `src/components/three/ScrollStateSync.tsx` (syncs from `useLenis` with native `window.scroll` fallback + `pointermove` on `full` tier).
+- Created `src/components/three/Stage.tsx` (`fixed inset-0 z-0 pointer-events-none`, `frameloop="demand"`, `dpr={tier === "lite" ? 1 : [1, 1.5]}`, `visibilitychange` + 1.5s idle throttling).
+- Removed `src/components/ui/Robot3D.tsx` and Hero's `useTransform` fade; kept `data-robot-anchor="hero" data-robot-side="right"` spacer.
+- Route-gated `<Stage />` to `Portfolio.tsx` only (`/projects/:slug` mounts 0 `<canvas>` elements).
+
+## Phase B — Scroll-driven flying robot
+- Added `data-robot-anchor` and `data-robot-side` to all 9 sections (`hero`, `about`, `projects`, `experience`, `skills`, `education`, `hackathons`, `certificates`, `contact`).
+- Created `src/data/robotBeats.ts` and `src/lib/stageState.ts` for data-driven section beats and interaction commands.
+- Built `src/components/three/FlyingRobot.tsx`: measures DOM anchors on mount + debounced resize, builds a centripetal `CatmullRomCurve3`, damps along scroll (`THREE.MathUtils.damp`), banks/pitches/yaws with velocity, waves `LeftArm_HandCircleMat_0` on `contact` or "Say hi", adds a `full`-tier thruster glow, and supports the `⌘K` "Fly robot home" barrel roll.
+- Created `src/components/three/RobotBubbleControl.tsx`: accessible bottom-right "Say hi" button (`min-h-[44px] min-w-[44px]`) with a real DOM `role="status"` speech bubble.
+
+## Phase C — Background field, project tilt, skills constellation
+- Created `src/components/three/BackgroundField.tsx`: single `Points` field (`1,100` points on `full`, `320` on `lite`) with scroll parallax and cursor displacement on `full`.
+- Updated `src/components/sections/Projects.tsx`: added pointer-driven 3D tilt (`transformPerspective: 1000`, max ±5°/±4°, spring-damped) and radial spotlight on featured cards (fine pointer + non-reduced-motion only), plus hover/focus row publishing to `stageState` so the robot parks beside hovered project rows.
+- Created `src/components/three/SkillsConstellation.tsx` and wired hover/focus in `src/components/sections/Skills.tsx`: renders an `InstancedMesh` Fibonacci sphere of skill nodes only while `#skills` is in view, highlighting the hovered/focused skill while keeping the DOM pill list as the accessible source of truth.
+
+## Phase D — `projectinfo` data layer
+- Found owner-supplied READMEs in `Project.md` and normalized all 7 projects into `src/data/projectinfo.ts` without inventing unconfirmed facts; created `PROJECTINFO_GUIDE.md`.
+- Exported `getProjectDetails(slug)` in `src/data/projects.ts` merging `PROJECTS` with `PROJECT_INFO`.
+- Added `scripts/check-projectinfo.ts` (`pnpm check:projects`) validating slugs, gallery `alt` text, `public/` file paths, non-empty strings, and URLs.
+- Indexed `PROJECT_INFO` taglines and overviews in `src/components/ui/CommandPalette.tsx`.
+
+## Phase E — Richer case-study pages
+- Rebuilt `src/pages/ProjectCaseStudy.tsx` to render `Overview`, `Key features`, `Architecture`, `Challenges & solutions`, `Engineering decisions`, `Stack` (with rationale), `Results` (metrics tiles), `Gallery` (accessible `Dialog` lightbox), `Timeline`, `What I learned`, `What's next`, and `Previous / Next project` navigation.
+- Added sticky desktop scroll-spy `"On this page"` outline via `IntersectionObserver`, dev-only `missing: ...` hints (`import.meta.env.DEV`), and dynamic `document.title` + `<meta name="description">`.
+
+## Phase F — Polish, QA, docs
+- Added visible **3D: On/Lite/Off** toggle button in `src/components/layout/Footer.tsx` (`aria-pressed`, `h-11`, persisted in `localStorage`) and **Toggle 3D effects** / **Fly robot home** in `CommandPalette.tsx`.
+- Updated `README.md` and `TODO_FOR_OWNER.md`.
+
+### Verification & Bundle Sizes (Before V2 -> After V2)
+- `pnpm check:projects`: passed (`Verified 7 projectinfo entries against 7 projects.`).
+- `pnpm typecheck`: passed (0 errors).
+- `pnpm build`: passed:
+  - `dist/index.html`: `2.54 kB` | gzip `0.89 kB`
+  - `dist/assets/index-e8p3jFG_.css`: `54.34 kB` | gzip `9.44 kB` (before V2: `51.35 kB` / `9.08 kB` gzip)
+  - `dist/assets/index-dhESAmQ_.js` (initial JS): `608.11 kB` | gzip `196.59 kB` (before V2: `585.75 kB` / `188.81 kB` gzip; `< 200 kB` gzip target met)
+  - `dist/assets/ProjectCaseStudy-Bh2O4EUj.js`: `16.92 kB` | gzip `4.26 kB` (before V2: `5.80 kB` / `1.76 kB` gzip)
+  - `dist/assets/not-found-DosLMI0a.js`: `1.49 kB` | gzip `0.80 kB`
+  - `dist/assets/Stage-BVqrnCXd.js` (lazy 3D chunk): `965.65 kB` | gzip `263.28 kB` (before V2 `Robot3D`: `978.47 kB` / `266.33 kB` gzip)
+- Skipped in this environment (documented in `TODO_FOR_OWNER.md`):
+  - Live headless Chrome FPS profiling, `360px`–`1440px` visual inspection, CPU 4x throttle test, and Lighthouse mobile audit (browser automation / Chrome DevTools unavailable in this environment).
