@@ -67,5 +67,23 @@ Running log of decisions, changes, and verification results across upgrade phase
 
 ### Verification
 - `pnpm typecheck`: passed.
-- `pnpm build`: passed (`index-DUS5xqJD.js`: `445.38 kB` / `141.12 kB` gzip, `index-CVxlC_oJ.css`: `59.00 kB` / `9.92 kB` gzip).
+- `pnpm build`: passed (`index-DUS5xqJD.js`: `445.38 kB` / `141.09 kB` gzip, `index-CVxlC_oJ.css`: `59.00 kB` / `9.92 kB` gzip).
 - Note: Visual spot-check via headless Chrome could not run due to `DevToolsActivePort` unavailability; responsive layout constraints (`clamp`, `max-w-6xl`, `px-4 sm:px-6`) verified in code.
+
+---
+
+## Phase 4 — Hero
+
+### Changes
+- Rebuilt `src/components/sections/Hero.tsx` using the clean copy template and design tokens:
+  - Eyebrow: `AI / ML engineer · Mangalore, India`
+  - Display `<h1>`: `Pratheeksha`
+  - One-line subhead with subtle `Instrument Serif` italic rotating phrase (`LLM apps` / `RAG pipelines` / `ML models`) and reduced-motion static fallback (`LLM apps & ML systems`).
+  - Quiet availability line with single status dot and `TODO(pratheeksha)` comment to confirm target availability dates.
+  - Primary CTA (`View projects`), secondary CTA (`Resume` -> `/resume.pdf`), and accessible icon links (GitHub, LinkedIn, Email).
+  - Removed fake terminal box (`stack.py`), Architecture/Expertise boxes, "Neural Engine Active" badge, and decorative laser line.
+  - Added subtle scroll cue at bottom and staggered fade-up entrance (<= 600ms total).
+
+### Verification
+- `pnpm typecheck`: passed.
+- `pnpm build`: passed (`index-COksbdnY.js`: `444.13 kB` / `141.09 kB` gzip, `index-D2zrNe5s.css`: `55.35 kB` / `9.50 kB` gzip).
