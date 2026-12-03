@@ -27,7 +27,15 @@ export function Slide({
   };
 
   if (segment === activeIndex) {
-    style = { visibility: "visible", pointerEvents: "auto" };
+    const local = Math.min(Math.max(position - activeIndex, 0), 1);
+    style =
+      local > 0
+        ? {
+            visibility: "visible",
+            pointerEvents: local > 0.72 ? "none" : "auto",
+            ...outgoingStyle(transition, local),
+          }
+        : { visibility: "visible", pointerEvents: "auto" };
   } else if (segment === activeIndex + 1) {
     const progress = position - activeIndex;
     style = {

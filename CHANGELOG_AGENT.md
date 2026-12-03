@@ -2,6 +2,30 @@
 
 ---
 
+# V4 — Story Deck
+
+## Foundation
+- Created `story-deck` from `cinematic-v3`.
+- Added GSAP 3.15.1 with ScrollTrigger for pinned runway, soft snap, Lenis synchronization, and lazy-loaded deck code.
+- Added `src/story/slides.ts`, `deckState.ts`, `Deck.tsx`, and `PlainView.tsx`.
+- Reordered the deck as Hero, About, Projects, Experience, Skills, Education, Hackathons, Certificates, and Contact.
+- Added 8 transition primitives and a local 2D pixel-transition canvas for the Projects → Experience cut.
+- Added a shared `cleanUserText` helper and guarded visible TODO strings.
+
+## Assets
+- Recompressed `public/ai_robot.glb` from 675.99 KB to 62.03 KB with Draco.
+- Copied the Three.js Draco decoder assets locally under `public/draco/`.
+- Added `DiagramCover` for the 4 projects without cover screenshots.
+- Resume rendering is build-time gated by `public/resume.pdf`; profile imagery is gated by `public/profile.jpg`.
+
+## Verification
+- `pnpm typecheck`: passed.
+- `pnpm check:projects`: passed.
+- `pnpm build`: passed; GSAP deck code is lazy-loaded outside the initial home bundle.
+- Browser and Lighthouse QA, text-parity execution, and OpenGraph regeneration remain in `TODO_FOR_OWNER.md`.
+
+---
+
 # V3 — Cinematic slide-driven portfolio (`cinematic-v3`)
 
 ## Changes

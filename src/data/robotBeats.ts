@@ -27,7 +27,7 @@ export const ROBOT_BEATS: RobotBeat[] = [
     viewportYOffset: 0.08,
   },
   {
-    slideIndex: 4,
+    slideIndex: 2,
     side: "right",
     scaleMultiplier: 0.82,
     pose: "inspect",
@@ -41,21 +41,21 @@ export const ROBOT_BEATS: RobotBeat[] = [
     viewportYOffset: 0.0,
   },
   {
-    slideIndex: 2,
+    slideIndex: 4,
     side: "right",
     scaleMultiplier: 0.84,
     pose: "orbit",
     viewportYOffset: 0.05,
   },
   {
-    slideIndex: 6,
+    slideIndex: 5,
     side: "right",
     scaleMultiplier: 0.86,
     pose: "cruise",
     viewportYOffset: -0.04,
   },
   {
-    slideIndex: 5,
+    slideIndex: 6,
     side: "left",
     scaleMultiplier: 0.88,
     pose: "tilt",

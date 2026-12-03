@@ -3,15 +3,15 @@ import { Pause, Play } from "lucide-react";
 import { toggle3DEffects, useGraphicsTier } from "@/lib/3d";
 
 const CHAPTERS = [
-  ["00", "Prologue"],
-  ["01", "Origin"],
-  ["02", "Toolkit"],
-  ["03", "Proof"],
-  ["04", "The Work"],
-  ["05", "Under Pressure"],
-  ["06", "Foundations"],
-  ["07", "Recognition"],
-  ["08", "Next chapter"],
+  ["01", "Hero"],
+  ["02", "About"],
+  ["03", "Projects"],
+  ["04", "Experience"],
+  ["05", "Skills"],
+  ["06", "Education"],
+  ["07", "Hackathons"],
+  ["08", "Certificates"],
+  ["09", "Contact"],
 ] as const;
 
 export function ChapterIndicator({ chapterIndex }: { chapterIndex: number }) {

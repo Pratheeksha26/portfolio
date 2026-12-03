@@ -5,11 +5,14 @@ export function useSlideNavigation(containerRef: React.RefObject<HTMLDivElement 
   const jumpToSegment = useCallback((segment: number, projectIndex?: number) => {
     const container = containerRef.current;
     if (!container) return;
-    const safeSegment = projectIndex !== undefined && segment === 4
-      ? Math.min(Math.max(4 + projectIndex, 4), 10)
-      : Math.min(Math.max(segment, 0), SEGMENT_COUNT - 1);
+    const safeSegment = Math.min(Math.max(segment, 0), SEGMENT_COUNT - 1);
     const maxScroll = Math.max(container.offsetHeight - window.innerHeight, 1);
-    const target = (safeSegment / (SEGMENT_COUNT - 1)) * maxScroll;
+    const baseProgress = safeSegment / (SEGMENT_COUNT - 1);
+    const projectOffset =
+      safeSegment === 2 && projectIndex !== undefined
+        ? projectIndex / 7 / (SEGMENT_COUNT - 1)
+        : 0;
+    const target = (baseProgress + projectOffset) * maxScroll;
     window.history.replaceState(null, "", `#${SEGMENT_NAMES[safeSegment]}`);
     window.scrollTo({ top: target, behavior: "smooth" });
   }, [containerRef]);
@@ -23,7 +26,7 @@ export function useSlideNavigation(containerRef: React.RefObject<HTMLDivElement 
         if (hash === "projects") {
           try {
             const projectIndex = Number(window.sessionStorage.getItem("film-project-index") ?? "0");
-            jumpToSegment(4, Number.isFinite(projectIndex) ? projectIndex : 0);
+            jumpToSegment(2, Number.isFinite(projectIndex) ? projectIndex : 0);
             return;
           } catch {}
         }

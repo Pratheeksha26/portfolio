@@ -4,7 +4,9 @@ Items below require real assets, confirmation, or external dashboard setup that 
 
 ## Assets & Media
 - [ ] **Verify 3D robot rendering**: Open the dev server (`pnpm dev`) and confirm `public/ai_robot.glb` (Draco-compressed from 676 KB to 62 KB) loads cleanly with no console errors; if Draco CDN is blocked in your environment, restore the uncompressed GLB from `git show master:public/ai_robot.glb > public/ai_robot.glb`.
+- [x] **Local Draco + robot compression**: `public/ai_robot.glb` is recompressed to approximately 62 KB and the Draco decoder is hosted under `public/draco/` instead of a third-party CDN.
 - [ ] **Resume PDF**: Add your resume at `public/resume.pdf` (Navbar, Hero, and Command Palette link to `/resume.pdf`).
+- [x] **Resume guard**: The build and Story Deck now omit the Resume link unless `public/resume.pdf` exists.
 - [x] **Project case-study data**: All 7 projects in `src/data/projects.ts` have matching entries in `src/data/projectinfo.ts`; `pnpm check:projects` passes.
 - [x] **Architecture diagrams**: All 7 project case studies have a matching SVG under `public/diagrams/`.
 - [ ] **Per-project missing `projectinfo` fields & media** (see `PROJECTINFO_GUIDE.md`, run `pnpm check:projects` after adding):
@@ -16,6 +18,8 @@ Items below require real assets, confirmation, or external dashboard setup that 
   - `tailor-service`: cover/app `gallery` screenshots, `challenges`, `decisions`, `timeline`, `learnings`.
   - `grievance-tracker`: cover/dashboard `gallery` screenshots, `challenges`, `decisions`, `timeline`, `learnings`.
 - [ ] **OpenGraph image**: Current `public/opengraph.jpg` is `1280x720`; replace with a `1200x630` image for optimal social preview framing.
+- [ ] **New OpenGraph image**: Regenerate `public/opengraph.jpg` at 1200×630 from the V4 Hero.
+- [ ] **Optional profile photo**: Add `public/profile.jpg` to show the optional About-slide portrait; without it, the slide remains content-only.
 - [x] **Remove local `ai-robot/` source folder**: The repository no longer contains the local `ai-robot/` source folder. Confirm the original `.rar`, `.fbx`, and texture files are backed up outside the repository.
 
 ## Metrics & Copy Confirmation
@@ -32,4 +36,5 @@ Items below require real assets, confirmation, or external dashboard setup that 
 - [ ] **Case study learnings & screenshots**: Fill in the `TODO(pratheeksha)` `learnings` / notes in `src/data/projects.ts` and add `docs/preview.png` for `README.md`.
 - [ ] **Browser, 3D & Lighthouse QA**: Run `pnpm build && pnpm serve`, verify visually across `360px`, `390px`, `768px`, `1024px`, and `1440px` (confirm robot stays in margins/gutters and never covers text, tap targets >= 44px, keyboard-only navigation for "Say hi", 3D toggle, `⌘K` palette, and case-study outline, CPU 4x throttle tier drop, and reduced motion), and run Lighthouse (mobile) targeting Performance >= 85 (3D on) / >= 90 (3D off), Accessibility >= 95, SEO >= 95.
 - [ ] **Cinematic visual QA**: Verify the 9-slide scroll timeline at 360, 390, 768, 1024, and 1440 px, including project sub-scenes, reverse scrubbing, hash jumps, touch/keyboard navigation, and case-study back-navigation.
+- [x] **Initial responsive screenshots**: Desktop, tablet, phone, and Plain-view phone captures are saved under `docs/qa/`; final Lighthouse and interaction QA remain pending.
 - [ ] **Merge & deploy**: Review branch `redesign-v2` (and `redesign`), test locally, then merge into `master` / `main` to deploy.

@@ -1,21 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { updatePointerMetrics, updateScrollMetrics } from "@/lib/scrollState";
 
-export const SEGMENT_COUNT = 15;
+export const SEGMENT_COUNT = 9;
 export const SEGMENT_NAMES = [
-  "home",
+  "hero",
   "about",
-  "skills",
+  "projects",
   "experience",
-  "projects",
-  "projects",
-  "projects",
-  "projects",
-  "projects",
-  "projects",
-  "projects",
-  "hackathons",
+  "skills",
   "education",
+  "hackathons",
   "certificates",
   "contact",
 ] as const;
@@ -60,8 +54,9 @@ export function useFilmProgress(containerRef: React.RefObject<HTMLDivElement | n
 
       updateScrollMetrics(window.scrollY, maxScroll, velocity, direction);
 
-      const chapterIndex = index === 0 ? 0 : index === 1 ? 1 : index === 2 ? 2 : index === 3 ? 3 : index >= 4 && index <= 10 ? 4 : index === 11 ? 5 : index === 12 ? 6 : index === 13 ? 7 : 8;
-      const projectIndex = index >= 4 && index <= 10 ? index - 4 : 0;
+      const chapterIndex = index;
+      const projectIndex =
+        index === 2 ? Math.min(Math.max(Math.floor(localProgress * 7), 0), 6) : 0;
 
       setValue({
         position,

@@ -9,28 +9,36 @@ import {
   ExperienceScene,
   HackathonsScene,
   HeroScene,
-  ProjectScenes,
+  ProjectScene,
   SkillsScene,
 } from "./SlideScenes";
+import { PROJECTS } from "@/data/projects";
+import { PixelTransition } from "./PixelTransition";
 import type { TransitionName } from "./transitions";
 import { useFilmProgress, SEGMENT_NAMES } from "./useFilmProgress";
 import { useSlideNavigation } from "./useSlideNavigation";
 
+const STORY_LABELS = [
+  "Hero",
+  "About",
+  "Projects",
+  "Experience",
+  "Skills",
+  "Education",
+  "Hackathons",
+  "Certificates",
+  "Contact",
+];
+
 const TRANSITIONS: TransitionName[] = [
   "zoom-through",
+  "parallax-slide",
   "pixel-shatter",
-  "directional",
-  "circle-wipe",
-  "diagonal-wipe",
-  "diagonal-wipe",
-  "diagonal-wipe",
-  "diagonal-wipe",
-  "diagonal-wipe",
-  "diagonal-wipe",
-  "diagonal-wipe",
-  "zoom-out",
-  "pixel-assemble",
-  "vertical-slide",
+  "curtain-rise",
+  "pull-back",
+  "split-doors",
+  "iris",
+  "uncover",
 ];
 
 export function FilmStage() {
@@ -45,6 +53,7 @@ export function FilmStage() {
   const progress = useFilmProgress(containerRef);
   const { jumpToSegment } = useSlideNavigation(containerRef);
   const activeIndex = progress.index;
+  const pixelTransitionActive = activeIndex === 3 || (progress.position > 2 && progress.position < 3);
 
   useEffect(() => {
     if (!introVisible) return;
@@ -78,7 +87,7 @@ export function FilmStage() {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const maxScroll = Math.max(containerRef.current!.offsetHeight - window.innerHeight, 1);
         const segment = Math.round(progress.position);
-        const target = (segment / 14) * maxScroll;
+        const target = (segment / 8) * maxScroll;
         if (Math.abs(window.scrollY - target) > 48) {
           window.scrollTo({ top: target, behavior: "smooth" });
         }
@@ -91,8 +100,6 @@ export function FilmStage() {
     };
   }, [progress.position]);
 
-  const projectScenes = ProjectScenes({ onNavigateProject: (projectIndex) => jumpToSegment(4, projectIndex) });
-
   const sceneForSegment = (segment: number) => {
     switch (segment) {
       case 0:
@@ -100,29 +107,42 @@ export function FilmStage() {
       case 1:
         return <AboutScene />;
       case 2:
-        return <SkillsScene />;
+        {
+          const projectIndex = progress.projectIndex;
+          const project = PROJECTS[projectIndex];
+          return (
+            <ProjectScene
+              project={project}
+              index={projectIndex}
+              onNext={() => jumpToSegment(2, Math.min(projectIndex + 1, PROJECTS.length - 1))}
+              onPrevious={() => jumpToSegment(2, Math.max(projectIndex - 1, 0))}
+            />
+          );
+        }
       case 3:
         return <ExperienceScene />;
-      case 11:
-        return <HackathonsScene />;
-      case 12:
+      case 4:
+        return <SkillsScene />;
+      case 5:
         return <EducationScene />;
-      case 13:
+      case 6:
+        return <HackathonsScene />;
+      case 7:
         return <CertificatesScene />;
-      case 14:
+      case 8:
         return <ContactScene onBackToStart={() => jumpToSegment(0)} />;
       default:
-        return segment >= 4 && segment <= 10 ? projectScenes[segment - 4] : null;
+        return null;
     }
   };
 
   const mountedSegments = new Set<number>();
-  for (let index = Math.max(0, activeIndex - 1); index <= Math.min(14, activeIndex + 1); index += 1) {
+  for (let index = Math.max(0, activeIndex - 1); index <= Math.min(8, activeIndex + 1); index += 1) {
     mountedSegments.add(index);
   }
 
   return (
-    <div ref={containerRef} className="relative h-[1500vh]" data-film-container>
+    <div ref={containerRef} className="relative h-[2200vh]" data-film-container>
       {introVisible && (
         <button
           type="button"
@@ -136,9 +156,13 @@ export function FilmStage() {
           </div>
         </button>
       )}
-      <div className="sticky top-0 h-screen overflow-hidden" aria-live="polite">
+      <div className="sticky top-0 h-[100svh] overflow-hidden" aria-live="polite">
+        <p className="sr-only" aria-live="polite">
+          Chapter {progress.chapterIndex + 1} of 9: {STORY_LABELS[progress.chapterIndex]}
+        </p>
         <div className="pointer-events-none absolute inset-0 z-[2] film-vignette" />
         <div className="pointer-events-none absolute inset-0 z-[3] film-grain" />
+        <PixelTransition active={pixelTransitionActive} />
         {Array.from(mountedSegments).map((segment) => (
           <Slide
             key={segment}
@@ -154,7 +178,7 @@ export function FilmStage() {
           </Slide>
         ))}
         <ChapterIndicator chapterIndex={progress.chapterIndex} />
-        {activeIndex >= 4 && activeIndex <= 10 && (
+        {activeIndex === 2 && (
           <div className="fixed bottom-6 right-6 z-40 hidden font-mono text-xs text-primary sm:block">
             04 — The Work · {String(progress.projectIndex + 1).padStart(2, "0")} / 07
           </div>

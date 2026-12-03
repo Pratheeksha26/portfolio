@@ -26,6 +26,7 @@ Personal portfolio for Pratheeksha, an AI/ML engineer based in Mangalore, India.
 - **Contact Form:** Optional Formspree integration gated by `VITE_FORMSPREE_ENDPOINT`, with client-side validation and spam honeypot.
 - **SEO & Accessibility:** Semantic landmarks, skip-to-content links, active section tracking, JSON-LD `Person` schema, `robots.txt`, and `sitemap.xml`.
 - **Cinematic Film Mode:** The home page uses a single scroll-driven timeline in `src/components/film/`, with nine story chapters and a seven-project pinned sequence. Navigation, keyboard controls, deep links, 3D motion, and reduced-motion fallbacks share one film progress source.
+- **Story Deck architecture:** `src/story/Deck.tsx` lazy-loads GSAP/ScrollTrigger, while `src/story/PlainView.tsx` provides the complete stacked fallback for reduced motion or no 3D.
 
 ---
 

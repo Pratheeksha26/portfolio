@@ -7,6 +7,8 @@ import { notifyScrollActivity, scrollState } from "@/lib/scrollState";
 import { stageState, subscribeStageState } from "@/lib/stageState";
 import { ROBOT_BEATS } from "@/data/robotBeats";
 
+useGLTF.setDecoderPath("/draco/");
+
 interface FlyingRobotProps {
   tier: Exclude<GraphicsTier, "off">;
 }
@@ -85,8 +87,8 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
     group.visible = true;
 
     const beats = [...ROBOT_BEATS].sort((a, b) => a.slideIndex - b.slideIndex);
-    const segmentPosition = THREE.MathUtils.clamp(scrollState.progress * 14, 0, 14);
-    const chapterSegments = [0, 1, 2, 3, 4, 11, 12, 13, 14];
+    const segmentPosition = THREE.MathUtils.clamp(scrollState.progress * 8, 0, 8);
+    const chapterSegments = [0, 1, 2, 3, 4, 5, 6, 7, 8];
     let chapterIndex = 0;
     for (let i = 0; i < chapterSegments.length - 1; i += 1) {
       if (segmentPosition >= chapterSegments[i] && segmentPosition <= chapterSegments[i + 1]) {
@@ -94,7 +96,7 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
         break;
       }
     }
-    if (segmentPosition >= 14) chapterIndex = 8;
+    if (segmentPosition >= 8) chapterIndex = 8;
 
     const first = beats[chapterIndex];
     const second = beats[Math.min(chapterIndex + 1, beats.length - 1)];

@@ -22,6 +22,8 @@ import {
   triggerRobotBarrelRoll,
   triggerRobotWave,
 } from "@/lib/stageState";
+import { cleanUserText } from "@/lib/text";
+import { DiagramCover } from "./DiagramCover";
 
 const EMAIL = "pratheeksha2606@gmail.com";
 
@@ -80,9 +82,11 @@ export function HeroScene({ onNext }: { onNext: () => void }) {
           <button type="button" onClick={onNext} className="film-button film-button-primary">
             Begin the story <ArrowDown size={16} />
           </button>
-          <a href="/resume.pdf" className="film-button" target="_blank" rel="noreferrer">
-            Resume
-          </a>
+          {__RESUME_AVAILABLE__ && (
+            <a href="/resume.pdf" className="film-button" target="_blank" rel="noreferrer">
+              Resume
+            </a>
+          )}
         </div>
       </div>
     </div>
@@ -99,6 +103,9 @@ export function AboutScene() {
           title={<>I build the bridge from <em className="font-serif font-normal text-primary">models</em> to real software.</>}
           caption="That curiosity starts with data, and it continues until an application is dependable enough to use."
         />
+        {__PROFILE_AVAILABLE__ && (
+          <img src="/profile.jpg" alt="Pratheeksha" className="absolute right-8 top-24 h-28 w-28 rounded-full object-cover border border-border" />
+        )}
         <div className="grid grid-cols-2 gap-3 self-end">
           {[
             ["Current focus", "Multi-agent LLM systems & MLOps"],
@@ -175,7 +182,7 @@ export function ExperienceScene() {
   );
 }
 
-function ProjectScene({ project, index, onNext, onPrevious }: {
+export function ProjectScene({ project, index, onNext, onPrevious }: {
   project: Project;
   index: number;
   onNext: () => void;
@@ -187,7 +194,7 @@ function ProjectScene({ project, index, onNext, onPrevious }: {
         <article className="relative z-10 max-w-xl">
           <p className="font-mono text-xs text-primary">{String(index + 1).padStart(2, "0")} / 07 — {project.category}</p>
           <h1 className="mt-4 text-[clamp(2.8rem,6vw,6.5rem)] leading-[0.9] tracking-[-0.05em] text-foreground">{project.title}</h1>
-          <p className="mt-6 max-w-lg text-base leading-7 text-muted-foreground">{project.summary}</p>
+          <p className="mt-6 max-w-lg text-base leading-7 text-muted-foreground">{cleanUserText(project.summary)}</p>
           <div className="mt-5 flex flex-wrap gap-2">
             {project.tags.slice(0, 5).map((tag) => <span key={tag} className="film-chip">{tag}</span>)}
           </div>
@@ -219,11 +226,7 @@ function ProjectScene({ project, index, onNext, onPrevious }: {
           {project.media?.cover ? (
             <img src={project.media.cover} alt={`${project.title} preview`} className="h-full w-full object-cover" />
           ) : (
-            <div className="film-grid flex h-full flex-col justify-end p-8">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">{project.year} · {project.role}</p>
-              <div className="mt-auto mb-2 h-28 border-l border-t border-primary/40" />
-              <p className="text-sm text-muted-foreground">Designed project placeholder</p>
-            </div>
+            <DiagramCover slug={project.slug} title={project.title} tags={project.tags} />
           )}
         </figure>
       </div>
@@ -312,11 +315,6 @@ export function CertificatesScene() {
             <article key={certificate.title} className="film-card p-5">
               <p className="font-mono text-[10px] text-primary">{certificate.issuer} · {certificate.date}</p>
               <h2 className="mt-3 text-base font-semibold text-foreground">{certificate.title}</h2>
-              {certificate.verifyUrl && (
-                <a href={certificate.verifyUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1 text-xs text-primary">
-                  Verify <ExternalLink size={12} />
-                </a>
-              )}
             </article>
           ))}
         </div>

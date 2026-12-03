@@ -91,6 +91,14 @@ export function Navbar() {
 
   const scrollTo = (href: string) => {
     setMobileOpen(false);
+    const plainMode =
+      typeof window !== "undefined" &&
+      (new URLSearchParams(window.location.search).get("view") === "plain" ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (plainMode) {
+      document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
     if (location !== "/") {
       setLocation("/");
       window.setTimeout(() => {
