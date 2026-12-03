@@ -1,142 +1,75 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Github } from "lucide-react";
 import { Section } from "@/components/ui/Section";
-import { Trophy, Medal, MapPin, Github, ArrowUpRight, Star } from "lucide-react";
+import { HACKATHONS } from "@/data/hackathons";
 
 export function Hackathons() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
-    <Section id="hackathons" title="Engineering Sprints" subtitle="Competitive building in high-pressure algorithmic environments.">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-
-        {/* CodeSprint */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="group relative border border-border bg-black/40 backdrop-blur-md p-8 overflow-hidden"
-        >
-          <div className="absolute top-0 right-0 p-4 font-mono text-[9px] text-primary opacity-40 uppercase tracking-[0.2em]">
-             COMPETITION_LOG_01
-          </div>
-
-          <div className="mb-8">
-            <div className="flex items-center gap-3 mb-4">
-               <span className="font-mono text-[9px] text-primary bg-primary/10 border border-primary/30 px-3 py-1 uppercase tracking-widest font-bold">
-                 32-Hour Rapid Build
-               </span>
-            </div>
-            <h3 className="text-3xl font-display font-black text-white italic tracking-tight mb-2">CODESPRINT</h3>
-            <p className="font-mono text-[10px] text-white/50 flex items-center gap-2 uppercase">
-              <MapPin size={12} className="text-primary" /> St. Aloysius University
-            </p>
-          </div>
-
-          <div className="space-y-6">
-            <div className="p-6 border border-white/[0.03] bg-primary/[0.02]">
-              <div className="flex items-center justify-between mb-4">
-                <h4 className="font-mono text-xs font-bold text-white uppercase tracking-widest">
-                  SALUS // HEALTHCARE_RAG
-                </h4>
-                <div className="flex items-center gap-2 text-[10px] font-bold text-primary px-2 py-0.5 border border-primary/20">
-                  <Medal size={11} /> TOP_5_FINALIST
-                </div>
+    <Section
+      id="hackathons"
+      eyebrow="06 — Hackathons"
+      title="Hackathons"
+      subtitle="Rapid prototypes built under time constraints."
+    >
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {HACKATHONS.map((item, idx) => (
+          <motion.article
+            key={item.projectTitle}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.24) }}
+            className="surface p-6 flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-primary/10 text-primary border border-primary/25">
+                  {item.result}
+                </span>
+                {item.year && (
+                  <span className="text-xs font-mono text-muted-foreground">
+                    {item.year}
+                  </span>
+                )}
               </div>
-              <p className="text-sm text-white/70 leading-relaxed mb-4">
-                Engineered a dual-layer healthcare retrieval system featuring a <span className="text-primary italic">GPT-orchestrated chatbot</span> and real-time navigation matrix.
+
+              <h3 className="type-h3 mb-1">{item.projectTitle}</h3>
+              <p className="text-xs font-mono text-muted-foreground mb-4">
+                {item.name} · {item.organizer}
               </p>
-              <ul className="space-y-2 mb-6">
-                {["Neural Diagnostic Guidance", "Geospatial Hospital Mapping", "Cross-Platform Sync"].map((f, i) => (
-                  <li key={i} className="flex items-center gap-3 text-[10px] font-mono text-white/60 uppercase">
-                    <span className="w-1 h-1 bg-primary rounded-full" /> {f}
-                  </li>
+
+              <p className="type-small text-foreground/80 mb-5">{item.summary}</p>
+            </div>
+
+            <div className="space-y-4 pt-4 border-t border-border/70">
+              <div className="flex flex-wrap gap-1.5">
+                {item.highlights.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-secondary text-muted-foreground border border-border"
+                  >
+                    {tag}
+                  </span>
                 ))}
-              </ul>
-              <a href="https://github.com/Pratheeksha26/Salus" target="_blank" rel="noreferrer"
-                className="flex items-center justify-between w-full pt-4 border-t border-white/[0.03] font-mono text-[10px] text-white/50 hover:text-primary transition-colors">
-                <span>[GIT_REPO_SALUS]</span>
-                <ArrowUpRight size={12} />
-              </a>
-            </div>
-
-            <div className="p-6 border border-white/[0.03] bg-white/[0.01]">
-              <div className="flex items-center justify-between mb-4">
-                <h4 className="font-mono text-xs font-bold text-white tracking-widest uppercase">FOOD_CONNECT // LOGISTICS</h4>
-                <span className="text-[9px] font-mono text-white/40 border border-border px-2 py-0.5">TEAM: CIPHERA</span>
               </div>
-              <p className="text-sm text-white/70 leading-relaxed mb-4">
-                Distributed logistics engine for surplus redistribution. Integrated <span className="text-primary italic">Real-Time NGO Matching</span> algorithms.
-              </p>
-              <a href="https://github.com/Parvathi2008/ciphera-CS01SW-" target="_blank" rel="noreferrer"
-                className="flex items-center justify-between w-full pt-4 border-t border-white/[0.03] font-mono text-[10px] text-white/50 hover:text-primary transition-colors">
-                <span>[GIT_REPO_FOODCONNECT]</span>
-                <ArrowUpRight size={12} />
-              </a>
+
+              {item.link && (
+                <a
+                  href={item.link}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                >
+                  <Github size={14} />
+                  <span>Repository</span>
+                  <ArrowUpRight size={14} />
+                </a>
+              )}
             </div>
-          </div>
-        </motion.div>
-
-        {/* MSME */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.12 }}
-          className="group relative border border-border bg-black/40 backdrop-blur-md p-8 overflow-hidden"
-        >
-          <div className="absolute top-0 right-0 p-4 font-mono text-[9px] text-primary opacity-40 uppercase tracking-[0.2em]">
-             COMPETITION_LOG_02
-          </div>
-
-          <div className="mb-8">
-            <div className="flex items-center gap-3 mb-4">
-               <span className="font-mono text-[9px] text-primary bg-primary/10 border border-primary/30 px-3 py-1 uppercase tracking-widest font-bold">
-                 Govt. Innovation Challenge
-               </span>
-            </div>
-            <h3 className="text-3xl font-display font-black text-white italic tracking-tight mb-2">MSME HACKATHON</h3>
-            <p className="font-mono text-[10px] text-white/50 uppercase">Ministry of MSME, Govt. of India</p>
-          </div>
-
-          <div className="space-y-6">
-            <div className="p-6 border border-white/[0.03] bg-primary/[0.02]">
-              <p className="text-sm text-white/70 leading-relaxed mb-6">
-                Nationwide <span className="text-primary font-bold italic">MSME Innovative Scheme</span>. Developed a high-impact computer vision framework for public transport safety.
-              </p>
-              <div className="space-y-4 mb-8">
-                <div className="flex gap-4 p-4 border border-border/50 bg-black/20">
-                   <div className="w-10 h-10 border border-primary/30 flex items-center justify-center text-primary shrink-0">
-                      <Trophy size={20} />
-                   </div>
-                   <div>
-                      <p className="font-mono text-[10px] text-white font-black uppercase tracking-widest">PHASE_01 // CLEARED</p>
-                      <p className="text-[10px] text-white/40 uppercase opacity-70">Nationwide Screening Process</p>
-                   </div>
-                </div>
-                <div className="flex gap-4 p-4 border border-primary/20 bg-primary/5">
-                   <div className="w-10 h-10 bg-primary/10 border border-primary flex items-center justify-center text-primary shrink-0">
-                      <MapPin size={20} />
-                   </div>
-                   <div>
-                      <p className="font-mono text-[10px] text-primary font-black uppercase tracking-widest">PHASE_02 // BANGALORE</p>
-                      <p className="text-[10px] text-primary uppercase opacity-80">National Level Representation</p>
-                   </div>
-                </div>
-              </div>
-              
-              <div className="pt-6 border-t border-white/[0.03]">
-                 <h5 className="font-mono text-[10px] text-white font-black uppercase tracking-[0.2em] mb-4">CV_IMPLEMENTATION_STACK</h5>
-                 <div className="flex flex-wrap gap-2">
-                    {["Real-time Face Detection", "High-Speed Ingestion", "Criminal Database Sync"].map((s, si) => (
-                      <span key={si} className="text-[9px] font-mono text-white/60 border border-border px-2 py-0.5">
-                        :: {s}
-                      </span>
-                    ))}
-                 </div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-
+          </motion.article>
+        ))}
       </div>
     </Section>
   );

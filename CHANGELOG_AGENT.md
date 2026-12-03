@@ -133,3 +133,16 @@ Running log of decisions, changes, and verification results across upgrade phase
 ### Verification
 - `pnpm typecheck`: passed.
 - `pnpm build`: passed (`index-CYkzOY7S.js`: `484.96 kB` / `157.44 kB` gzip, `index-DVWiNOkL.css`: `55.67 kB` / `9.66 kB` gzip).
+
+---
+
+## Phase 8 — Hackathons & Certificates
+
+### Changes
+- Extracted hackathon entries into `src/data/hackathons.ts` and certificates/awards into `src/data/certificates.ts`, preserving all repositories, issuers, dates, scores, and distinctions.
+- Rebuilt `src/components/sections/Hackathons.tsx` and `src/components/sections/Certificates.tsx` with `.surface` cards, plain language, and theme tokens.
+- Removed decorative monospace tags (`COMPETITION_LOG_*`, `[VERIFIED_CREDENTIAL]`, `VERIFY_HASH`, `ISSUED_DATE`) and flagged the truncated IBM Credly URL + hackathon years in `TODO_FOR_OWNER.md`.
+
+### Verification
+- `pnpm typecheck`: passed.
+- `pnpm build`: passed (`index-CYY1VVPQ.js`: `478.71 kB` / `155.93 kB` gzip, `index-GHLEoMZs.css`: `54.38 kB` / `9.45 kB` gzip).

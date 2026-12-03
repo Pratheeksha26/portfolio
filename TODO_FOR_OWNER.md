@@ -18,6 +18,7 @@ Items below require real assets, confirmation, or external dashboard setup that 
 - [ ] **Sentiment Analysis metric**: Confirm exact dataset/split/definition for `91.2% Test Accuracy` (and what `Zero-Bias Filter` referred to; currently excluded from prominent chips).
 - [ ] **Movie Recommendation System metric**: Confirm what `93% Relevance S-Score` measured (removed from prominent chips until confirmed).
 - [ ] **About stats**: Confirm exact counts/wording if displaying internship/project/award summary tiles (`2 Research Internships`, `3 Technical Wins`, etc.).
+- [ ] **Hackathon years & Credly URL**: Confirm the exact years for CodeSprint and MSME Hackathon (`src/data/hackathons.ts`), and fix the truncated IBM Credly badge URL (`https://www.credly.com/badges/27da7e5c-c256-...`) in `src/data/certificates.ts`.
 - [ ] **Deploy live demos**: Deploy 2–3 additional projects (e.g., Phoenix Aesthetics, Multi-Modal RAG demo, or Salus) and add their `live` URLs in `src/data/projects.ts`.
 
 ## External Services & Deployment
