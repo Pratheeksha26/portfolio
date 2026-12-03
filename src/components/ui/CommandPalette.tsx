@@ -29,6 +29,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { PROJECTS } from "@/data/projects";
+import { PROJECT_INFO } from "@/data/projectinfo";
 import { toggle3DEffects, useGraphicsTier } from "@/lib/3d";
 import { triggerRobotBarrelRoll } from "@/lib/stageState";
 
@@ -209,22 +210,35 @@ function CommandPalette({
               heading="Projects"
               className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-muted-foreground"
             >
-              {PROJECTS.map((project) => (
-                <Command.Item
-                  key={project.slug}
-                  value={`project ${project.title} ${project.tags.join(" ")}`}
-                  onSelect={() => openProject(project.slug)}
-                  className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm text-foreground/90 cursor-pointer aria-selected:bg-secondary aria-selected:text-primary"
-                >
-                  <span className="flex items-center gap-3">
-                    <FolderGit2 size={14} className="text-muted-foreground" />
-                    <span>{project.title}</span>
-                  </span>
-                  <span className="text-xs font-mono text-muted-foreground">
-                    {project.year}
-                  </span>
-                </Command.Item>
-              ))}
+              {PROJECTS.map((project) => {
+                const info = PROJECT_INFO[project.slug];
+                const searchText = [
+                  "project",
+                  project.title,
+                  project.tags.join(" "),
+                  info?.tagline ?? "",
+                  info?.overview ?? "",
+                ]
+                  .filter(Boolean)
+                  .join(" ");
+
+                return (
+                  <Command.Item
+                    key={project.slug}
+                    value={searchText}
+                    onSelect={() => openProject(project.slug)}
+                    className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm text-foreground/90 cursor-pointer aria-selected:bg-secondary aria-selected:text-primary"
+                  >
+                    <span className="flex items-center gap-3">
+                      <FolderGit2 size={14} className="text-muted-foreground" />
+                      <span>{project.title}</span>
+                    </span>
+                    <span className="text-xs font-mono text-muted-foreground">
+                      {project.year}
+                    </span>
+                  </Command.Item>
+                );
+              })}
             </Command.Group>
 
             <Command.Separator className="h-px bg-border my-1" />

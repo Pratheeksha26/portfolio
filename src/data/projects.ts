@@ -1,3 +1,5 @@
+import { PROJECT_INFO, type ProjectInfo } from "./projectinfo";
+
 export type ProjectStatus = "live" | "archived" | "wip";
 export type ProjectCategory = "AI/ML" | "Full-Stack" | "Mobile";
 
@@ -248,4 +250,31 @@ export const PROJECTS: Project[] = [
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return PROJECTS.find((p) => p.slug === slug);
+}
+
+export type ProjectDetails = Project & {
+  info?: ProjectInfo;
+};
+
+export function getProjectDetails(slug: string): ProjectDetails | undefined {
+  const project = getProjectBySlug(slug);
+  if (!project) return undefined;
+
+  const info = PROJECT_INFO[slug];
+  if (!info) return { ...project };
+
+  return {
+    ...project,
+    year: info.year ?? project.year,
+    role: info.role ?? project.role,
+    links: {
+      ...project.links,
+      ...info.links,
+    },
+    media: {
+      ...project.media,
+      architecture: info.architecture?.diagram ?? project.media?.architecture,
+    },
+    info,
+  };
 }
