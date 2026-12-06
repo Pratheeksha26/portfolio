@@ -39,3 +39,17 @@ Thumbs.db
 
 # Cache
 .cache/
+
+# Local upgrade prompt (never commit/push)
+PORTFOLIO_UPGRADE_PROMPT.md
+
+# Large source 3D assets (keep locally backed up, excluded from repo)
+ai-robot/
+
+# Local tooling and notes
+.playwright-mcp/
+AGENT PROMPT.md
+CHANGELOG_AGENT.md
+TODO_FOR_OWNER.md
+Project.md
+docs/qa/

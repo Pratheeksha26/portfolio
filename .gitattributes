@@ -1,0 +1,3 @@
+public/draco/* -text
+*.wasm binary
+*.glb binary

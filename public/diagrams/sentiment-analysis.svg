@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" role="img" aria-label="Sentiment Analysis ML Pipeline Flowchart">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+    </marker>
+    <style>
+      .bg { fill: #05070d; }
+      .card { fill: #0f172a; stroke: #1e293b; stroke-width: 1.5; rx: 12; }
+      .accent { fill: #0b192c; stroke: #22d3ee; stroke-width: 1.5; rx: 12; }
+      .title { fill: #f8fafc; font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 600; }
+      .sub { fill: #94a3b8; font-family: ui-monospace, monospace; font-size: 11.5px; }
+      .eyebrow { fill: #22d3ee; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; }
+      .line { stroke: #22d3ee; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="420" rx="16" />
+  <text x="36" y="40" class="eyebrow">SENTIMENT ANALYSIS — ML TRAINING PIPELINE</text>
+
+  <rect class="card" x="36" y="135" width="195" height="150" rx="12" />
+  <text x="54" y="165" class="eyebrow">1. DATASET</text>
+  <text x="54" y="190" class="title">23,486 Reviews</text>
+  <text x="54" y="216" class="sub">• Fill empty → "No Review"</text>
+  <text x="54" y="236" class="sub">• Rating 1–2 → 0 (Poor)</text>
+  <text x="54" y="256" class="sub">• Rating 3–5 → 1 (Good)</text>
+
+  <path class="line" d="M 231 210 L 277 210" />
+
+  <rect class="card" x="285" y="135" width="205" height="150" rx="12" />
+  <text x="303" y="165" class="eyebrow">2. SPLIT &amp; FEATURES</text>
+  <text x="303" y="190" class="title">TF-IDF + Feedback</text>
+  <text x="303" y="216" class="sub">• Stratified 70/30 Split</text>
+  <text x="303" y="236" class="sub">• 7,042 Test Samples</text>
+  <text x="303" y="256" class="sub">• TfidfVectorizer + Count</text>
+
+  <path class="line" d="M 490 210 L 537 210" />
+
+  <rect class="accent" x="545" y="100" width="415" height="220" rx="12" />
+  <text x="565" y="132" class="eyebrow">3. MODEL BENCHMARK (7,042 TEST REVIEWS)</text>
+  <text x="565" y="160" class="title">Supervised Classifiers Evaluated</text>
+  <text x="565" y="192" class="sub">• Logistic Regression .... 90.90% accuracy (Best)</text>
+  <text x="565" y="218" class="sub">• Random Forest .......... 89.88% accuracy</text>
+  <text x="565" y="244" class="sub">• Multinomial Naive Bayes  89.75% accuracy</text>
+  <text x="565" y="270" class="sub">• K-Nearest Neighbors .... 89.58% accuracy</text>
+  <text x="565" y="298" class="sub">Metrics: Confusion Matrix + Precision/Recall/F1</text>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" role="img" aria-label="Multi-Modal RAG System Architecture Flowchart">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+    </marker>
+    <style>
+      .bg { fill: #05070d; }
+      .card { fill: #0f172a; stroke: #1e293b; stroke-width: 1.5; rx: 12; }
+      .accent { fill: #0b192c; stroke: #22d3ee; stroke-width: 1.5; rx: 12; }
+      .title { fill: #f8fafc; font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 600; }
+      .sub { fill: #94a3b8; font-family: ui-monospace, monospace; font-size: 11.5px; }
+      .eyebrow { fill: #22d3ee; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; }
+      .line { stroke: #22d3ee; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="480" rx="16" />
+  <text x="36" y="38" class="eyebrow">MULTI-MODAL RAG SYSTEM — ARCHITECTURE</text>
+
+  <!-- Gradio UI -->
+  <rect class="accent" x="36" y="160" width="185" height="160" rx="12" />
+  <text x="54" y="190" class="eyebrow">INTERFACE</text>
+  <text x="54" y="214" class="title">Gradio 4-Tab UI</text>
+  <text x="54" y="242" class="sub">• Multi-Agent Chat</text>
+  <text x="54" y="262" class="sub">• Document QA</text>
+  <text x="54" y="282" class="sub">• YouTube QA</text>
+  <text x="54" y="302" class="sub">• SQL Agent (CSV)</text>
+
+  <path class="line" d="M 221 240 L 272 240" />
+
+  <!-- Router -->
+  <rect class="card" x="280" y="175" width="175" height="130" rx="12" />
+  <text x="298" y="205" class="eyebrow">ORCHESTRATOR</text>
+  <text x="298" y="230" class="title">Multi-Agent Router</text>
+  <text x="298" y="256" class="sub">• Query Classification</text>
+  <text x="298" y="276" class="sub">• Thought Process Log</text>
+  <text x="298" y="296" class="sub">• Tavily Web Search</text>
+
+  <!-- 3 Branches -->
+  <path class="line" d="M 455 205 L 522 110" />
+  <path class="line" d="M 455 240 L 522 240" />
+  <path class="line" d="M 455 275 L 522 370" />
+
+  <!-- Branch 1: Doc QA -->
+  <rect class="card" x="530" y="55" width="225" height="110" rx="12" />
+  <text x="548" y="82" class="eyebrow">SEC FILINGS</text>
+  <text x="548" y="104" class="title">Pinecone Vector Search</text>
+  <text x="548" y="128" class="sub">• all-mpnet-base-v2</text>
+  <text x="548" y="148" class="sub">• [Page X] + Image Citations</text>
+
+  <!-- Branch 2: YouTube -->
+  <rect class="card" x="530" y="185" width="225" height="110" rx="12" />
+  <text x="548" y="212" class="eyebrow">VIDEO QA</text>
+  <text x="548" y="234" class="title">YouTube Transcript API</text>
+  <text x="548" y="258" class="sub">• Transcript Extraction</text>
+  <text x="548" y="278" class="sub">• Summary + Q&amp;A</text>
+
+  <!-- Branch 3: SQL -->
+  <rect class="card" x="530" y="315" width="225" height="110" rx="12" />
+  <text x="548" y="342" class="eyebrow">TABULAR DATA</text>
+  <text x="548" y="364" class="title">CSV → SQLite Agent</text>
+  <text x="548" y="388" class="sub">• Multi-Encoding Loader</text>
+  <text x="548" y="408" class="sub">• Fuzzy Column Matching</text>
+
+  <!-- Arrows to Ollama -->
+  <path class="line" d="M 755 110 L 805 190" />
+  <path class="line" d="M 755 240 L 805 240" />
+  <path class="line" d="M 755 370 L 805 290" />
+
+  <!-- Ollama -->
+  <rect class="accent" x="812" y="150" width="152" height="180" rx="12" />
+  <text x="828" y="180" class="eyebrow">LOCAL LLM</text>
+  <text x="828" y="205" class="title">Ollama Server</text>
+  <text x="828" y="233" class="sub">• phi3:mini</text>
+  <text x="828" y="253" class="sub">• mistral</text>
+  <text x="828" y="273" class="sub">• llama3 / gemma</text>
+  <text x="828" y="298" class="sub">+ gTTS Audio Out</text>
+</svg>

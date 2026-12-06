@@ -1,43 +1,101 @@
-import { useEffect } from "react";
-import { Footer } from "@/components/layout/Footer";
-import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Education } from "@/components/sections/Education";
-import { Skills } from "@/components/sections/Skills";
-import { Experience } from "@/components/sections/Experience";
-import { Projects } from "@/components/sections/Projects";
-import { Hackathons } from "@/components/sections/Hackathons";
-import { Certificates } from "@/components/sections/Certificates";
-import { NeuralBackground } from "@/components/ui/NeuralBackground";
-import { ScrollingRobot } from "@/components/ui/ScrollingRobot";
+import { lazy, Suspense, useEffect, useState } from "react";
+import type { ComponentType } from "react";
+import { Navbar } from "@/components/layout/Navbar";
+import { scheduleRobotPreload, useGraphicsTier } from "@/lib/3d";
+import { useReducedMotion } from "framer-motion";
+import { PlainView } from "@/story/PlainView";
+
+const Stage = lazy(() => import("@/components/three/Stage"));
+const Deck = lazy(async () => {
+  const module = await import("@/story/Deck");
+  return { default: module.Deck };
+}) as unknown as ComponentType;
 
 export default function Portfolio() {
+  const tier = useGraphicsTier();
+  const [stageReady, setStageReady] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const plainParam = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("view") === "plain";
+  const plainView = Boolean(prefersReducedMotion || tier === "off" || plainParam);
+
   useEffect(() => {
-    // Add dark mode depending on system preference to handle the custom styles we set in CSS
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      // document.documentElement.classList.add('dark');
-      // For this specific design, we will stick to the light/clean theme by default 
-      // as specified in the css, but this allows easy toggling if needed.
+    if (plainView) {
+      try {
+        window.sessionStorage.setItem("portfolio-view", "plain");
+      } catch {}
     }
-  }, []);
+  }, [plainView]);
+
+  useEffect(() => {
+    if (plainView) {
+      setStageReady(false);
+      return;
+    }
+    if (tier === "off") {
+      setStageReady(false);
+      return;
+    }
+
+    const cancelPreload = scheduleRobotPreload();
+    let cancelled = false;
+
+    const mountStage = () => {
+      if (!cancelled) setStageReady(true);
+    };
+
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(mountStage, { timeout: 1200 });
+      return () => {
+        cancelled = true;
+        cancelPreload();
+        window.cancelIdleCallback(id);
+      };
+    }
+
+    const timer = globalThis.setTimeout(mountStage, 120);
+    return () => {
+      cancelled = true;
+      cancelPreload();
+      globalThis.clearTimeout(timer);
+    };
+  }, [tier, plainView]);
+
+  if (plainView) {
+    return (
+      <div className="min-h-screen overflow-x-hidden font-sans">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-primary-foreground"
+        >
+          Skip to content
+        </a>
+        <Navbar />
+        <div id="main-content">
+          <PlainView />
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen font-sans selection:bg-primary/30 selection:text-foreground relative">
-      <div className="fixed inset-0 bg-background -z-20" /> {/* Explicit background layer */}
-      <NeuralBackground />
-      <ScrollingRobot />
-      <main className="relative z-10 w-full">
-        <Hero />
-        <About />
-        <Education />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Hackathons />
-        <Certificates />
+    <div className="relative min-h-screen overflow-x-clip font-sans selection:bg-primary/30 selection:text-foreground">
+      {stageReady && tier !== "off" && (
+        <Suspense fallback={null}>
+          <Stage tier={tier} />
+        </Suspense>
+      )}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-primary-foreground focus:text-sm focus:font-medium"
+      >
+        Skip to content
+      </a>
+      <Navbar />
+      <main id="main-content" className="relative z-10 w-full">
+        <Suspense fallback={<div className="min-h-screen bg-background" />}>
+          <Deck />
+        </Suspense>
       </main>
-
-      <Footer />
     </div>
   );
 }
