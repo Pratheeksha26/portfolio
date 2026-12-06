@@ -4,7 +4,8 @@ Personal portfolio for Pratheeksha, an AI/ML engineer based in Mangalore, India.
 
 **Live site:** https://pratheekshaportfolio.vercel.app/
 
-> `TODO(pratheeksha)`: Add a preview screenshot (`docs/preview.png`) once final media is added.
+><img width="1917" height="905" alt="image" src="https://github.com/user-attachments/assets/ac33f89d-c9d2-4e85-a2d0-8700d3812eef" />
+
 
 ---
 
