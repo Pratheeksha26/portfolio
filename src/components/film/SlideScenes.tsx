@@ -1,4 +1,10 @@
-import { useEffect, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { Link } from "wouter";
 import {
   ArrowDown,
@@ -10,6 +16,8 @@ import {
   Github,
   Linkedin,
   Mail,
+  RotateCw,
+  Hand,
 } from "lucide-react";
 import { EXPERIENCES } from "@/data/experience";
 import { EDUCATION } from "@/data/education";
@@ -18,12 +26,13 @@ import { AWARDS, CERTIFICATES } from "@/data/certificates";
 import { PROJECTS, type Project } from "@/data/projects";
 import { SKILL_GROUPS } from "@/data/skills";
 import {
-  setHoveredProject,
+  setRobotDrag,
+  stageState,
   triggerRobotBarrelRoll,
   triggerRobotWave,
 } from "@/lib/stageState";
 import { cleanUserText } from "@/lib/text";
-import { DiagramCover } from "./DiagramCover";
+import { FEATURED_PROJECT_COUNT, PROJECT_BEAT_COUNT } from "@/story/slides";
 
 const EMAIL = "pratheeksha2606@gmail.com";
 
@@ -55,6 +64,13 @@ function ChapterHeading({
 
 export function HeroScene({ onNext }: { onNext: () => void }) {
   const [phraseIndex, setPhraseIndex] = useState(0);
+  const dragOriginRef = useRef<{
+    pointerId: number;
+    x: number;
+    y: number;
+    yaw: number;
+    pitch: number;
+  } | null>(null);
   const phrases = ["LLM apps", "RAG pipelines", "ML models"];
 
   useEffect(() => {
@@ -62,9 +78,52 @@ export function HeroScene({ onNext }: { onNext: () => void }) {
     return () => window.clearInterval(id);
   }, [phrases.length]);
 
+  const startRobotDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    const { yaw, pitch } = stageState.robotDrag;
+    dragOriginRef.current = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      yaw,
+      pitch,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setRobotDrag(yaw, pitch, stageState.robotDrag.offsetX, stageState.robotDrag.offsetY, true);
+  };
+
+  const moveRobot = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const origin = dragOriginRef.current;
+    if (!origin || origin.pointerId !== event.pointerId) return;
+    const yaw = Math.max(-Math.PI, Math.min(Math.PI, origin.yaw + (event.clientX - origin.x) * 0.008));
+    const pitch = Math.max(-0.75, Math.min(0.75, origin.pitch + (event.clientY - origin.y) * 0.006));
+    setRobotDrag(yaw, pitch, stageState.robotDrag.offsetX, stageState.robotDrag.offsetY, true);
+  };
+
+  const stopRobotDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const origin = dragOriginRef.current;
+    if (!origin || origin.pointerId !== event.pointerId) return;
+    dragOriginRef.current = null;
+    setRobotDrag(
+      stageState.robotDrag.yaw,
+      stageState.robotDrag.pitch,
+      stageState.robotDrag.offsetX,
+      stageState.robotDrag.offsetY,
+      false
+    );
+  };
+
   return (
-    <div className="film-grid flex h-full items-center px-5 py-24 sm:px-10 lg:px-16">
-      <div className="max-w-6xl">
+    <div className="film-grid relative flex h-full items-center px-5 py-24 sm:px-10 lg:px-16">
+      <div
+        aria-label="Drag to turn the 3D robot"
+        onPointerDown={startRobotDrag}
+        onPointerMove={moveRobot}
+        onPointerUp={stopRobotDrag}
+        onPointerCancel={stopRobotDrag}
+        className="absolute bottom-[2%] right-0 top-[70%] z-[1] w-[42%] cursor-grab touch-pan-y select-none active:cursor-grabbing sm:inset-y-[38%] lg:inset-y-20 lg:w-[46%]"
+      />
+      <div className="relative z-10 max-w-[78%] lg:max-w-[52%]">
         <ChapterHeading
           number="00"
           eyebrow="Prologue"
@@ -88,6 +147,17 @@ export function HeroScene({ onNext }: { onNext: () => void }) {
             </a>
           )}
         </div>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <button type="button" onClick={triggerRobotWave} className="film-button">
+            Say hi <Hand size={15} />
+          </button>
+          <button type="button" onClick={triggerRobotBarrelRoll} className="film-button">
+            Spin robot <RotateCw size={15} />
+          </button>
+        </div>
+        <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+          Drag the robot to turn it
+        </p>
       </div>
     </div>
   );
@@ -104,7 +174,7 @@ export function AboutScene() {
           caption="That curiosity starts with data, and it continues until an application is dependable enough to use."
         />
         {__PROFILE_AVAILABLE__ && (
-          <img src="/profile.jpg" alt="Pratheeksha" className="absolute right-8 top-24 h-28 w-28 rounded-full object-cover border border-border" />
+          <img src="/profile.jpg" alt="Pratheeksha" className="absolute right-8 top-24 h-28 w-28 rounded-full object-cover border border-border max-sm:static max-sm:mb-[-1.25rem] max-sm:ml-auto max-sm:h-14 max-sm:w-14" />
         )}
         <div className="grid grid-cols-2 gap-3 self-end">
           {[
@@ -182,73 +252,134 @@ export function ExperienceScene() {
   );
 }
 
-export function ProjectScene({ project, index, onNext, onPrevious }: {
+export function ProjectScene({
+  project,
+  index,
+  onNext,
+  onPrevious,
+}: {
   project: Project;
   index: number;
   onNext: () => void;
   onPrevious: () => void;
 }) {
   return (
-    <div className="film-grid h-full px-5 py-24 sm:px-10 lg:px-16">
-      <div className="mx-auto grid h-full max-w-6xl items-center gap-8 lg:grid-cols-[.78fr_1.22fr]">
-        <article className="relative z-10 max-w-xl">
-          <p className="font-mono text-xs text-primary">{String(index + 1).padStart(2, "0")} / 07 — {project.category}</p>
-          <h1 className="mt-4 text-[clamp(2.8rem,6vw,6.5rem)] leading-[0.9] tracking-[-0.05em] text-foreground">{project.title}</h1>
-          <p className="mt-6 max-w-lg text-base leading-7 text-muted-foreground">{cleanUserText(project.summary)}</p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {project.tags.slice(0, 5).map((tag) => <span key={tag} className="film-chip">{tag}</span>)}
-          </div>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link
-              href={`/projects/${project.slug}`}
-              onClick={() => {
-                try {
-                  window.sessionStorage.setItem("film-project-index", String(index));
-                  window.sessionStorage.setItem("film-project-slug", project.slug);
-                } catch {}
-              }}
-              className="film-button film-button-primary"
-            >
-              View case study <ArrowRight size={16} />
-            </Link>
-            {project.links.live && (
-              <a href={project.links.live} target="_blank" rel="noreferrer" className="film-button">
-                Live demo <ExternalLink size={15} />
-              </a>
-            )}
-          </div>
-        </article>
-        <figure
-          onMouseEnter={() => setHoveredProject(project.slug)}
-          onMouseLeave={() => setHoveredProject(null)}
-          className="relative min-h-[42vh] overflow-hidden rounded-[1.75rem] border border-border/70 bg-card/70 lg:min-h-[62vh]"
-        >
-          {project.media?.cover ? (
-            <img src={project.media.cover} alt={`${project.title} preview`} className="h-full w-full object-cover" />
-          ) : (
-            <DiagramCover slug={project.slug} title={project.title} tags={project.tags} />
-          )}
-        </figure>
+    <>
+      <div className="film-grid h-full px-5 pb-24 pt-24 sm:px-10 lg:px-16">
+        <div className="mx-auto grid h-full max-w-6xl items-center gap-3 sm:gap-6 lg:grid-cols-[.78fr_1.22fr] lg:gap-8">
+          <article className="relative z-10 max-w-xl">
+            <p className="font-mono text-xs text-primary">{String(index + 1).padStart(2, "0")} / {PROJECT_BEAT_COUNT} — {project.category}</p>
+            <h1 className="mt-4 text-[clamp(2.8rem,6vw,6.5rem)] leading-[0.9] tracking-[-0.05em] text-foreground">{project.title}</h1>
+            <p className="mt-5 max-w-lg text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">{cleanUserText(project.summary)}</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {project.tags.slice(0, 5).map((tag) => <span key={tag} className="film-chip">{tag}</span>)}
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href={`/projects/${project.slug}`}
+                onClick={() => {
+                  try {
+                    window.sessionStorage.setItem("film-project-index", String(index));
+                    window.sessionStorage.setItem("film-project-slug", project.slug);
+                  } catch {}
+                }}
+                className="film-button film-button-primary"
+              >
+                View case study <ArrowRight size={16} />
+              </Link>
+              {project.links.live && (
+                <a href={project.links.live} target="_blank" rel="noreferrer" className="film-button">
+                  Live demo <ExternalLink size={15} />
+                </a>
+              )}
+            </div>
+          </article>
+          <figure className="film-project-image relative mx-auto aspect-[16/9] w-full overflow-hidden rounded-[1.75rem] border border-border/70 bg-card/70">
+            <img
+              src={project.media?.cover}
+              alt={`${project.title} preview`}
+              className="absolute inset-0 h-full w-full object-contain"
+            />
+          </figure>
+        </div>
       </div>
       <div className="fixed bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full border border-border/70 bg-background/80 px-3 py-2 backdrop-blur-md">
         <button type="button" aria-label="Previous project" onClick={onPrevious} className="film-icon-button"><ArrowLeft size={16} /></button>
-        <span className="font-mono text-xs text-primary">{String(index + 1).padStart(2, "0")} / 07</span>
+        <span className="font-mono text-xs text-primary">{String(index + 1).padStart(2, "0")} / {PROJECT_BEAT_COUNT}</span>
         <button type="button" aria-label="Next project" onClick={onNext} className="film-icon-button"><ArrowRight size={16} /></button>
       </div>
-    </div>
+    </>
   );
 }
 
-export function ProjectScenes({ onNavigateProject }: { onNavigateProject: (index: number) => void }) {
-  return PROJECTS.map((project, index) => (
-    <ProjectScene
-      key={project.slug}
-      project={project}
-      index={index}
-      onNext={() => onNavigateProject(Math.min(index + 1, PROJECTS.length - 1))}
-      onPrevious={() => onNavigateProject(Math.max(index - 1, 0))}
-    />
-  ));
+export function MoreProjectsScene({
+  projects,
+  onNext,
+  onPrevious,
+}: {
+  projects: Project[];
+  onNext: () => void;
+  onPrevious: () => void;
+}) {
+  return (
+    <>
+      <div className="film-grid flex h-full flex-col px-5 pb-24 pt-24 sm:px-10 lg:px-16">
+        <header className="mx-auto mb-5 w-full max-w-6xl">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">
+            04 — More projects
+          </p>
+          <h1 className="mt-2 text-[clamp(2.2rem,4vw,4rem)] leading-none tracking-[-0.05em] text-foreground">
+            Also in the portfolio.
+          </h1>
+        </header>
+        <div className="mx-auto grid min-h-0 w-full max-w-6xl flex-1 grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+          {projects.map((project, offset) => {
+            const projectIndex = FEATURED_PROJECT_COUNT + offset;
+            return (
+              <article
+                key={project.slug}
+                className="film-card flex min-h-0 flex-col overflow-hidden p-3 sm:p-5"
+              >
+                <p className="font-mono text-[9px] uppercase tracking-[0.13em] text-primary sm:text-[10px]">
+                  {project.category} · {project.year}
+                </p>
+                <h2 className="mt-2 text-sm font-semibold leading-tight text-foreground sm:text-lg">
+                  {project.title}
+                </h2>
+                <p className="mt-2 line-clamp-2 text-[11px] leading-4 text-muted-foreground sm:text-sm sm:leading-5">
+                  {cleanUserText(project.summary)}
+                </p>
+                <div className="mt-auto flex flex-wrap gap-1 pt-2 sm:gap-1.5">
+                  {project.tags.slice(0, 3).map((tag) => (
+                    <span key={tag} className="film-chip text-[9px] sm:text-[10px]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <Link
+                  href={`/projects/${project.slug}`}
+                  onClick={() => {
+                    try {
+                      window.sessionStorage.setItem("film-project-index", String(projectIndex));
+                      window.sessionStorage.setItem("film-project-slug", project.slug);
+                    } catch {}
+                  }}
+                  className="mt-2 inline-flex items-center gap-1 self-start text-[11px] font-medium text-primary hover:underline sm:mt-3 sm:text-xs"
+                >
+                  Case study <ArrowRight size={13} />
+                </Link>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+      <div className="fixed bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full border border-border/70 bg-background/80 px-3 py-2 backdrop-blur-md">
+        <button type="button" aria-label="Previous project" onClick={onPrevious} className="film-icon-button"><ArrowLeft size={16} /></button>
+        <span className="font-mono text-xs text-primary">04 / 04</span>
+        <button type="button" aria-label="Next chapter" onClick={onNext} className="film-icon-button"><ArrowRight size={16} /></button>
+      </div>
+    </>
+  );
 }
 
 export function HackathonsScene() {
@@ -365,7 +496,7 @@ export function ContactScene({ onBackToStart }: { onBackToStart: () => void }) {
             title={<>Let&apos;s build something <em className="font-serif font-normal text-primary">useful.</em></>}
             caption="I’m open to internships and entry-level AI/ML engineering roles."
           />
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3 max-sm:grid max-sm:grid-cols-2 max-sm:items-center">
             <a href={`mailto:${EMAIL}`} className="film-button film-button-primary"><Mail size={16} /> Email me</a>
             <button type="button" onClick={copyEmail} className="film-button">
               {copied ? <Check size={16} /> : <Copy size={16} />} {copied ? "Copied" : "Copy email"}
@@ -373,10 +504,10 @@ export function ContactScene({ onBackToStart }: { onBackToStart: () => void }) {
             <a href="https://github.com/Pratheeksha26" target="_blank" rel="noreferrer" className="film-icon-button" aria-label="GitHub"><Github size={17} /></a>
             <a href="https://www.linkedin.com/in/pratheeksha-89b02b259" target="_blank" rel="noreferrer" className="film-icon-button" aria-label="LinkedIn"><Linkedin size={17} /></a>
           </div>
-          <div className="mt-8 flex gap-3">
+          <div className="mt-8 flex flex-wrap gap-3 max-sm:grid max-sm:grid-cols-2 max-sm:items-center">
             <button type="button" onClick={() => triggerRobotWave()} className="film-button">Say hi</button>
             <button type="button" onClick={() => triggerRobotBarrelRoll()} className="film-button">Barrel roll</button>
-            <button type="button" onClick={onBackToStart} className="film-button"><ArrowLeft size={15} /> Back to start</button>
+            <button type="button" onClick={onBackToStart} className="film-button max-sm:col-span-2"><ArrowLeft size={15} /> Back to start</button>
           </div>
         </div>
         {endpoint ? (
@@ -387,7 +518,7 @@ export function ContactScene({ onBackToStart }: { onBackToStart: () => void }) {
             <button type="submit" disabled={submitting} className="film-button film-button-primary">{submitting ? "Sending..." : "Send message"}</button>
           </form>
         ) : (
-          <div className="film-card self-end p-5 text-sm text-muted-foreground">
+          <div className="film-card self-end p-5 text-sm text-muted-foreground max-sm:w-[65%] max-sm:justify-self-start">
             Email is the fastest way to reach me.
           </div>
         )}

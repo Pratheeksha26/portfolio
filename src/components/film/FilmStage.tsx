@@ -9,14 +9,23 @@ import {
   ExperienceScene,
   HackathonsScene,
   HeroScene,
+  MoreProjectsScene,
   ProjectScene,
   SkillsScene,
 } from "./SlideScenes";
-import { PROJECTS } from "@/data/projects";
-import { PixelTransition } from "./PixelTransition";
 import type { TransitionName } from "./transitions";
 import { useFilmProgress, SEGMENT_NAMES } from "./useFilmProgress";
 import { useSlideNavigation } from "./useSlideNavigation";
+import {
+  FEATURED_PROJECT_COUNT,
+  FEATURED_PROJECTS,
+  OTHER_PROJECTS,
+  PROJECT_BEAT_COUNT,
+  PROJECT_TRANSITIONS,
+  STORY_RUNWAY_TOTAL,
+  STORY_SLIDES,
+  getStoryTransitionState,
+} from "@/story/slides";
 
 const STORY_LABELS = [
   "Hero",
@@ -28,17 +37,6 @@ const STORY_LABELS = [
   "Hackathons",
   "Certificates",
   "Contact",
-];
-
-const TRANSITIONS: TransitionName[] = [
-  "zoom-through",
-  "parallax-slide",
-  "pixel-shatter",
-  "curtain-rise",
-  "pull-back",
-  "split-doors",
-  "iris",
-  "uncover",
 ];
 
 export function FilmStage() {
@@ -53,7 +51,40 @@ export function FilmStage() {
   const progress = useFilmProgress(containerRef);
   const { jumpToSegment } = useSlideNavigation(containerRef);
   const activeIndex = progress.index;
-  const pixelTransitionActive = activeIndex === 3 || (progress.position > 2 && progress.position < 3);
+  const transitionState = getStoryTransitionState(progress.position);
+  const transition: TransitionName =
+    activeIndex === 2
+      ? PROJECT_TRANSITIONS[progress.projectIndex]
+      : STORY_SLIDES[activeIndex]?.transition ?? "vertical-slide";
+  const isSingleBeat =
+    transitionState.from.slideIndex === transitionState.to.slideIndex &&
+    transitionState.from.beatIndex === transitionState.to.beatIndex;
+  const stableBeat =
+    isSingleBeat || transitionState.progress <= 0.01
+      ? transitionState.from
+      : transitionState.progress >= 0.99
+        ? transitionState.to
+        : null;
+  const panels = isSingleBeat
+    ? [
+        {
+          beat: transitionState.from,
+          phase: "stable" as const,
+          interactive: true,
+        },
+      ]
+    : [
+        {
+          beat: transitionState.from,
+          phase: "from" as const,
+          interactive: transitionState.progress < 0.5,
+        },
+        {
+          beat: transitionState.to,
+          phase: "to" as const,
+          interactive: transitionState.progress >= 0.5,
+        },
+      ];
 
   useEffect(() => {
     if (!introVisible) return;
@@ -75,32 +106,47 @@ export function FilmStage() {
       window.history.replaceState(null, "", `#${name}`);
     }
 
-    const section = document.querySelector<HTMLElement>(`[data-film-index="${activeIndex}"]`);
+    const projectBeat =
+      activeIndex === 2 ? `[data-film-beat="${progress.projectIndex}"]` : "";
+    const section = document.querySelector<HTMLElement>(
+      `[data-film-index="${activeIndex}"]${projectBeat}`
+    );
     section?.focus({ preventScroll: true });
-  }, [activeIndex]);
+  }, [activeIndex, progress.projectIndex]);
 
   useEffect(() => {
-    let timer = 0;
-    const onScroll = () => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const maxScroll = Math.max(containerRef.current!.offsetHeight - window.innerHeight, 1);
-        const segment = Math.round(progress.position);
-        const target = (segment / 8) * maxScroll;
-        if (Math.abs(window.scrollY - target) > 48) {
-          window.scrollTo({ top: target, behavior: "smooth" });
-        }
-      }, 220);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [progress.position]);
+    const container = containerRef.current;
+    if (!container) return;
 
-  const sceneForSegment = (segment: number) => {
+    const syncMobileScrollTargets = () => {
+      const isMobile = window.matchMedia("(max-width: 639px)").matches;
+      container.querySelectorAll<HTMLElement>(".film-grid").forEach((grid) => {
+        const isStable = grid.closest("[data-film-stable='true']") !== null;
+        const canScroll = isMobile && isStable;
+        grid.toggleAttribute("data-film-scrollable", canScroll);
+        grid.toggleAttribute(
+          "data-lenis-prevent",
+          canScroll && grid.scrollHeight > grid.clientHeight + 1
+        );
+      });
+    };
+
+    syncMobileScrollTargets();
+    const observer = new MutationObserver(syncMobileScrollTargets);
+    observer.observe(container, {
+      attributes: true,
+      attributeFilter: ["data-film-stable"],
+      childList: true,
+      subtree: true,
+    });
+    window.addEventListener("resize", syncMobileScrollTargets, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", syncMobileScrollTargets);
+    };
+  }, []);
+
+  const sceneForSegment = (segment: number, beatIndex: number) => {
     switch (segment) {
       case 0:
         return <HeroScene onNext={() => jumpToSegment(1)} />;
@@ -108,14 +154,40 @@ export function FilmStage() {
         return <AboutScene />;
       case 2:
         {
-          const projectIndex = progress.projectIndex;
-          const project = PROJECTS[projectIndex];
+          const projectIndex = beatIndex;
+          const nextProject = () => {
+            if (projectIndex + 1 < PROJECT_BEAT_COUNT) {
+              jumpToSegment(2, projectIndex + 1);
+            } else {
+              jumpToSegment(3);
+            }
+          };
+          const previousProject = () => {
+            if (projectIndex > 0) {
+              jumpToSegment(2, projectIndex - 1);
+            } else {
+              jumpToSegment(1);
+            }
+          };
+
+          if (projectIndex >= FEATURED_PROJECT_COUNT) {
+            return (
+              <MoreProjectsScene
+                projects={OTHER_PROJECTS}
+                onNext={() => jumpToSegment(3)}
+                onPrevious={previousProject}
+              />
+            );
+          }
+
+          const project = FEATURED_PROJECTS[projectIndex];
           return (
             <ProjectScene
+              key={project.slug}
               project={project}
               index={projectIndex}
-              onNext={() => jumpToSegment(2, Math.min(projectIndex + 1, PROJECTS.length - 1))}
-              onPrevious={() => jumpToSegment(2, Math.max(projectIndex - 1, 0))}
+              onNext={nextProject}
+              onPrevious={previousProject}
             />
           );
         }
@@ -136,13 +208,13 @@ export function FilmStage() {
     }
   };
 
-  const mountedSegments = new Set<number>();
-  for (let index = Math.max(0, activeIndex - 1); index <= Math.min(8, activeIndex + 1); index += 1) {
-    mountedSegments.add(index);
-  }
-
   return (
-    <div ref={containerRef} className="relative h-[2200vh]" data-film-container>
+    <div
+      ref={containerRef}
+      className="relative"
+      style={{ height: `${(STORY_RUNWAY_TOTAL + 1) * 100}svh` }}
+      data-film-container
+    >
       {introVisible && (
         <button
           type="button"
@@ -162,25 +234,43 @@ export function FilmStage() {
         </p>
         <div className="pointer-events-none absolute inset-0 z-[2] film-vignette" />
         <div className="pointer-events-none absolute inset-0 z-[3] film-grain" />
-        <PixelTransition active={pixelTransitionActive} />
-        {Array.from(mountedSegments).map((segment) => (
+        {panels.map(({ beat, phase, interactive }) => {
+          const panelTransition =
+            beat.slideIndex === 2
+              ? PROJECT_TRANSITIONS[beat.beatIndex]
+              : STORY_SLIDES[beat.slideIndex]?.transition ?? transition;
+          return (
           <Slide
-            key={segment}
-            segment={segment}
-            activeIndex={activeIndex}
-            position={progress.position}
-            transition={TRANSITIONS[activeIndex] ?? "vertical-slide"}
-            ariaLabel={`Chapter ${String(progress.chapterIndex).padStart(2, "0")}`}
+            key={`${beat.slideIndex}-${beat.beatIndex}`}
+            beat={beat}
+            transition={panelTransition}
+            phase={phase}
+            progress={transitionState.progress}
+            interactive={interactive}
+            ariaLabel={`Chapter ${String(beat.slideIndex).padStart(2, "0")}`}
           >
-            <div tabIndex={-1} data-film-index={segment} className="h-full">
-              {sceneForSegment(segment)}
+            <div
+              tabIndex={-1}
+              data-film-index={beat.slideIndex}
+              data-film-beat={beat.beatIndex}
+              className="h-full"
+              data-film-stable={
+                stableBeat &&
+                stableBeat.slideIndex === beat.slideIndex &&
+                stableBeat.beatIndex === beat.beatIndex
+                  ? "true"
+                  : undefined
+              }
+            >
+              {sceneForSegment(beat.slideIndex, beat.beatIndex)}
             </div>
           </Slide>
-        ))}
+          );
+        })}
         <ChapterIndicator chapterIndex={progress.chapterIndex} />
         {activeIndex === 2 && (
           <div className="fixed bottom-6 right-6 z-40 hidden font-mono text-xs text-primary sm:block">
-            04 — The Work · {String(progress.projectIndex + 1).padStart(2, "0")} / 07
+            03 — The Work · {String(progress.projectIndex + 1).padStart(2, "0")} / {PROJECT_BEAT_COUNT}
           </div>
         )}
       </div>

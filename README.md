@@ -20,12 +20,12 @@ Personal portfolio for Pratheeksha, an AI/ML engineer based in Mangalore, India.
 ## Features
 
 - **Command Palette (`⌘K` / `Ctrl+K`):** Jump to any section, search project overviews, open case studies, copy email, toggle 3D effects, or run "Fly robot home".
-- **Scroll-Driven 3D Stage (`Stage.tsx`):** Single lazy-loaded WebGL `<Canvas>` (`frameloop="demand"`) featuring a scroll-driven flying robot along DOM-anchored `CatmullRomCurve3` waypoints, a reactive background point field, and a 3D skills constellation when `#skills` is in view.
+- **Interactive Robot (`Stage.tsx`):** Single lazy-loaded WebGL `<Canvas>` (`frameloop="demand"`) with an opaque, draggable Hero robot that returns for the Contact finale and stays out of the intervening chapters, plus a reactive background point field and a 3D skills constellation when `#skills` is in view.
 - **Graphics Tiers & Accessibility:** Automatically selects `full`, `lite`, or `off` (`useGraphicsTier`) based on device capability and `prefers-reduced-motion`, pauses when the tab is hidden or idle > 1.5s, and provides a persistent "Toggle 3D effects" control in the footer and command palette.
 - **Rich Case Study Pages (`/projects/:slug`):** Powered by `src/data/projectinfo.ts` with sticky scroll-spy outline, overview, features, architecture, challenges, stack with rationale, metrics, gallery lightbox, and next/previous project navigation.
 - **Contact Form:** Optional Formspree integration gated by `VITE_FORMSPREE_ENDPOINT`, with client-side validation and spam honeypot.
 - **SEO & Accessibility:** Semantic landmarks, skip-to-content links, active section tracking, JSON-LD `Person` schema, `robots.txt`, and `sitemap.xml`.
-- **Cinematic Film Mode:** The home page uses a single scroll-driven timeline in `src/components/film/`, with nine story chapters and a seven-project pinned sequence. Navigation, keyboard controls, deep links, 3D motion, and reduced-motion fallbacks share one film progress source.
+- **Cinematic Film Mode:** The home page uses runway lengths from `src/story/slides.ts` to drive nine chapters with scroll-progress-driven crossfades between adjacent beats. Featured projects get individual image slides, the remaining projects share a grouped slide, and each beat has its own soft-snap point.
 - **Story Deck architecture:** `src/story/Deck.tsx` lazy-loads GSAP/ScrollTrigger, while `src/story/PlainView.tsx` provides the complete stacked fallback for reduced motion or no 3D.
 
 ---
@@ -96,8 +96,9 @@ vercel.json              # SPA fallback rewrites for /projects/:slug
 1. Edit `src/data/projects.ts` and add or update a `Project` entry in `PROJECTS`.
 2. Add detailed case-study fields (overview, features, architecture, challenges, decisions, metrics, gallery, timeline, learnings, nextSteps) in `src/data/projectinfo.ts` keyed by `slug` (see `PROJECTINFO_GUIDE.md`).
 3. Add screenshots/videos under `public/projects/` or `public/demos/`, and architecture diagrams under `public/diagrams/<slug>.svg`.
-4. Run `pnpm check:projects` to validate slugs, URLs, alt text, and `public/` file paths.
-5. Add any new `/projects/<slug>` URL to `public/sitemap.xml`.
+4. Set `featured: true` for projects that should get their own image slide; all other projects appear together on the final Projects beat. Adjust the Projects runway in `src/story/slides.ts` to change reading time.
+5. Run `pnpm check:projects` to validate slugs, URLs, alt text, and `public/` file paths.
+6. Add any new `/projects/<slug>` URL to `public/sitemap.xml`.
 
 ## Swapping the 3D Robot Model
 

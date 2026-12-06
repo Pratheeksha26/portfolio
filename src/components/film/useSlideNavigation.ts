@@ -1,18 +1,34 @@
 import { useCallback, useEffect } from "react";
 import { SEGMENT_COUNT, SEGMENT_NAMES } from "./useFilmProgress";
+import {
+  getProjectIndex,
+  getStoryPosition,
+  getStoryProgress,
+  STORY_SLIDES,
+} from "@/story/slides";
 
 export function useSlideNavigation(containerRef: React.RefObject<HTMLDivElement | null>) {
   const jumpToSegment = useCallback((segment: number, projectIndex?: number) => {
     const container = containerRef.current;
     if (!container) return;
     const safeSegment = Math.min(Math.max(segment, 0), SEGMENT_COUNT - 1);
+    const beatCount = STORY_SLIDES[safeSegment].beats ?? 1;
+    const safeProjectIndex =
+      projectIndex === undefined
+        ? undefined
+        : Math.min(Math.max(projectIndex, 0), beatCount - 1);
     const maxScroll = Math.max(container.offsetHeight - window.innerHeight, 1);
-    const baseProgress = safeSegment / (SEGMENT_COUNT - 1);
-    const projectOffset =
-      safeSegment === 2 && projectIndex !== undefined
-        ? projectIndex / 7 / (SEGMENT_COUNT - 1)
-        : 0;
-    const target = (baseProgress + projectOffset) * maxScroll;
+    const localProgress =
+      safeSegment === 2
+        ? ((safeProjectIndex ?? 0) + 0.5) / beatCount
+        : 0.5;
+    const targetProgress = getStoryProgress(safeSegment, localProgress);
+    const target = targetProgress * maxScroll;
+    window.dispatchEvent(
+      new CustomEvent("film-programmatic-navigation", {
+        detail: { progress: targetProgress },
+      })
+    );
     window.history.replaceState(null, "", `#${SEGMENT_NAMES[safeSegment]}`);
     window.scrollTo({ top: target, behavior: "smooth" });
   }, [containerRef]);
@@ -37,17 +53,51 @@ export function useSlideNavigation(containerRef: React.RefObject<HTMLDivElement 
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
-      const active = window.location.hash;
-      let current = active ? SEGMENT_NAMES.indexOf(active.slice(1) as (typeof SEGMENT_NAMES)[number]) : 0;
-      if (current < 0) current = 0;
+      if (
+        event.target instanceof HTMLElement &&
+        event.target.closest(
+          "a, button, input, textarea, select, [contenteditable='true']"
+        )
+      ) {
+        return;
+      }
+
+      const container = containerRef.current;
+      const maxScroll = container
+        ? Math.max(container.offsetHeight - window.innerHeight, 1)
+        : 1;
+      const position = getStoryPosition(window.scrollY / maxScroll);
+      const current = Math.min(
+        Math.floor(position),
+        SEGMENT_COUNT - 1
+      );
 
       if (["ArrowDown", "PageDown", " "].includes(event.key)) {
         event.preventDefault();
+        if (current === 2) {
+          const beats = STORY_SLIDES[current].beats ?? 1;
+          const projectIndex = getProjectIndex(position);
+          if (projectIndex < beats - 1) {
+            jumpToSegment(current, projectIndex + 1);
+            return;
+          }
+        }
         jumpToSegment(Math.min(current + 1, SEGMENT_COUNT - 1));
       } else if (["ArrowUp", "PageUp"].includes(event.key)) {
         event.preventDefault();
-        jumpToSegment(Math.max(current - 1, 0));
+        if (current === 2) {
+          const beats = STORY_SLIDES[current].beats ?? 1;
+          const projectIndex = getProjectIndex(position);
+          if (projectIndex > 0) {
+            jumpToSegment(current, projectIndex - 1);
+            return;
+          }
+        }
+        const previous = Math.max(current - 1, 0);
+        jumpToSegment(
+          previous,
+          previous === 2 ? (STORY_SLIDES[previous].beats ?? 1) - 1 : undefined
+        );
       } else if (event.key === "Home") {
         event.preventDefault();
         jumpToSegment(0);

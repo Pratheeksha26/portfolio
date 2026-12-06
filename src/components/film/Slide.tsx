@@ -1,63 +1,60 @@
-import type { CSSProperties, ReactNode } from "react";
+import { type CSSProperties, type ReactNode } from "react";
 import type { TransitionName } from "./transitions";
-import { incomingStyle, outgoingStyle } from "./transitions";
+import { incomingStyle } from "./transitions";
+import type { StoryBeat } from "@/story/slides";
 
 interface SlideProps {
-  segment: number;
-  activeIndex: number;
-  position: number;
+  beat: StoryBeat;
   transition: TransitionName;
+  phase: "from" | "to" | "stable";
+  progress: number;
+  interactive: boolean;
   children: ReactNode;
   accent?: string;
   ariaLabel: string;
 }
 
 export function Slide({
-  segment,
-  activeIndex,
-  position,
+  beat,
   transition,
+  phase,
+  progress,
+  interactive,
   children,
   accent,
   ariaLabel,
 }: SlideProps) {
-  let style: CSSProperties = {
-    visibility: "hidden",
-    pointerEvents: "none",
-  };
+  const transitionProgress =
+    phase === "stable" ? 1 : phase === "from" ? 1 - progress : progress;
+  const reducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isAtHiddenEndpoint =
+    (phase === "from" && progress >= 0.99) ||
+    (phase === "to" && progress <= 0.01);
 
-  if (segment === activeIndex) {
-    const local = Math.min(Math.max(position - activeIndex, 0), 1);
-    style =
-      local > 0
-        ? {
-            visibility: "visible",
-            pointerEvents: local > 0.72 ? "none" : "auto",
-            ...outgoingStyle(transition, local),
-          }
-        : { visibility: "visible", pointerEvents: "auto" };
-  } else if (segment === activeIndex + 1) {
-    const progress = position - activeIndex;
-    style = {
-      visibility: "visible",
-      pointerEvents: progress > 0.72 ? "auto" : "none",
-      ...incomingStyle(transition, progress),
-    };
-  } else if (segment === activeIndex - 1) {
-    const progress = activeIndex - position;
-    style = {
-      visibility: "visible",
-      pointerEvents: "none",
-      ...outgoingStyle(transition, progress),
-    };
-  }
+  const style: CSSProperties = {
+    visibility:
+      isAtHiddenEndpoint || (reducedMotion && !interactive)
+        ? "hidden"
+        : "visible",
+    ...(reducedMotion
+      ? {}
+      : incomingStyle(transition, transitionProgress)),
+    pointerEvents: interactive ? "auto" : "none",
+    "--slide-accent": accent,
+  } as CSSProperties;
 
   return (
     <section
       aria-label={ariaLabel}
-      aria-hidden={style.visibility !== "visible"}
-      style={{ ...style, "--slide-accent": accent } as CSSProperties}
-      className="absolute inset-0 z-10 overflow-hidden bg-background"
+      aria-hidden={!interactive}
+      style={style}
+      className={`absolute inset-0 z-10 overflow-hidden ${
+        beat.slideIndex === 0 || beat.slideIndex === 8
+          ? "bg-background/20"
+          : "bg-background"
+      }`}
     >
       {children}
     </section>

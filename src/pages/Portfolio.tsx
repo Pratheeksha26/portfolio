@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import type { ComponentType } from "react";
 import { Navbar } from "@/components/layout/Navbar";
-import { RobotBubbleControl } from "@/components/three/RobotBubbleControl";
 import { scheduleRobotPreload, useGraphicsTier } from "@/lib/3d";
 import { useReducedMotion } from "framer-motion";
 import { PlainView } from "@/story/PlainView";
@@ -79,13 +78,12 @@ export default function Portfolio() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden font-sans selection:bg-primary/30 selection:text-foreground">
+    <div className="relative min-h-screen overflow-x-clip font-sans selection:bg-primary/30 selection:text-foreground">
       {stageReady && tier !== "off" && (
         <Suspense fallback={null}>
           <Stage tier={tier} />
         </Suspense>
       )}
-      {tier !== "off" && <RobotBubbleControl />}
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-primary-foreground focus:text-sm focus:font-medium"

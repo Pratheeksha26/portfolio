@@ -3,7 +3,8 @@
 Items below require real assets, confirmation, or external dashboard setup that cannot be fabricated.
 
 ## Assets & Media
-- [ ] **Verify 3D robot rendering**: Open the dev server (`pnpm dev`) and confirm `public/ai_robot.glb` (Draco-compressed from 676 KB to 62 KB) loads cleanly with no console errors; if Draco CDN is blocked in your environment, restore the uncompressed GLB from `git show master:public/ai_robot.glb > public/ai_robot.glb`.
+- [x] **Verify 3D robot rendering and Hero controls**: Confirmed the robot renders prominently in the Hero, with working Say hi/Spin controls and a drag-to-rotate target in the local browser preview.
+- [ ] **Confirm hand wave on target devices**: The bundled model has no wrist bone; the wave now pivots its isolated hand mesh. Check its motion on a physical phone and replace the model if a fully rigged wrist is desired.
 - [x] **Local Draco + robot compression**: `public/ai_robot.glb` is recompressed to approximately 62 KB and the Draco decoder is hosted under `public/draco/` instead of a third-party CDN.
 - [ ] **Resume PDF**: Add your resume at `public/resume.pdf` (Navbar, Hero, and Command Palette link to `/resume.pdf`).
 - [x] **Resume guard**: The build and Story Deck now omit the Resume link unless `public/resume.pdf` exists.
@@ -35,6 +36,7 @@ Items below require real assets, confirmation, or external dashboard setup that 
 - [ ] **Vercel Analytics**: Enable Web Analytics in your Vercel project dashboard.
 - [ ] **Case study learnings & screenshots**: Fill in the `TODO(pratheeksha)` `learnings` / notes in `src/data/projects.ts` and add `docs/preview.png` for `README.md`.
 - [ ] **Browser, 3D & Lighthouse QA**: Run `pnpm build && pnpm serve`, verify visually across `360px`, `390px`, `768px`, `1024px`, and `1440px` (confirm robot stays in margins/gutters and never covers text, tap targets >= 44px, keyboard-only navigation for "Say hi", 3D toggle, `⌘K` palette, and case-study outline, CPU 4x throttle tier drop, and reduced motion), and run Lighthouse (mobile) targeting Performance >= 85 (3D on) / >= 90 (3D off), Accessibility >= 95, SEO >= 95.
-- [ ] **Cinematic visual QA**: Verify the 9-slide scroll timeline at 360, 390, 768, 1024, and 1440 px, including project sub-scenes, reverse scrubbing, hash jumps, touch/keyboard navigation, and case-study back-navigation.
+- [ ] **Cinematic visual QA**: Verify the 9-chapter scroll timeline at 360, 390, 768, 1024, and 1440 px, including the three featured project slides and grouped remaining projects, reverse scrubbing, hash jumps, touch/keyboard navigation, and case-study back-navigation.
+- [x] **Transition cleanup spot-check**: Confirmed one active slide remains visible after settling on a project beat; removed the pixel overlay that left square artifacts.
 - [x] **Initial responsive screenshots**: Desktop, tablet, phone, and Plain-view phone captures are saved under `docs/qa/`; final Lighthouse and interaction QA remain pending.
 - [ ] **Merge & deploy**: Review branch `redesign-v2` (and `redesign`), test locally, then merge into `master` / `main` to deploy.

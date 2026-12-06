@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { updatePointerMetrics, updateScrollMetrics } from "@/lib/scrollState";
+import {
+  getProjectIndex,
+  getStoryPosition,
+} from "@/story/slides";
 
 export const SEGMENT_COUNT = 9;
 export const SEGMENT_NAMES = [
@@ -45,7 +49,7 @@ export function useFilmProgress(containerRef: React.RefObject<HTMLDivElement | n
       const height = container.offsetHeight;
       const maxScroll = Math.max(height - window.innerHeight, 1);
       const scrollProgress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
-      const position = scrollProgress * (SEGMENT_COUNT - 1);
+      const position = getStoryPosition(scrollProgress);
       const index = Math.min(Math.max(Math.floor(position), 0), SEGMENT_COUNT - 1);
       const localProgress = Math.min(Math.max(position - index, 0), 1);
       const velocity = (window.scrollY - previousY) / Math.max(window.innerHeight, 1);
@@ -55,8 +59,7 @@ export function useFilmProgress(containerRef: React.RefObject<HTMLDivElement | n
       updateScrollMetrics(window.scrollY, maxScroll, velocity, direction);
 
       const chapterIndex = index;
-      const projectIndex =
-        index === 2 ? Math.min(Math.max(Math.floor(localProgress * 7), 0), 6) : 0;
+      const projectIndex = index === 2 ? getProjectIndex(position) : 0;
 
       setValue({
         position,
