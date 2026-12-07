@@ -32,30 +32,30 @@
 
 :root {
   /* Deep navy-black canvas */
-  --background: 222 45% 4%;
+  --background: 228 50% 4%;
   --foreground: 210 40% 98%;
 
-  /* Restrained cyan accent */
-  --primary: 188 86% 53%;
-  --primary-foreground: 222 50% 6%;
+  /* Soft periwinkle accent */
+  --primary: 224 63% 74%;
+  --primary-foreground: 228 50% 6%;
 
   /* Deep slate surface & secondary */
-  --secondary: 222 35% 10%;
+  --secondary: 225 32% 10%;
   --secondary-foreground: 210 40% 98%;
 
-  --accent: 222 35% 13%;
-  --accent-foreground: 188 86% 62%;
+  --accent: 225 32% 13%;
+  --accent-foreground: 224 80% 89%;
 
-  --muted: 222 25% 14%;
+  --muted: 225 25% 14%;
   /* >= 4.5:1 contrast against --background and --card */
   --muted-foreground: 215 20% 70%;
 
-  --card: 222 40% 7%;
+  --card: 228 38% 7%;
   --card-foreground: 210 40% 98%;
 
-  --border: 222 28% 16%;
-  --input: 222 28% 18%;
-  --ring: 188 86% 53%;
+  --border: 225 28% 16%;
+  --input: 225 28% 18%;
+  --ring: 224 63% 74%;
 }
 
 @layer base {
@@ -67,10 +67,8 @@
   body {
     @apply bg-background text-foreground antialiased font-sans;
     background-image:
-      radial-gradient(ellipse 80% 50% at 50% -15%, hsl(188 86% 53% / 0.08) 0%, transparent 65%),
-      linear-gradient(to right, hsl(222 28% 16% / 0.14) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(222 28% 16% / 0.14) 1px, transparent 1px);
-    background-size: 100% 100%, 48px 48px, 48px 48px;
+      radial-gradient(ellipse 80% 50% at 50% -15%, hsl(var(--primary) / 0.08) 0%, transparent 65%);
+    background-size: 100% 100%;
     background-attachment: fixed;
   }
 

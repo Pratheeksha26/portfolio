@@ -107,9 +107,19 @@ function CommandPalette({
     (href: string) => {
       onOpenChange(false);
       const jump = () => {
-        window.dispatchEvent(
-          new CustomEvent("film-jump", { detail: { name: href.slice(1) } })
-        );
+        const target = document.getElementById(href.slice(1));
+        if (!target) return;
+        if (lenis) {
+          lenis.scrollTo(target, { offset: -84 });
+        } else {
+          target.scrollIntoView({
+            behavior: window.matchMedia(
+              "(prefers-reduced-motion: reduce)"
+            ).matches
+              ? "auto"
+              : "smooth",
+          });
+        }
       };
 
       if (location !== "/") {

@@ -1,6 +1,7 @@
 export interface ExperienceEntry {
   role: string;
   company: string;
+  gesture: "wave" | "cheer";
   location: string;
   period: string;
   summary: string;
@@ -12,6 +13,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
   {
     role: "Data Science Intern",
     company: "Sabudh Foundation",
+    gesture: "wave",
     location: "Remote",
     period: "Jan 2025 – Jun 2025",
     summary:
@@ -26,6 +28,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
   {
     role: "Data Science Intern",
     company: "Zephyr Technologies & Solutions PVT LTD",
+    gesture: "cheer",
     location: "Mangalore",
     period: "Jul 2024 – Aug 2024",
     summary:
