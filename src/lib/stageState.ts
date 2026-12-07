@@ -1,9 +1,15 @@
-export type RobotCommandType = "wave" | "barrelRoll";
+export type RobotCommandType =
+  | "wave"
+  | "cheer"
+  | "spin"
+  | "barrelRoll"
+  | "breakApart";
 
 export interface StageInteractionState {
   hoveredProjectSlug: string | null;
   hoveredProjectNormY: number | null;
   hoveredSkillName: string | null;
+  robotBroken: boolean;
   robotCommand: { type: RobotCommandType; seq: number } | null;
   robotDrag: {
     yaw: number;
@@ -18,6 +24,7 @@ export const stageState: StageInteractionState = {
   hoveredProjectSlug: null,
   hoveredProjectNormY: null,
   hoveredSkillName: null,
+  robotBroken: false,
   robotCommand: null,
   robotDrag: {
     yaw: 0,
@@ -42,7 +49,7 @@ export function subscribeStageState(fn: StageListener): () => void {
 
 export function setHoveredProject(
   slug: string | null,
-  normY: number | null = null
+  normY: number | null = null,
 ): void {
   stageState.hoveredProjectSlug = slug;
   stageState.hoveredProjectNormY = normY;
@@ -63,9 +70,28 @@ export function triggerRobotWave(): void {
   emit();
 }
 
+export function triggerRobotCheer(): void {
+  commandSeq += 1;
+  stageState.robotCommand = { type: "cheer", seq: commandSeq };
+  emit();
+}
+
+export function triggerRobotSpin(): void {
+  commandSeq += 1;
+  stageState.robotCommand = { type: "spin", seq: commandSeq };
+  emit();
+}
+
 export function triggerRobotBarrelRoll(): void {
   commandSeq += 1;
   stageState.robotCommand = { type: "barrelRoll", seq: commandSeq };
+  emit();
+}
+
+export function toggleRobotBreakApart(): void {
+  stageState.robotBroken = !stageState.robotBroken;
+  commandSeq += 1;
+  stageState.robotCommand = { type: "breakApart", seq: commandSeq };
   emit();
 }
 
@@ -74,7 +100,7 @@ export function setRobotDrag(
   pitch: number,
   offsetX: number,
   offsetY: number,
-  isDragging: boolean
+  isDragging: boolean,
 ): void {
   stageState.robotDrag = { yaw, pitch, offsetX, offsetY, isDragging };
   emit();

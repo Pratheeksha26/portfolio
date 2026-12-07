@@ -4,353 +4,439 @@ import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { ROBOT_MODEL_URL, type GraphicsTier } from "@/lib/3d";
 import { notifyScrollActivity, scrollState } from "@/lib/scrollState";
-import { stageState, subscribeStageState } from "@/lib/stageState";
-import { getStoryPosition } from "@/story/slides";
+import {
+  stageState,
+  subscribeStageState,
+  toggleRobotBreakApart,
+} from "@/lib/stageState";
 
 useGLTF.setDecoderPath("/draco/");
 
-interface WavingArm {
+interface RobotPart {
   pivot: THREE.Group;
-  raiseAngle: number;
+  home: THREE.Vector3;
+  direction: THREE.Vector3;
+  side: number;
 }
 
-function createWavingArm(scene: THREE.Group): WavingArm | null {
-  const existingPivot = scene.getObjectByName("RobotWavingArmPivot");
-  if (existingPivot instanceof THREE.Group) {
-    return {
-      pivot: existingPivot,
-      raiseAngle: Number(existingPivot.userData.raiseAngle ?? 0),
-    };
-  }
-  const body = scene.getObjectByName("Head_Head_0");
-  const armAnchor = scene.getObjectByName("LeftArm_HandCircleMat_0");
-  if (
-    !(body instanceof THREE.Mesh) ||
-    !body.geometry.index ||
-    !(armAnchor instanceof THREE.Mesh) ||
-    !armAnchor.parent
-  ) {
-    console.warn("Robot wave unavailable: the model has no separable arm geometry.");
-    return null;
-  }
+function createRobotModel(source: THREE.Group): {
+  root: THREE.Group;
+  height: number;
+  parts: RobotPart[];
+} {
+  const model = source.clone(true);
+  model.traverse((object) => {
+    if (!(object instanceof THREE.Mesh)) return;
+    object.geometry = object.geometry.clone();
+    object.material = Array.isArray(object.material)
+      ? object.material.map((material) => material.clone())
+      : object.material.clone();
+  });
 
-  // The GLB stores arm shells in the body mesh, separate from the shoulder plate.
-  scene.updateMatrixWorld(true);
-  const position = body.geometry.getAttribute("position");
-  const index = body.geometry.index;
-  const parents = Array.from({ length: position.count }, (_, vertex) => vertex);
-  const find = (vertex: number): number => {
-    if (parents[vertex] !== vertex) parents[vertex] = find(parents[vertex]);
-    return parents[vertex];
-  };
-  const union = (first: number, second: number) => {
-    const firstRoot = find(first);
-    const secondRoot = find(second);
-    if (firstRoot !== secondRoot) parents[secondRoot] = firstRoot;
-  };
-
-  for (let offset = 0; offset < index.count; offset += 3) {
-    const first = index.getX(offset);
-    const second = index.getX(offset + 1);
-    const third = index.getX(offset + 2);
-    union(first, second);
-    union(first, third);
+  const head = model.getObjectByName("Head");
+  const eyes = model.getObjectByName("Head_Eyes_0");
+  if (head && eyes) {
+    model.updateMatrixWorld(true);
+    const direction = new THREE.Box3()
+      .setFromObject(eyes)
+      .getCenter(new THREE.Vector3())
+      .sub(new THREE.Box3().setFromObject(head).getCenter(new THREE.Vector3()));
+    model.rotation.y = -Math.atan2(direction.x, direction.z);
   }
 
-  const components = new Map<number, { indices: number[]; bounds: THREE.Box3 }>();
-  for (let offset = 0; offset < index.count; offset += 3) {
-    const triangle = [
-      index.getX(offset),
-      index.getX(offset + 1),
-      index.getX(offset + 2),
-    ];
-    const root = find(triangle[0]);
-    let component = components.get(root);
-    if (!component) {
-      component = { indices: [], bounds: new THREE.Box3() };
-      components.set(root, component);
-    }
-    component.indices.push(...triangle);
-    for (const vertex of triangle) {
-      component.bounds.expandByPoint(
-        new THREE.Vector3(
-          position.getX(vertex),
-          position.getY(vertex),
-          position.getZ(vertex)
-        )
-      );
-    }
-  }
-
-  const shoulderPosition = armAnchor.getWorldPosition(new THREE.Vector3());
-  const wavingComponents = new Set<number>();
-  const wavingBounds = new THREE.Box3();
-  for (const [root, component] of components) {
-    const worldBounds = component.bounds.clone().applyMatrix4(body.matrixWorld);
-    const center = worldBounds.getCenter(new THREE.Vector3());
-    if (
-      center.x < shoulderPosition.x - 0.004 &&
-      center.y > shoulderPosition.y - 0.09 &&
-      center.y < shoulderPosition.y + 0.005
-    ) {
-      wavingComponents.add(root);
-      wavingBounds.union(worldBounds);
-    }
-  }
-
-  if (wavingComponents.size === 0) {
-    console.warn("Robot wave unavailable: could not identify the arm and hand geometry.");
-    return null;
-  }
-
-  const armIndices: number[] = [];
-  const remainingIndices: number[] = [];
-  for (let offset = 0; offset < index.count; offset += 3) {
-    const triangle = [
-      index.getX(offset),
-      index.getX(offset + 1),
-      index.getX(offset + 2),
-    ];
-    (wavingComponents.has(find(triangle[0])) ? armIndices : remainingIndices)
-      .push(...triangle);
-  }
-
-  const pivot = new THREE.Group();
-  pivot.name = "RobotWavingArmPivot";
-  pivot.position.copy(armAnchor.position);
-  armAnchor.parent.add(pivot);
-
-  scene.updateMatrixWorld(true);
-  const armGeometry = body.geometry.clone();
-  armGeometry.setIndex(armIndices);
-  armGeometry.applyMatrix4(
-    pivot.matrixWorld.clone().invert().multiply(body.matrixWorld)
+  model.updateMatrixWorld(true);
+  const initialBounds = new THREE.Box3().setFromObject(model);
+  const initialSize = initialBounds.getSize(new THREE.Vector3());
+  const height = Math.max(initialSize.y, 0.001);
+  model.scale.multiplyScalar(1 / height);
+  model.updateMatrixWorld(true);
+  model.position.sub(
+    new THREE.Box3().setFromObject(model).getCenter(new THREE.Vector3()),
   );
-  body.geometry.setIndex(remainingIndices);
+  model.updateMatrixWorld(true);
 
-  const armMesh = new THREE.Mesh(armGeometry, body.material);
-  armMesh.castShadow = body.castShadow;
-  armMesh.receiveShadow = body.receiveShadow;
-  pivot.add(armMesh);
+  model.traverse((object) => {
+    if (!(object instanceof THREE.Mesh)) return;
+    const materials = Array.isArray(object.material)
+      ? object.material
+      : [object.material];
+    materials.forEach((material) => {
+      if (material instanceof THREE.MeshStandardMaterial) {
+        material.metalness = Math.min(material.metalness, 0.35);
+        material.needsUpdate = true;
+      }
+    });
+  });
 
-  const armDirection = wavingBounds
-    .getCenter(new THREE.Vector3())
-    .sub(shoulderPosition);
-  const restingAngle = Math.atan2(armDirection.y, armDirection.x);
-  const raisedAngle = (armDirection.x < 0 ? -Math.PI : 0) - restingAngle;
-  pivot.userData.raiseAngle = raisedAngle;
-  return { pivot, raiseAngle: raisedAngle };
+  const root = new THREE.Group();
+  root.name = "PortfolioRobot";
+  root.add(model);
+  root.updateMatrixWorld(true);
+
+  const partNames = [
+    "Head",
+    "Neck",
+    "Chest",
+    "MidSpine",
+    "Hips",
+    "LeftArm",
+    "RightArm",
+    "LeftWheel",
+    "RightWheel",
+  ];
+  const parts: RobotPart[] = [];
+
+  partNames.forEach((name, index) => {
+    const object = root.getObjectByName(name);
+    if (!object) return;
+
+    const bounds = new THREE.Box3().setFromObject(object);
+    const home = bounds.getCenter(new THREE.Vector3());
+    if (name.includes("Arm")) home.y = bounds.max.y - 0.03;
+    if (name === "Head") home.y = bounds.min.y;
+
+    const pivot = new THREE.Group();
+    pivot.name = `RobotPartPivot_${name}`;
+    pivot.position.copy(home);
+    root.add(pivot);
+    root.updateMatrixWorld(true);
+    pivot.attach(object);
+
+    const angle = index * 2.4;
+    const direction = new THREE.Vector3(
+      Math.cos(angle) * 0.5,
+      home.y * 0.8 + Math.sin(angle) * 0.15,
+      Math.sin(angle) * 0.4,
+    );
+    parts.push({
+      pivot,
+      home: home.clone(),
+      direction,
+      side: Math.sign(home.x) || 1,
+    });
+  });
+
+  return { root, height: 1, parts };
 }
 
 interface FlyingRobotProps {
   tier: Exclude<GraphicsTier, "off">;
 }
 
-export function FlyingRobot({ tier }: FlyingRobotProps) {
-  const { scene } = useGLTF(ROBOT_MODEL_URL);
-  const { viewport } = useThree();
-  const groupRef = useRef<THREE.Group>(null);
+const ABOUT_FLIP_INTERVAL_SECONDS = 6;
+const ABOUT_FLIP_DURATION_SECONDS = 0.9;
 
+export function FlyingRobot({ tier }: FlyingRobotProps) {
+  const { scene: source } = useGLTF(ROBOT_MODEL_URL);
+  const { viewport, camera, gl } = useThree();
+  const groupRef = useRef<THREE.Group>(null);
+  const ringsRef = useRef<THREE.Group>(null);
   const waveUntilRef = useRef(0);
+  const cheerUntilRef = useRef(0);
+  const spinStartRef = useRef<number | null>(null);
   const barrelRollStartRef = useRef<number | null>(null);
   const lastCommandSeqRef = useRef(0);
+  const breakAmountRef = useRef(stageState.robotBroken ? 1 : 0);
 
-  // Measure actual GLB bounding box so scale is exact regardless of model units
-  const { modelHeight, modelCenter, wavingArm } = useMemo(() => {
-    const box = new THREE.Box3().setFromObject(scene);
-    const size = new THREE.Vector3();
-    const center = new THREE.Vector3();
-    box.getSize(size);
-    box.getCenter(center);
-
-    return {
-      modelHeight: Math.max(size.y, 0.01),
-      modelCenter: center,
-      wavingArm: createWavingArm(scene),
-    };
-  }, [scene]);
+  const robot = useMemo(() => createRobotModel(source), [source]);
 
   useEffect(() => {
-    scene.traverse((obj) => {
-      if (!(obj instanceof THREE.Mesh)) return;
-      const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
-      for (const material of materials) {
-        material.transparent = false;
-        material.opacity = 1;
-        material.depthWrite = true;
-        if (material instanceof THREE.MeshStandardMaterial) {
-          material.emissive.set("#0b5262");
-          material.emissiveIntensity = 0.28;
-        }
-        material.needsUpdate = true;
-      }
-    });
-
     return () => {
-      scene.traverse((obj) => {
-        if ((obj as THREE.Mesh).isMesh) {
-          const mesh = obj as THREE.Mesh;
-          mesh.geometry?.dispose();
-          if (Array.isArray(mesh.material)) {
-            mesh.material.forEach((m) => m.dispose());
-          } else {
-            mesh.material?.dispose();
-          }
+      robot.root.traverse((object) => {
+        if (!(object instanceof THREE.Mesh)) return;
+        object.geometry.dispose();
+        if (Array.isArray(object.material)) {
+          object.material.forEach((material) => material.dispose());
+        } else {
+          object.material.dispose();
         }
       });
     };
-  }, [scene]);
+  }, [robot]);
 
-  // Listen to stageState commands (wave, barrelRoll, drag)
   useEffect(() => {
-    return subscribeStageState(() => {
-      const cmd = stageState.robotCommand;
-      if (cmd && cmd.seq !== lastCommandSeqRef.current) {
-        lastCommandSeqRef.current = cmd.seq;
+    const playCommand = () => {
+      const command = stageState.robotCommand;
+      if (command && command.seq !== lastCommandSeqRef.current) {
+        lastCommandSeqRef.current = command.seq;
         const now = performance.now();
-        if (cmd.type === "wave") {
-          waveUntilRef.current = now + 2600;
-        } else if (cmd.type === "barrelRoll") {
+        if (command.type === "wave") {
+          waveUntilRef.current = now + 5000;
+        } else if (command.type === "cheer") {
+          cheerUntilRef.current = now + 4200;
+        } else if (command.type === "spin") {
+          spinStartRef.current = now;
+        } else if (command.type === "barrelRoll") {
           barrelRollStartRef.current = now;
         }
       }
+    };
+
+    playCommand();
+    return subscribeStageState(() => {
+      playCommand();
       notifyScrollActivity();
     });
   }, []);
+
+  useEffect(() => {
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+
+    const onClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (
+        target instanceof Element &&
+        target.closest("a, button, nav, input, textarea, select")
+      ) {
+        return;
+      }
+
+      const group = groupRef.current;
+      const bounds = gl.domElement.getBoundingClientRect();
+      if (!group?.visible || bounds.width <= 0 || bounds.height <= 0) return;
+
+      pointer.set(
+        ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
+        -((event.clientY - bounds.top) / bounds.height) * 2 + 1,
+      );
+      raycaster.setFromCamera(pointer, camera);
+      if (raycaster.intersectObject(robot.root, true).length > 0) {
+        toggleRobotBreakApart();
+      }
+    };
+
+    window.addEventListener("click", onClick);
+    return () => window.removeEventListener("click", onClick);
+  }, [camera, gl]);
 
   useFrame((state, delta) => {
     const group = groupRef.current;
     if (!group) return;
 
     const dt = Math.min(delta, 0.05);
-    const t = state.clock.getElapsedTime();
-    const now = performance.now();
-    const viewportWidth = window.innerWidth;
-    const segmentPosition = getStoryPosition(scrollState.progress);
-    const smoothStep = (value: number) => value * value * (3 - 2 * value);
-    const heroPresence =
-      1 - smoothStep(THREE.MathUtils.clamp((segmentPosition - 0.5) / 0.5, 0, 1));
-    const contactPresence = smoothStep(
-      THREE.MathUtils.clamp((segmentPosition - 8) / 0.5, 0, 1)
-    );
-    const robotPresence = Math.max(heroPresence, contactPresence);
-    if (robotPresence <= 0.001) {
-      group.visible = false;
-      group.scale.setScalar(0);
+    const time = state.clock.getElapsedTime();
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    let targetBounds: DOMRect | null = null;
+    let targetVisibleBounds: {
+      top: number;
+      bottom: number;
+      left: number;
+      right: number;
+    } | null = null;
+    let targetMode = "";
+    let largestVisibleArea = 0;
+
+    for (const dock of document.querySelectorAll<HTMLElement>(
+      "[data-robot-dock]",
+    )) {
+      const bounds = dock.getBoundingClientRect();
+      const visibleBounds = {
+        top: Math.max(bounds.top, 60),
+        bottom: Math.min(bounds.bottom, height),
+        left: Math.max(bounds.left, 0),
+        right: Math.min(bounds.right, width),
+      };
+      const visibleWidth = visibleBounds.right - visibleBounds.left;
+      const visibleHeight = visibleBounds.bottom - visibleBounds.top;
+      const area = Math.max(visibleWidth, 0) * Math.max(visibleHeight, 0);
+      if (
+        area > largestVisibleArea &&
+        visibleWidth > bounds.width * 0.35 &&
+        visibleHeight > Math.min(bounds.height * 0.2, 96)
+      ) {
+        largestVisibleArea = area;
+        targetBounds = bounds;
+        targetVisibleBounds = visibleBounds;
+        targetMode = dock.dataset.mode ?? "";
+      }
+    }
+
+    if (!targetBounds) {
+      group.scale.setScalar(THREE.MathUtils.damp(group.scale.x, 0.001, 12, dt));
+      group.visible = group.scale.x > 0.002;
       return;
     }
+
     group.visible = true;
-
-    const isContact = contactPresence > heroPresence;
-    const targetNormX =
-      isContact
-        ? viewportWidth <= 480
-          ? 0.6
-          : viewportWidth < 1024
-            ? 0.36
-            : 0.38
-        : viewportWidth <= 480
-          ? 0.25
-          : viewportWidth < 1024
-            ? 0.32
-            : 0.4;
-    const targetNormY = isContact
-      ? viewportWidth <= 480
-        ? window.innerHeight < 720
-          ? -0.76
-          : -0.58
-        : viewportWidth < 1024
-          ? 0
-          : 0.1
-      : viewportWidth < 480
-        ? -0.69
-        : viewportWidth < 1024
-          ? -0.42
-          : 0;
-
+    const worldPerPixel = viewport.height / height;
+    const visibleBounds = targetVisibleBounds;
+    if (!visibleBounds) return;
+    const visibleWidth = visibleBounds.right - visibleBounds.left;
+    const visibleHeight = visibleBounds.bottom - visibleBounds.top;
+    const centerX = visibleBounds.left + visibleWidth / 2;
+    const centerY = visibleBounds.top + visibleHeight / 2;
     const drag = stageState.robotDrag;
-    const targetX = targetNormX * (viewport.width * 0.5) + drag.offsetX;
+    const targetX = (centerX - width / 2) * worldPerPixel + drag.offsetX;
     const targetY =
-      targetNormY * (viewport.height * 0.5) + drag.offsetY + Math.sin(t * 1.4) * 0.05;
+      (height / 2 - centerY) * worldPerPixel +
+      drag.offsetY +
+      Math.sin(time * 2) * 0.05;
+    const targetScale =
+      Math.min(visibleHeight * 0.82, visibleWidth * 1.05) * worldPerPixel;
 
     group.position.x = THREE.MathUtils.damp(group.position.x, targetX, 10, dt);
     group.position.y = THREE.MathUtils.damp(group.position.y, targetY, 12, dt);
-    group.position.z = THREE.MathUtils.damp(group.position.z, 0.4, 8, dt);
-
-    const heightRatio = isContact
-      ? viewportWidth <= 480
-        ? window.innerHeight < 720
-          ? 0.1
-          : 0.2
-        : viewportWidth < 1024
-          ? 0.35
-          : 0.42
-      : viewportWidth <= 480
-        ? 0.25
-        : viewportWidth < 1024
-          ? 0.42
-          : tier === "lite"
-            ? 0.62
-            : 0.72;
-    const desiredWorldHeight = viewport.height * heightRatio * robotPresence;
-    const targetScale = desiredWorldHeight / modelHeight;
-    const nextScale = THREE.MathUtils.damp(group.scale.x, targetScale, 8, dt);
-    group.scale.setScalar(nextScale);
-
-    // Stand upright while smoothly looking toward the mouse cursor
-    const relCursorX = THREE.MathUtils.clamp(
-      scrollState.pointerX - targetNormX,
-      -1.0,
-      1.0
-    );
-    const relCursorY = THREE.MathUtils.clamp(
-      scrollState.pointerY - targetNormY,
-      -1.0,
-      1.0
+    group.position.z = THREE.MathUtils.damp(group.position.z, 0, 8, dt);
+    group.scale.setScalar(
+      THREE.MathUtils.damp(group.scale.x, targetScale, 10, dt),
     );
 
-    const lookYaw = relCursorX * 0.45;
-    const lookPitch = -relCursorY * 0.12;
-
-    const targetYaw = drag.yaw + lookYaw;
-    const targetPitch = drag.pitch + lookPitch;
-
-    let targetRoll = 0;
+    const yaw = scrollState.pointerX * 0.35;
+    const spinDuration = 1.6;
+    let actionSpin = 0;
+    if (spinStartRef.current !== null) {
+      const elapsed = (performance.now() - spinStartRef.current) / 1000;
+      if (elapsed < spinDuration) {
+        actionSpin = Math.min(elapsed / spinDuration, 1) * Math.PI * 2;
+      } else {
+        spinStartRef.current = null;
+      }
+    }
+    let barrelRoll = 0;
     if (barrelRollStartRef.current !== null) {
-      const elapsed = (now - barrelRollStartRef.current) / 1000;
+      const elapsed = (performance.now() - barrelRollStartRef.current) / 1000;
       if (elapsed < 0.85) {
-        targetRoll = (elapsed / 0.85) * Math.PI * 2;
+        barrelRoll = (elapsed / 0.85) * Math.PI * 2;
       } else {
         barrelRollStartRef.current = null;
       }
     }
 
-    group.rotation.y = THREE.MathUtils.damp(group.rotation.y, targetYaw, 7, dt);
-    group.rotation.x = THREE.MathUtils.damp(group.rotation.x, targetPitch, 7, dt);
-    group.rotation.z = THREE.MathUtils.damp(group.rotation.z, targetRoll, 7, dt);
-
-    const isWaving = now < waveUntilRef.current;
-    if (wavingArm) {
-      const waveAngle = isWaving
-        ? wavingArm.raiseAngle + Math.sin(t * 7.5) * 0.48
-        : 0;
-      wavingArm.pivot.rotation.z = THREE.MathUtils.damp(
-        wavingArm.pivot.rotation.z,
-        waveAngle,
-        12,
-        dt
+    const spinInSection =
+      targetMode === "spin" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (spinStartRef.current !== null) {
+      group.rotation.y = yaw + actionSpin;
+    } else {
+      group.rotation.y = THREE.MathUtils.damp(
+        group.rotation.y,
+        yaw + (spinInSection ? Math.sin(time * 0.7) * 0.9 : 0),
+        8,
+        dt,
       );
     }
-
-    if (isWaving || barrelRollStartRef.current !== null || drag.isDragging) {
-      notifyScrollActivity();
+    if (targetMode === "flip") {
+      const flipPhase = time % ABOUT_FLIP_INTERVAL_SECONDS;
+      if (flipPhase < ABOUT_FLIP_DURATION_SECONDS) {
+        const progress = flipPhase / ABOUT_FLIP_DURATION_SECONDS;
+        const easedProgress = progress * progress * (3 - 2 * progress);
+        group.rotation.x = easedProgress * Math.PI * 2;
+      } else {
+        group.rotation.x = 0;
+      }
+    } else {
+      group.rotation.x = THREE.MathUtils.damp(group.rotation.x, 0, 7, dt);
     }
+    group.rotation.z = THREE.MathUtils.damp(
+      group.rotation.z,
+      barrelRoll,
+      7,
+      dt,
+    );
+
+    const manifesto = document.getElementById("manifesto");
+    let scrubAmount = 0;
+    if (
+      targetMode === "scrub" &&
+      manifesto &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const bounds = manifesto.getBoundingClientRect();
+      const progress = THREE.MathUtils.clamp(
+        -bounds.top / Math.max(bounds.height - height, 1),
+        0,
+        1,
+      );
+      scrubAmount = Math.sin(progress * Math.PI) * 1.1;
+    }
+
+    const targetBreakAmount =
+      targetMode === "scrub" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? scrubAmount
+        : stageState.robotBroken
+          ? 1
+          : 0;
+    const breakAmount = THREE.MathUtils.damp(
+      breakAmountRef.current,
+      targetBreakAmount,
+      8,
+      dt,
+    );
+    breakAmountRef.current = breakAmount;
+    const waving =
+      performance.now() < waveUntilRef.current || targetMode === "wave";
+    const cheering =
+      targetMode === "cheer" || performance.now() < cheerUntilRef.current;
+
+    for (const part of robot.parts) {
+      part.pivot.position
+        .copy(part.home)
+        .addScaledVector(part.direction, breakAmount);
+      part.pivot.rotation.set(0, breakAmount * part.direction.x * 3, 0);
+
+      if (part.pivot.name.endsWith("_Head")) {
+        part.pivot.rotation.x = scrollState.pointerY * 0.2;
+        part.pivot.rotation.y =
+          breakAmount * part.direction.x * 3 + scrollState.pointerX * 0.4;
+        part.pivot.rotation.z =
+          targetMode === "tilt" ? Math.sin(time) * 0.2 : 0;
+      }
+
+      let armAngle = 0;
+      if (
+        part.pivot.name.includes("LeftArm") ||
+        part.pivot.name.includes("RightArm")
+      ) {
+        if (cheering) {
+          armAngle = part.side * (2.5 + Math.sin(time * 10) * 0.25);
+        } else if (waving && part.side > 0) {
+          armAngle = 2.3 + Math.sin(time * 8) * 0.65;
+        }
+      }
+      if (cheering || (waving && part.side > 0)) {
+        part.pivot.rotation.z = armAngle;
+      } else {
+        part.pivot.rotation.z = THREE.MathUtils.damp(
+          part.pivot.rotation.z,
+          armAngle,
+          12,
+          dt,
+        );
+      }
+    }
+
+    ringsRef.current?.children.forEach((ring, index) => {
+      ring.rotation.z = time * (index % 2 === 0 ? 1 : -1) * (0.4 + index * 0.3);
+    });
   });
 
   return (
     <group ref={groupRef}>
-      <group position={[-modelCenter.x, -modelCenter.y, -modelCenter.z]}>
-        <primitive object={scene} />
+      <primitive object={robot.root} />
+      <group
+        ref={ringsRef}
+        position={[0, -0.52, 0]}
+        rotation={[Math.PI / 2, 0, 0.18]}
+      >
+        {[0.42, 0.55, 0.7].map((radius, index) => (
+          <mesh
+            key={radius}
+            rotation={[0, 0, index % 2 === 0 ? 0 : Math.PI / 2]}
+          >
+            <torusGeometry
+              args={[radius, index % 2 === 0 ? 0.004 : 0.008, 6, 90]}
+            />
+            <meshBasicMaterial
+              color={index % 2 === 0 ? "#8fa8e8" : "#c9d6ff"}
+              transparent
+              opacity={0.25}
+              depthWrite={false}
+            />
+          </mesh>
+        ))}
       </group>
     </group>
   );

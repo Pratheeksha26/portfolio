@@ -147,6 +147,9 @@ export const PROJECTS: Project[] = [
     links: {
       github: "https://github.com/Pratheeksha26/Sentiment_Analysis",
     },
+    media: {
+      cover: "/projects/sentiment-analysis.svg",
+    },
     caseStudy: {
       problem:
         "E-commerce teams need reliable automated sentiment classification across noisy customer reviews to surface product feedback quickly.",
@@ -175,6 +178,9 @@ export const PROJECTS: Project[] = [
     links: {
       github: "https://github.com/Pratheeksha26/Ybi_foundation_project",
     },
+    media: {
+      cover: "/projects/movie-recommendation-system.svg",
+    },
     caseStudy: {
       problem:
         "Users looking for similar movies need fast content-based matching without requiring large historical user-rating matrices.",
@@ -202,6 +208,9 @@ export const PROJECTS: Project[] = [
     links: {
       github: "https://github.com/Pratheeksha26/tailorservice",
     },
+    media: {
+      cover: "/projects/tailor-service.svg",
+    },
     caseStudy: {
       problem:
         "Local tailoring businesses frequently manage client measurements and order statuses on paper, leading to misplaced records and missed timelines.",
@@ -228,6 +237,9 @@ export const PROJECTS: Project[] = [
     tags: ["C#", "ASP.NET", "SQL Server", "Bootstrap"],
     links: {
       github: "https://github.com/Pratheeksha26/GrievanceTracker",
+    },
+    media: {
+      cover: "/projects/grievance-tracker.svg",
     },
     caseStudy: {
       problem:

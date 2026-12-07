@@ -4,9 +4,6 @@ Personal portfolio for Pratheeksha, an AI/ML engineer based in Mangalore, India.
 
 **Live site:** https://pratheekshaportfolio.vercel.app/
 
-><img width="1917" height="905" alt="image" src="https://github.com/user-attachments/assets/ac33f89d-c9d2-4e85-a2d0-8700d3812eef" />
-
-
 ---
 
 ## Tech Stack
@@ -21,13 +18,12 @@ Personal portfolio for Pratheeksha, an AI/ML engineer based in Mangalore, India.
 ## Features
 
 - **Command Palette (`⌘K` / `Ctrl+K`):** Jump to any section, search project overviews, open case studies, copy email, toggle 3D effects, or run "Fly robot home".
-- **Interactive Robot (`Stage.tsx`):** Single lazy-loaded WebGL `<Canvas>` (`frameloop="demand"`) with an opaque, draggable Hero robot that returns for the Contact finale and stays out of the intervening chapters, plus a reactive background point field and a 3D skills constellation when `#skills` is in view.
+- **Interactive 3D portfolio:** A lazy-loaded WebGL `<Canvas>` (`frameloop="demand"`) docks the robot alongside scroll chapters, with wave and spin controls, a reactive point field, and a 3D skills constellation.
 - **Graphics Tiers & Accessibility:** Automatically selects `full`, `lite`, or `off` (`useGraphicsTier`) based on device capability and `prefers-reduced-motion`, pauses when the tab is hidden or idle > 1.5s, and provides a persistent "Toggle 3D effects" control in the footer and command palette.
 - **Rich Case Study Pages (`/projects/:slug`):** Powered by `src/data/projectinfo.ts` with sticky scroll-spy outline, overview, features, architecture, challenges, stack with rationale, metrics, gallery lightbox, and next/previous project navigation.
 - **Contact Form:** Optional Formspree integration gated by `VITE_FORMSPREE_ENDPOINT`, with client-side validation and spam honeypot.
 - **SEO & Accessibility:** Semantic landmarks, skip-to-content links, active section tracking, JSON-LD `Person` schema, `robots.txt`, and `sitemap.xml`.
-- **Cinematic Film Mode:** The home page uses runway lengths from `src/story/slides.ts` to drive nine chapters with scroll-progress-driven crossfades between adjacent beats. Featured projects get individual image slides, the remaining projects share a grouped slide, and each beat has its own soft-snap point.
-- **Story Deck architecture:** `src/story/Deck.tsx` lazy-loads GSAP/ScrollTrigger, while `src/story/PlainView.tsx` provides the complete stacked fallback for reduced motion or no 3D.
+- **Scroll-led story:** A full-page portfolio with an animated project reel, motion-led cards, scroll HUD, and a particle field that morphs between chapter forms. Detailed project information remains available on each case-study page and in the `?view=plain` content fallback.
 
 ---
 
@@ -76,14 +72,14 @@ public/
   sitemap.xml
 src/
   components/
-    film/                 # Cinematic film stage, slide wrapper, transitions, progress and navigation
+  film/                 # Film-stage components retained for future experiments
     layout/              # Navbar, Footer
-    sections/            # Hero, About, Projects, Experience, Skills, Education, Hackathons, Certificates, Contact
     ui/                  # Button, CommandPalette, Reveal, ScrollProgress, Section, Radix primitives
-    three/               # Stage, FlyingRobot, BackgroundField, SkillsConstellation, ScrollStateSync, RobotBubbleControl
+  three/               # Stage, FlyingRobot, BackgroundField, MorphingField, SkillsConstellation
   data/                  # Typed content arrays (projects, projectinfo, robotBeats, experience, education, skills, hackathons, certificates)
   lib/                   # 3D tier/model helpers, scrollState, stageState, utils
   pages/                 # Portfolio, ProjectCaseStudy, NotFound
+  story/                 # Main scrolling portfolio content
   App.tsx
   index.css              # Theme tokens & typography scale
   main.tsx
@@ -97,7 +93,7 @@ vercel.json              # SPA fallback rewrites for /projects/:slug
 1. Edit `src/data/projects.ts` and add or update a `Project` entry in `PROJECTS`.
 2. Add detailed case-study fields (overview, features, architecture, challenges, decisions, metrics, gallery, timeline, learnings, nextSteps) in `src/data/projectinfo.ts` keyed by `slug` (see `PROJECTINFO_GUIDE.md`).
 3. Add screenshots/videos under `public/projects/` or `public/demos/`, and architecture diagrams under `public/diagrams/<slug>.svg`.
-4. Set `featured: true` for projects that should get their own image slide; all other projects appear together on the final Projects beat. Adjust the Projects runway in `src/story/slides.ts` to change reading time.
+4. Add or update `media.cover` in `src/data/projects.ts`; all projects appear in the home-page work reel and project grid. The `featured` flag remains for the retained film-stage experiment.
 5. Run `pnpm check:projects` to validate slugs, URLs, alt text, and `public/` file paths.
 6. Add any new `/projects/<slug>` URL to `public/sitemap.xml`.
 

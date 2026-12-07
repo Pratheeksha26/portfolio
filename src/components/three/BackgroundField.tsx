@@ -12,14 +12,16 @@ export function BackgroundField({ tier }: BackgroundFieldProps) {
   const pointsRef = useRef<THREE.Points>(null);
   const { viewport } = useThree();
 
-  const count = tier === "full" ? 1100 : 320;
+  const count = tier === "full" ? 800 : 320;
 
   const { geometry, basePositions, material } = useMemo(() => {
     const positions = new Float32Array(count * 3);
     const base = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
 
-    const primaryColor = new THREE.Color(readCssHslColor("--primary", "#22d3ee"));
+    const primaryColor = new THREE.Color(
+      readCssHslColor("--primary", "#22d3ee"),
+    );
     const mutedColor = new THREE.Color("#334155");
 
     const spreadX = Math.max(viewport.width * 1.45, 16);
