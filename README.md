@@ -140,6 +140,12 @@ Deployed on Vercel. The build prerenders project pages for crawlers and generate
 
 Set `VITE_FORMSPREE_ENDPOINT` and, if using a custom origin, `VITE_SITE_URL` in Vercel Environment Variables. Vercel Web Analytics is mounted in the app; dashboard configuration is separate.
 
+## Owner checklist
+
+- Enable Vercel Web Analytics in the project dashboard; `<Analytics />` is already mounted in `src/App.tsx`.
+- Add real screenshots or GIFs for the SVG-cover projects `sentiment-analysis` and `movie-recommendation-system`.
+- Decide whether to use a custom domain. If so, set `VITE_SITE_URL` in Vercel and redeploy.
+
 ---
 
 ## License
