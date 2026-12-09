@@ -22,7 +22,7 @@ Personal portfolio for Pratheeksha, an AI/ML engineer based in Mangalore, India.
 - **Graphics Tiers & Accessibility:** Automatically selects `full`, `lite`, or `off` (`useGraphicsTier`) based on device capability and `prefers-reduced-motion`, pauses when the tab is hidden or idle > 1.5s, and provides persistent 3D and Plain view / Reduce motion controls in the footer and command palette.
 - **Rich Case Study Pages (`/projects/:slug`):** Powered by `src/data/projectinfo.ts` with sticky scroll-spy outline, overview, features, architecture, challenges, stack with rationale, metrics, gallery lightbox, and next/previous project navigation.
 - **Contact Form:** Optional Formspree integration gated by `VITE_FORMSPREE_ENDPOINT`, with client-side validation and spam honeypot.
-- **SEO & Accessibility:** Semantic landmarks, skip-to-content links, active section tracking, JSON-LD `Person` schema, prerendered project metadata, `robots.txt`, and a generated `sitemap.xml`.
+- **SEO & Accessibility:** Semantic landmarks, skip-to-content links, active section tracking, JSON-LD `Person` schema, and prerendered project metadata. The build generates `robots.txt` and `sitemap.xml`; sitemap `lastmod` values come from Git data commits and are omitted when that history is unavailable.
 - **Scroll-led portfolio:** A full-page portfolio with an animated project reel, motion-led cards, scroll HUD, and a particle field that morphs between chapter forms. Add `?view=plain` to the URL to disable the 3D stage and expand project details.
 
 ---
@@ -44,10 +44,17 @@ pnpm typecheck  # Run TypeScript compiler checks
 pnpm check:projects # Validate src/data/projectinfo.ts against projects & public/
 pnpm build      # Build production bundle to dist/
 pnpm serve      # Preview production build locally
-pnpm check:text # Verify visible copy against project data (requires a running preview)
+pnpm check:text # Verify visible copy against project data (requires a built preview and Chromium)
+pnpm check      # Run typecheck, project checks, build, and text parity with a temporary preview
 ```
 
-For the combined check, start `pnpm serve` in one terminal after a build, then run `pnpm check` in another. Set `BASE_URL` if the preview uses a different address. The `check` script rebuilds `dist/` before running text parity.
+Install Playwright's browser once before running checks locally:
+
+```bash
+pnpm exec playwright install chromium
+```
+
+`pnpm check` rebuilds `dist/`, starts a temporary preview on an available local port, runs text parity, and shuts the preview down. To run `pnpm check:text` by itself, build first and serve the production output with `pnpm serve`; set `BASE_URL` if the preview uses a different address. GitHub Actions installs Chromium with its system dependencies and runs the same text-parity check against a preview server.
 
 The dev and preview servers bind to localhost by default. To expose them to a trusted hosted development environment, set `EXPOSE_DEV=1` before `pnpm dev` or `pnpm serve` (PowerShell: `$env:EXPOSE_DEV="1"; pnpm dev`).
 
@@ -81,17 +88,20 @@ public/
   favicon.png / -32.png  # App icons
   apple-touch-icon.png
   opengraph.jpg
-  robots.txt
-  sitemap.xml           # generated from project data during the build
 src/
   components/
     layout/              # Navbar, Footer
+    ui/                  # CommandPalette context and lazy-loaded dialog
     three/               # Stage, FlyingRobot, BackgroundField, MorphingField
-    ui/                  # Button, CommandPalette, Reveal, ScrollProgress, Section
+    ScrollRestoration.tsx
   data/                  # Typed content; projectinfo.ts owns project case-study details
   lib/                   # 3D tier/model helpers, scrollState, stageState, utils
   pages/                 # Portfolio, ProjectCaseStudy, NotFound
-    home/                # HomeContent and focused section components
+    home/                # HomeContent, deferred sections and focused components
+scripts/
+  check.ts               # Runs all checks with a temporary preview server
+  prerender.ts           # Generates project pages, robots.txt and sitemap.xml
+dist/                    # Build output; includes generated SEO files and project routes
   App.tsx
   index.css              # Theme tokens & typography scale
   main.tsx
@@ -107,7 +117,7 @@ vercel.json              # SPA fallback rewrites for /projects/:slug
 3. Add screenshots/videos under `public/projects/` or `public/demos/`, and architecture diagrams under `public/diagrams/<slug>.svg`.
 4. The home-page work reel and project grid use the card metadata; `featured` controls project emphasis.
 5. Run `pnpm check:projects` to validate slugs, URLs, alt text, and `public/` file paths.
-6. `pnpm build` prerenders each project route and regenerates `dist/sitemap.xml` from the project data.
+6. `pnpm build` prerenders each project route and generates `dist/robots.txt` and `dist/sitemap.xml` from the project data and configured `SITE_URL`. Sitemap `lastmod` is derived from the last Git commit that touched the source data; it is omitted when Git history is unavailable.
 
 ## Swapping the 3D Robot Model
 
@@ -117,7 +127,7 @@ Replace `public/ai_robot.glb` or update the `ROBOT_MODEL_URL` constant in `src/l
 
 ## Deployment
 
-Deployed on Vercel. The build prerenders project pages for crawlers and generates `dist/sitemap.xml`; `vercel.json` retains the SPA fallback for client-side routes and unknown paths:
+Deployed on Vercel. The build prerenders project pages for crawlers and generates `dist/robots.txt` and `dist/sitemap.xml`; sitemap `lastmod` values come from Git commit dates rather than the build date. `vercel.json` retains the SPA fallback for client-side routes and unknown paths:
 
 ```json
 {
