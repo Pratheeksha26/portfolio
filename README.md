@@ -23,7 +23,7 @@ Personal portfolio for Pratheeksha, an AI/ML engineer based in Mangalore, India.
 - **Rich Case Study Pages (`/projects/:slug`):** Powered by `src/data/projectinfo.ts` with sticky scroll-spy outline, overview, features, architecture, challenges, stack with rationale, metrics, gallery lightbox, and next/previous project navigation.
 - **Contact Form:** Optional Formspree integration gated by `VITE_FORMSPREE_ENDPOINT`, with client-side validation and spam honeypot.
 - **SEO & Accessibility:** Semantic landmarks, skip-to-content links, active section tracking, JSON-LD `Person` schema, `robots.txt`, and `sitemap.xml`.
-- **Scroll-led story:** A full-page portfolio with an animated project reel, motion-led cards, scroll HUD, and a particle field that morphs between chapter forms. Detailed project information remains available on each case-study page and in the `?view=plain` content fallback.
+- **Scroll-led portfolio:** A full-page portfolio with an animated project reel, motion-led cards, scroll HUD, and a particle field that morphs between chapter forms. Add `?view=plain` to the URL to disable the 3D stage and expand project details.
 
 ---
 
@@ -78,7 +78,7 @@ src/
   data/                  # Typed content (projects, projectinfo, experience, education, skills, hackathons, certificates)
   lib/                   # 3D tier/model helpers, scrollState, stageState, utils
   pages/                 # Portfolio, ProjectCaseStudy, NotFound
-  story/                 # Main portfolio content
+    home/                # HomeContent and focused section components
   App.tsx
   index.css              # Theme tokens & typography scale
   main.tsx
