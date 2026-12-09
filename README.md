@@ -43,9 +43,10 @@ pnpm dev        # Start local dev server (http://localhost:5173)
 pnpm typecheck  # Run TypeScript compiler checks
 pnpm check:projects # Validate src/data/projectinfo.ts against projects & public/
 pnpm build      # Build production bundle to dist/
+pnpm check:bundle # Check entry size and keep 3D code out of shared vendor chunks
 pnpm serve      # Preview production build locally
 pnpm check:text # Verify visible copy against project data (requires a built preview and Chromium)
-pnpm check      # Run typecheck, project checks, build, and text parity with a temporary preview
+pnpm check      # Run typecheck, project checks, build, bundle guard, and text parity
 ```
 
 Install Playwright's Chromium browser before running `pnpm check:text` directly:
@@ -60,7 +61,7 @@ For a standalone preview on the CI check's explicit address, use `pnpm serve --h
 
 The dev and preview servers bind to localhost by default. To expose them to a trusted hosted development environment, set `EXPOSE_DEV=1` before `pnpm dev` or `pnpm serve` (PowerShell: `$env:EXPOSE_DEV="1"; pnpm dev`).
 
-GitHub Actions runs install, typecheck, project-data validation, and production build checks on pushes and pull requests to `main`.
+GitHub Actions runs install, typecheck, project-data validation, production build and bundle checks, and text parity on pushes and pull requests to `main`.
 
 ## Screenshots
 

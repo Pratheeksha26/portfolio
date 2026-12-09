@@ -59,6 +59,8 @@ export default defineConfig({
   build: {
     outDir: "dist",
     emptyOutDir: true,
+    // The lazy 3D Stage (Three.js, R3F, Drei) is intentionally a large chunk.
+    chunkSizeWarningLimit: 1000,
     rollupOptions: {
       output: {
         manualChunks(id) {

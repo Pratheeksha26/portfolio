@@ -13,6 +13,7 @@
     "serve": "vite preview --config vite.config.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check:projects": "tsx scripts/check-projectinfo.ts",
+    "check:bundle": "tsx scripts/check-bundle.ts",
     "check:text": "tsx scripts/check-text-parity.ts",
     "check": "tsx scripts/check.ts",
     "capture:qa": "tsx scripts/capture-qa.ts"

@@ -54,6 +54,7 @@ async function findPreviewPort(): Promise<number> {
 runPnpm(["typecheck"]);
 runPnpm(["check:projects"]);
 runPnpm(["build"]);
+runPnpm(["check:bundle"]);
 
 const port = await findPreviewPort();
 const server = await preview({
