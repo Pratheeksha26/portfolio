@@ -49,7 +49,6 @@ function App() {
             <ScrollProgress />
             <Router />
             <Toaster theme="dark" position="bottom-right" />
-            {/* TODO(pratheeksha): Enable Web Analytics in your Vercel project dashboard */}
             <Analytics />
           </CommandPaletteProvider>
         </SmoothScroll>
