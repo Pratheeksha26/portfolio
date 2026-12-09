@@ -19,6 +19,13 @@ import {
 import { PROJECTS, getProjectDetails } from "@/data/projects";
 import { cn } from "@/lib/utils";
 import NotFound from "@/pages/not-found";
+import {
+  getMetaDescription,
+  getSocialImageUrl,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/data/site";
 
 interface OutlineItem {
   id: string;
@@ -99,27 +106,63 @@ export default function ProjectCaseStudy() {
     info?.nextSteps,
   ]);
 
-  // Document title + meta description
+  // Keep the document metadata aligned with the active client-side route.
   useEffect(() => {
     window.scrollTo({ top: 0 });
-    const metaDesc = document.querySelector<HTMLMetaElement>(
+    const descriptionMeta = document.querySelector<HTMLMetaElement>(
       'meta[name="description"]',
     );
-    const prevDesc = metaDesc?.getAttribute("content") ?? "";
-
+    const canonicalLink = document.querySelector<HTMLLinkElement>(
+      'link[rel="canonical"]',
+    );
+    const ogTitle = document.querySelector<HTMLMetaElement>(
+      'meta[property="og:title"]',
+    );
+    const ogDescription = document.querySelector<HTMLMetaElement>(
+      'meta[property="og:description"]',
+    );
+    const ogImage = document.querySelector<HTMLMetaElement>(
+      'meta[property="og:image"]',
+    );
+    const twitterTitle = document.querySelector<HTMLMetaElement>(
+      'meta[name="twitter:title"]',
+    );
+    const twitterDescription = document.querySelector<HTMLMetaElement>(
+      'meta[name="twitter:description"]',
+    );
+    const twitterImage = document.querySelector<HTMLMetaElement>(
+      'meta[name="twitter:image"]',
+    );
     if (project) {
-      document.title = `${project.title} — Pratheeksha`;
-      const descText = info?.tagline ?? info?.overview ?? project.summary;
-      if (metaDesc && descText) {
-        metaDesc.setAttribute("content", descText);
-      }
+      const title = `${project.title} — Pratheeksha`;
+      const description = getMetaDescription(
+        info?.tagline ?? info?.overview ?? project.summary,
+      );
+      const canonical = `${SITE_URL}/projects/${project.slug}`;
+      const image = getSocialImageUrl(project.media?.cover);
+
+      document.title = title;
+      descriptionMeta?.setAttribute("content", description);
+      canonicalLink?.setAttribute("href", canonical);
+      ogTitle?.setAttribute("content", title);
+      ogDescription?.setAttribute("content", description);
+      ogImage?.setAttribute("content", image);
+      twitterTitle?.setAttribute("content", title);
+      twitterDescription?.setAttribute("content", description);
+      twitterImage?.setAttribute("content", image);
     }
 
     return () => {
-      document.title = "Pratheeksha — AI/ML Engineer";
-      if (metaDesc && prevDesc) {
-        metaDesc.setAttribute("content", prevDesc);
-      }
+      const defaultImage = getSocialImageUrl();
+      document.title = SITE_TITLE;
+      descriptionMeta?.setAttribute("content", SITE_DESCRIPTION);
+      canonicalLink?.setAttribute("href", `${SITE_URL}/`);
+      ogTitle?.setAttribute("content", SITE_TITLE);
+      ogDescription?.setAttribute("content", SITE_DESCRIPTION);
+      ogImage?.setAttribute("content", defaultImage);
+      twitterTitle?.setAttribute("content", SITE_TITLE);
+      twitterDescription?.setAttribute("content", SITE_DESCRIPTION);
+      twitterImage?.setAttribute("content", defaultImage);
     };
   }, [slug, project, info?.tagline, info?.overview]);
 
