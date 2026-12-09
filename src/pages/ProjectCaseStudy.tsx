@@ -300,7 +300,6 @@ export default function ProjectCaseStudy() {
                 <img
                   src={project.media.cover}
                   alt={`${project.title} cover`}
-                  loading="lazy"
                   decoding="async"
                   width={1200}
                   height={675}
@@ -712,6 +711,9 @@ export default function ProjectCaseStudy() {
               <img
                 src={activeLightbox.src}
                 alt={activeLightbox.alt}
+                decoding="async"
+                width={1200}
+                height={675}
                 className="w-full max-h-[75vh] object-contain rounded-lg"
               />
               {activeLightbox.caption && (

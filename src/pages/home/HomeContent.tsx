@@ -9,7 +9,6 @@ import { ExperienceSection } from "./ExperienceSection";
 import { HackathonsSection } from "./HackathonsSection";
 import { Hero } from "./Hero";
 import { Manifesto } from "./Manifesto";
-import { PortfolioLoader } from "./PortfolioLoader";
 import { ProjectsSection } from "./ProjectsSection";
 import { ScrollHud } from "./ScrollHud";
 import { SkillsSection } from "./SkillsSection";
@@ -57,7 +56,6 @@ export function HomeContent() {
   return (
     <div className="portfolio-shell">
       <div className="portfolio-moon" aria-hidden="true" />
-      <PortfolioLoader />
       <CustomCursor />
       <ScrollHud />
       <main className="portfolio-main">

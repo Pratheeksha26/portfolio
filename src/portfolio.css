@@ -13,42 +13,6 @@
   background: transparent;
 }
 
-.portfolio-loader {
-  position: fixed;
-  z-index: 9999;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 1.2rem;
-  background: #05070f;
-  color: var(--portfolio-glow, #c9d6ff);
-  inset: 0;
-  transition:
-    opacity 700ms cubic-bezier(0.7, 0, 0.3, 1),
-    transform 700ms cubic-bezier(0.7, 0, 0.3, 1),
-    visibility 0s linear 700ms;
-}
-
-.portfolio-loader.is-done {
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(-100%);
-}
-
-.portfolio-loader > span {
-  font-family: var(--font-mono);
-  font-size: clamp(2.5rem, 8vw, 5rem);
-  letter-spacing: -0.07em;
-}
-
-.portfolio-loader > i {
-  width: min(220px, 42vw);
-  height: 1px;
-  background: var(--portfolio-accent, #8fa8e8);
-  transform-origin: left center;
-}
-
 .portfolio-cursor {
   position: fixed;
   z-index: 10000;

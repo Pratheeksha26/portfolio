@@ -43,7 +43,15 @@ export function ProjectsSection({
                 key={`${project.slug}-${index}`}
                 aria-hidden={duplicate || undefined}
               >
-                <img src={cover} alt="" loading="lazy" aria-hidden="true" />
+                <img
+                  src={cover}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width={720}
+                  height={400}
+                  aria-hidden="true"
+                />
                 <p className="project-reel-category">{project.category}</p>
                 <h3>{project.title}</h3>
                 <p className="project-reel-summary">
@@ -118,6 +126,9 @@ export function ProjectsSection({
                       alt=""
                       className="project-cover"
                       loading="lazy"
+                      decoding="async"
+                      width={720}
+                      height={400}
                     />
                   )}
                   <span className="project-cover-arrow">
