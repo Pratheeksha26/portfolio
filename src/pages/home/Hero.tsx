@@ -99,7 +99,7 @@ export function Hero({
         </div>
       </div>
       <RobotDock className="dock-hero" />
-      <a className="scroll-cue" href="#about" aria-label="Scroll to About">
+      <a className="scroll-cue" href="#about" aria-label="Scroll to explore">
         <span>Scroll to explore</span>
         <ArrowDown size={15} aria-hidden="true" />
       </a>

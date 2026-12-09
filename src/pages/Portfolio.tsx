@@ -4,6 +4,7 @@ import { scheduleRobotPreload, useGraphicsTier } from "@/lib/3d";
 import { updatePointerMetrics, updateScrollMetrics } from "@/lib/scrollState";
 import { useReducedMotion } from "framer-motion";
 import { HomeContent } from "./home/HomeContent";
+import { usePlainViewPreference } from "@/lib/plain-view";
 
 const Stage = lazy(() => import("@/components/three/Stage"));
 
@@ -11,11 +12,9 @@ export default function Portfolio() {
   const tier = useGraphicsTier();
   const [stageReady, setStageReady] = useState(false);
   const prefersReducedMotion = useReducedMotion();
-  const plainParam =
-    typeof window !== "undefined" &&
-    new URLSearchParams(window.location.search).get("view") === "plain";
+  const [plainViewPreference] = usePlainViewPreference();
   const plainView = Boolean(
-    prefersReducedMotion || tier === "off" || plainParam,
+    prefersReducedMotion || tier === "off" || plainViewPreference,
   );
 
   useEffect(() => {

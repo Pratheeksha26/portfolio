@@ -40,6 +40,11 @@
   background: #c9d6ff16;
 }
 
+.portfolio-cursor.is-hidden,
+.portfolio-cursor.is-disabled {
+  opacity: 0;
+}
+
 .portfolio-main {
   position: relative;
   z-index: 1;

@@ -1,9 +1,11 @@
 import { Github, Linkedin, Mail, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { toggle3DEffects, useGraphicsTier } from "@/lib/3d";
+import { usePlainViewPreference } from "@/lib/plain-view";
 
 export function Footer() {
   const tier = useGraphicsTier();
+  const [plainView, setPlainView] = usePlainViewPreference();
 
   const handleToggle3D = () => {
     const next = toggle3DEffects();
@@ -20,7 +22,17 @@ export function Footer() {
           <span>Built with React, Tailwind, and three.js</span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => setPlainView(!plainView)}
+            aria-label="Plain view / Reduce motion"
+            aria-pressed={plainView}
+            className="inline-flex items-center gap-1.5 h-11 px-3.5 rounded-full border border-border bg-card/60 text-xs font-mono text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
+          >
+            <span>Plain view / Reduce motion</span>
+            <span aria-hidden="true">{plainView ? "On" : "Off"}</span>
+          </button>
           <button
             type="button"
             onClick={handleToggle3D}
@@ -28,7 +40,9 @@ export function Footer() {
             className="inline-flex items-center gap-1.5 h-11 px-3.5 rounded-full border border-border bg-card/60 text-xs font-mono text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
           >
             <Sparkles size={13} aria-hidden="true" />
-            <span>3D: {tier === "off" ? "Off" : tier === "lite" ? "Lite" : "On"}</span>
+            <span>
+              3D: {tier === "off" ? "Off" : tier === "lite" ? "Lite" : "On"}
+            </span>
           </button>
           <a
             href="https://github.com/Pratheeksha26"
