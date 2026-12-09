@@ -1,7 +1,7 @@
 export interface HackathonEntry {
   name: string;
   organizer: string;
-  year?: string; // TODO(pratheeksha): Confirm exact year for each hackathon
+  year: string;
   result: string;
   projectTitle: string;
   summary: string;
@@ -13,6 +13,7 @@ export const HACKATHONS: HackathonEntry[] = [
   {
     name: "CodeSprint (32-hour hackathon)",
     organizer: "St. Aloysius University",
+    year: "2025",
     result: "Top 5 Finalist",
     projectTitle: "Salus",
     summary:
@@ -23,6 +24,7 @@ export const HACKATHONS: HackathonEntry[] = [
   {
     name: "CodeSprint (32-hour hackathon)",
     organizer: "St. Aloysius University · Team Ciphera",
+    year: "2026",
     result: "Participant",
     projectTitle: "Food Connect",
     summary:
@@ -33,6 +35,7 @@ export const HACKATHONS: HackathonEntry[] = [
   {
     name: "MSME Hackathon",
     organizer: "Ministry of MSME, Govt. of India",
+    year: "2023",
     result: "Phase 2 Finalist (Bangalore)",
     projectTitle: "Public Transport Safety CV",
     summary:

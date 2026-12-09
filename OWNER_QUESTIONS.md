@@ -38,11 +38,6 @@ projects that have them.
 
 ## Dates and verification links
 
-- **Hackathon years:** What is the exact year for each entry?
-  - CodeSprint — Salus, Top 5 Finalist (St. Aloysius University)
-  - CodeSprint — Food Connect, Participant (St. Aloysius University · Team
-    Ciphera)
-  - MSME Hackathon — Public Transport Safety CV, Phase 2 Finalist (Bangalore)
 - **AI & Neural Process Fundamentals certificate:** The current Credly URL
   ends with the partial badge identifier `27da7e5c-c256-`. Please provide the
   full verification URL.
