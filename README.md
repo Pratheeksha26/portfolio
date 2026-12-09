@@ -48,13 +48,15 @@ pnpm check:text # Verify visible copy against project data (requires a built pre
 pnpm check      # Run typecheck, project checks, build, and text parity with a temporary preview
 ```
 
-Install Playwright's browser once before running checks locally:
+Install Playwright's Chromium browser before running `pnpm check:text` directly:
 
 ```bash
 pnpm exec playwright install chromium
 ```
 
 `pnpm check` rebuilds `dist/`, starts a temporary preview on an available local port, runs text parity, and shuts the preview down. To run `pnpm check:text` by itself, build first and serve the production output with `pnpm serve`; set `BASE_URL` if the preview uses a different address. GitHub Actions installs Chromium with its system dependencies and runs the same text-parity check against a preview server.
+
+For a standalone preview on the CI check's explicit address, use `pnpm serve --host 127.0.0.1 --port 4173` (without an extra `--` before the flags).
 
 The dev and preview servers bind to localhost by default. To expose them to a trusted hosted development environment, set `EXPOSE_DEV=1` before `pnpm dev` or `pnpm serve` (PowerShell: `$env:EXPOSE_DEV="1"; pnpm dev`).
 
