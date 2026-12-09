@@ -72,14 +72,13 @@ public/
   sitemap.xml
 src/
   components/
-  film/                 # Film-stage components retained for future experiments
     layout/              # Navbar, Footer
-    ui/                  # Button, CommandPalette, Reveal, ScrollProgress, Section, Radix primitives
-  three/               # Stage, FlyingRobot, BackgroundField, MorphingField, SkillsConstellation
-  data/                  # Typed content arrays (projects, projectinfo, robotBeats, experience, education, skills, hackathons, certificates)
+    three/               # Stage, FlyingRobot, BackgroundField, MorphingField
+    ui/                  # Button, CommandPalette, Reveal, ScrollProgress, Section
+  data/                  # Typed content (projects, projectinfo, experience, education, skills, hackathons, certificates)
   lib/                   # 3D tier/model helpers, scrollState, stageState, utils
   pages/                 # Portfolio, ProjectCaseStudy, NotFound
-  story/                 # Main scrolling portfolio content
+  story/                 # Main portfolio content
   App.tsx
   index.css              # Theme tokens & typography scale
   main.tsx
@@ -90,10 +89,10 @@ vercel.json              # SPA fallback rewrites for /projects/:slug
 
 ## Adding or Updating a Project
 
-1. Edit `src/data/projects.ts` and add or update a `Project` entry in `PROJECTS`.
-2. Add detailed case-study fields (overview, features, architecture, challenges, decisions, metrics, gallery, timeline, learnings, nextSteps) in `src/data/projectinfo.ts` keyed by `slug` (see `PROJECTINFO_GUIDE.md`).
+1. Add or update the card metadata entry in `src/data/projects.ts`.
+2. Add detailed case-study fields (overview, features, architecture, challenges, decisions, metrics, gallery, timeline, learnings, nextSteps), links, and cover media in `src/data/projectinfo.ts` keyed by `slug` (see `PROJECTINFO_GUIDE.md`).
 3. Add screenshots/videos under `public/projects/` or `public/demos/`, and architecture diagrams under `public/diagrams/<slug>.svg`.
-4. Add or update `media.cover` in `src/data/projects.ts`; all projects appear in the home-page work reel and project grid. The `featured` flag remains for the retained film-stage experiment.
+4. The home-page work reel and project grid use the card metadata; `featured` controls project emphasis.
 5. Run `pnpm check:projects` to validate slugs, URLs, alt text, and `public/` file paths.
 6. Add any new `/projects/<slug>` URL to `public/sitemap.xml`.
 
