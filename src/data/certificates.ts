@@ -14,13 +14,12 @@ export interface AwardEntry {
 
 export const CERTIFICATES: CertificateEntry[] = [
   {
-    title: "AI & Neural Process Fundamentals",
-    issuer: "IBM",
-    date: "Jan 2026",
-    summary:
-      "Supervised learning architectures, neural network workflows, and applied NLP.",
-    // TODO(pratheeksha): Confirm full Credly badge UUID (this URL looks truncated)
-    verifyUrl: "https://www.credly.com/badges/27da7e5c-c256-",
+    title: "Artificial Intelligence Fundamentals",
+    issuer: "IBM SkillsBuild",
+    date: "2026",
+    summary: "Foundational artificial intelligence training from IBM SkillsBuild.",
+    verifyUrl:
+      "https://www.credly.com/badges/27da7e5c-c256-49e9-bcc7-3c697197459b",
   },
   {
     title: "Computational Cyber Security",
