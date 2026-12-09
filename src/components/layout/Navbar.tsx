@@ -28,7 +28,10 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [location, setLocation] = useLocation();
   const lenis = useLenis();
-  const { setOpen: setCommandOpen } = useCommandPalette();
+  const {
+    setOpen: setCommandOpen,
+    preload: preloadCommandPalette,
+  } = useCommandPalette();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -169,6 +172,8 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setCommandOpen(true)}
+              onMouseEnter={preloadCommandPalette}
+              onFocus={preloadCommandPalette}
               aria-label="Open command palette"
               className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-border bg-card/60 text-xs font-mono text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
             >

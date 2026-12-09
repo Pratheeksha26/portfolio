@@ -1,17 +1,35 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { lazy, useEffect, useState, useSyncExternalStore } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { stageState, subscribeStageState } from "@/lib/stageState";
 import { About } from "./About";
-import { CertificatesSection } from "./CertificatesSection";
-import { ContactSection } from "./ContactSection";
+import { DeferredSection } from "./DeferredSection";
 import { EducationSection } from "./EducationSection";
 import { ExperienceSection } from "./ExperienceSection";
-import { HackathonsSection } from "./HackathonsSection";
 import { Hero } from "./Hero";
 import { Manifesto } from "./Manifesto";
 import { ProjectsSection } from "./ProjectsSection";
 import { ScrollHud } from "./ScrollHud";
-import { SkillsSection } from "./SkillsSection";
+
+const LazySkillsSection = lazy(() =>
+  import("./SkillsSection").then((module) => ({
+    default: module.SkillsSection,
+  })),
+);
+const LazyHackathonsSection = lazy(() =>
+  import("./HackathonsSection").then((module) => ({
+    default: module.HackathonsSection,
+  })),
+);
+const LazyCertificatesSection = lazy(() =>
+  import("./CertificatesSection").then((module) => ({
+    default: module.CertificatesSection,
+  })),
+);
+const LazyContactSection = lazy(() =>
+  import("./ContactSection").then((module) => ({
+    default: module.ContactSection,
+  })),
+);
 
 export function HomeContent() {
   const [headlineIndex, setHeadlineIndex] = useState(0);
@@ -22,7 +40,6 @@ export function HomeContent() {
   );
 
   useEffect(() => {
-    const elements = document.querySelectorAll<HTMLElement>(".reveal");
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -33,8 +50,28 @@ export function HomeContent() {
       },
       { threshold: 0.12 },
     );
-    elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    const observeReveals = (root: ParentNode) => {
+      root.querySelectorAll<HTMLElement>(".reveal").forEach((element) => {
+        observer.observe(element);
+      });
+    };
+    observeReveals(document);
+    const mutations = new MutationObserver((records) => {
+      for (const record of records) {
+        record.addedNodes.forEach((node) => {
+          if (node instanceof HTMLElement) {
+            if (node.matches(".reveal")) observer.observe(node);
+            observeReveals(node);
+          }
+        });
+      }
+    });
+    const main = document.querySelector(".portfolio-main");
+    if (main) mutations.observe(main, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+      mutations.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -62,11 +99,35 @@ export function HomeContent() {
         <Manifesto manifestoText={manifestoText} />
         <ProjectsSection includeProjectDetails={includeProjectDetails} />
         <ExperienceSection includeProjectDetails={includeProjectDetails} />
-        <SkillsSection includeProjectDetails={includeProjectDetails} />
+        <DeferredSection
+          id="skills"
+          label="Skills"
+          eager={includeProjectDetails}
+        >
+          <LazySkillsSection includeProjectDetails={includeProjectDetails} />
+        </DeferredSection>
         <EducationSection />
-        <HackathonsSection />
-        <CertificatesSection />
-        <ContactSection />
+        <DeferredSection
+          id="hackathons"
+          label="Hackathons"
+          eager={includeProjectDetails}
+        >
+          <LazyHackathonsSection />
+        </DeferredSection>
+        <DeferredSection
+          id="certificates"
+          label="Certificates"
+          eager={includeProjectDetails}
+        >
+          <LazyCertificatesSection />
+        </DeferredSection>
+        <DeferredSection
+          id="contact"
+          label="Contact"
+          eager={includeProjectDetails}
+        >
+          <LazyContactSection />
+        </DeferredSection>
       </main>
       <Footer />
     </div>
