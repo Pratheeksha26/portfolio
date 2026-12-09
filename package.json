@@ -3,13 +3,18 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "dev": "vite --config vite.config.ts --host 0.0.0.0",
+    "dev": "vite --config vite.config.ts",
     "build": "vite build --config vite.config.ts && tsx scripts/prerender.ts",
-    "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
+    "serve": "vite preview --config vite.config.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "check:projects": "node scripts/check-projectinfo.ts",
+    "check:projects": "tsx scripts/check-projectinfo.ts",
     "check:text": "tsx scripts/check-text-parity.ts",
+    "check": "pnpm typecheck && pnpm check:projects && pnpm build && pnpm check:text",
     "capture:qa": "tsx scripts/capture-qa.ts"
   },
   "dependencies": {

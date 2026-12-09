@@ -7,6 +7,7 @@ import fs from "node:fs";
 
 const rawPort = process.env.PORT || "5173";
 const port = Number(rawPort);
+const exposeDev = process.env.EXPOSE_DEV === "1";
 const resumeAvailable = fs.existsSync(
   path.resolve(process.cwd(), "public/resume.pdf"),
 );
@@ -61,12 +62,10 @@ export default defineConfig({
   },
   server: {
     port,
-    host: "0.0.0.0",
-    allowedHosts: true,
+    ...(exposeDev ? { host: "0.0.0.0", allowedHosts: true } : {}),
   },
   preview: {
     port,
-    host: "0.0.0.0",
-    allowedHosts: true,
+    ...(exposeDev ? { host: "0.0.0.0", allowedHosts: true } : {}),
   },
 });

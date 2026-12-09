@@ -52,7 +52,7 @@ const sourceStrings = collectStrings({
   skills: SKILL_GROUPS,
 });
 
-const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:4173";
+const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:5173";
 
 try {
   const browser = await chromium.launch({ headless: true });
