@@ -6,11 +6,32 @@ const errors: string[] = [];
 const publicDir = path.resolve(process.cwd(), "public");
 const projectsSource = fs.readFileSync(
   path.resolve(process.cwd(), "src/data/projects.ts"),
-  "utf8"
+  "utf8",
+);
+const projectInfoSource = fs.readFileSync(
+  path.resolve(process.cwd(), "src/data/projectinfo.ts"),
+  "utf8",
 );
 const knownSlugs = new Set(
-  Array.from(projectsSource.matchAll(/slug:\s*"([^"]+)"/g)).map((m) => m[1])
+  Array.from(projectsSource.matchAll(/slug:\s*"([^"]+)"/g)).map(
+    (match) => match[1],
+  ),
 );
+
+for (const slug of knownSlugs) {
+  if (!PROJECT_INFO[slug]) {
+    errors.push(`PROJECTS["${slug}"]: missing PROJECT_INFO entry`);
+  }
+}
+
+for (const [file, source] of [
+  ["src/data/projects.ts", projectsSource],
+  ["src/data/projectinfo.ts", projectInfoSource],
+] as const) {
+  if (/TODO/i.test(source)) {
+    errors.push(`${file}: TODO text is not allowed`);
+  }
+}
 
 function checkNonEmptyString(val: unknown, label: string) {
   if (typeof val === "string" && val.trim().length === 0) {
@@ -45,10 +66,14 @@ function checkPublicFile(webPath: string, label: string) {
 
 for (const [key, info] of Object.entries(PROJECT_INFO)) {
   if (key !== info.slug) {
-    errors.push(`PROJECT_INFO["${key}"]: key does not match info.slug "${info.slug}"`);
+    errors.push(
+      `PROJECT_INFO["${key}"]: key does not match info.slug "${info.slug}"`,
+    );
   }
   if (!knownSlugs.has(info.slug)) {
-    errors.push(`PROJECT_INFO["${key}"]: unknown slug "${info.slug}" (missing from PROJECTS)`);
+    errors.push(
+      `PROJECT_INFO["${key}"]: unknown slug "${info.slug}" (missing from PROJECTS)`,
+    );
   }
 
   checkNonEmptyString(info.tagline, `${key}.tagline`);
@@ -58,10 +83,16 @@ for (const [key, info] of Object.entries(PROJECT_INFO)) {
   checkNonEmptyString(info.duration, `${key}.duration`);
   checkNonEmptyString(info.year, `${key}.year`);
 
+  if (info.media?.cover) {
+    checkPublicFile(info.media.cover, `${key}.media.cover`);
+  }
   if (info.architecture?.diagram) {
     checkPublicFile(info.architecture.diagram, `${key}.architecture.diagram`);
   }
-  checkNonEmptyString(info.architecture?.description, `${key}.architecture.description`);
+  checkNonEmptyString(
+    info.architecture?.description,
+    `${key}.architecture.description`,
+  );
 
   info.gallery?.forEach((item, idx) => {
     if (!item.alt || item.alt.trim().length === 0) {
@@ -72,10 +103,14 @@ for (const [key, info] of Object.entries(PROJECT_INFO)) {
   });
 
   if (info.links) {
-    if (info.links.github !== undefined) checkUrl(info.links.github, `${key}.links.github`);
-    if (info.links.live !== undefined) checkUrl(info.links.live, `${key}.links.live`);
-    if (info.links.demoVideo !== undefined) checkUrl(info.links.demoVideo, `${key}.links.demoVideo`);
-    if (info.links.paper !== undefined) checkUrl(info.links.paper, `${key}.links.paper`);
+    if (info.links.github !== undefined)
+      checkUrl(info.links.github, `${key}.links.github`);
+    if (info.links.live !== undefined)
+      checkUrl(info.links.live, `${key}.links.live`);
+    if (info.links.demoVideo !== undefined)
+      checkUrl(info.links.demoVideo, `${key}.links.demoVideo`);
+    if (info.links.paper !== undefined)
+      checkUrl(info.links.paper, `${key}.links.paper`);
     info.links.other?.forEach((other, idx) => {
       checkNonEmptyString(other.label, `${key}.links.other[${idx}].label`);
       checkUrl(other.url, `${key}.links.other[${idx}].url`);
@@ -103,8 +138,12 @@ for (const [key, info] of Object.entries(PROJECT_INFO)) {
     checkNonEmptyString(m.value, `${key}.metrics[${idx}].value`);
     checkNonEmptyString(m.note, `${key}.metrics[${idx}].note`);
   });
-  info.learnings?.forEach((l, idx) => checkNonEmptyString(l, `${key}.learnings[${idx}]`));
-  info.nextSteps?.forEach((n, idx) => checkNonEmptyString(n, `${key}.nextSteps[${idx}]`));
+  info.learnings?.forEach((l, idx) =>
+    checkNonEmptyString(l, `${key}.learnings[${idx}]`),
+  );
+  info.nextSteps?.forEach((n, idx) =>
+    checkNonEmptyString(n, `${key}.nextSteps[${idx}]`),
+  );
 }
 
 if (errors.length > 0) {
@@ -114,5 +153,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Verified ${Object.keys(PROJECT_INFO).length} projectinfo entries against ${knownSlugs.size} projects.`
+  `Verified ${Object.keys(PROJECT_INFO).length} projectinfo entries against ${knownSlugs.size} projects.`,
 );

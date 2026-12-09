@@ -1,12 +1,10 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { scheduleRobotPreload, useGraphicsTier } from "@/lib/3d";
-import {
-  updatePointerMetrics,
-  updateScrollMetrics,
-} from "@/lib/scrollState";
+import { updatePointerMetrics, updateScrollMetrics } from "@/lib/scrollState";
 import { useReducedMotion } from "framer-motion";
-import { PlainView } from "@/story/PlainView";
+import { HomeContent } from "./home/HomeContent";
+import { usePlainViewPreference } from "@/lib/plain-view";
 
 const Stage = lazy(() => import("@/components/three/Stage"));
 
@@ -14,10 +12,23 @@ export default function Portfolio() {
   const tier = useGraphicsTier();
   const [stageReady, setStageReady] = useState(false);
   const prefersReducedMotion = useReducedMotion();
-  const plainParam =
-    typeof window !== "undefined" &&
-    new URLSearchParams(window.location.search).get("view") === "plain";
-  const plainView = Boolean(prefersReducedMotion || tier === "off" || plainParam);
+  const [plainViewPreference] = usePlainViewPreference();
+  const plainView = Boolean(
+    prefersReducedMotion || tier === "off" || plainViewPreference,
+  );
+
+  useEffect(() => {
+    const targetId = decodeURIComponent(window.location.hash.slice(1));
+    if (!targetId) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView({
+        behavior: "instant",
+        block: "start",
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     let previousY = window.scrollY;
@@ -37,7 +48,7 @@ export default function Portfolio() {
           scrollY,
           maxScroll,
           velocity,
-          scrollY > previousY ? 1 : scrollY < previousY ? -1 : 0
+          scrollY > previousY ? 1 : scrollY < previousY ? -1 : 0,
         );
         previousY = scrollY;
         previousTime = now;
@@ -47,7 +58,7 @@ export default function Portfolio() {
     const updatePointer = (event: PointerEvent) => {
       updatePointerMetrics(
         (event.clientX / window.innerWidth) * 2 - 1,
-        1 - (event.clientY / window.innerHeight) * 2
+        1 - (event.clientY / window.innerHeight) * 2,
       );
     };
 
@@ -107,7 +118,7 @@ export default function Portfolio() {
       </a>
       <Navbar />
       <div id="main-content">
-        <PlainView />
+        <HomeContent />
       </div>
     </div>
   );

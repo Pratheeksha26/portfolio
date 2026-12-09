@@ -34,8 +34,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
     summary:
       "Developed supervised learning and NLP pipelines for consumer review analytics.",
     bullets: [
-      // TODO(pratheeksha): Confirm dataset size, split, and evaluation setup for 91.2% validation accuracy
-      "Built a sentiment classification model for e-commerce reviews (reported 91.2% validation accuracy).",
+      "Built and evaluated e-commerce review sentiment classifiers, with Logistic Regression reaching 90.90% accuracy on 7,042 test reviews.",
       "Benchmarked ensemble classifiers and integrated the selected model into a backend workflow.",
       "Automated preprocessing steps including text cleaning, feature extraction, and class weighting.",
     ],

@@ -3,7 +3,9 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
+  type RefObject,
   type ReactNode,
 } from "react";
 import { Command } from "cmdk";
@@ -32,6 +34,7 @@ import { PROJECTS } from "@/data/projects";
 import { PROJECT_INFO } from "@/data/projectinfo";
 import { toggle3DEffects, useGraphicsTier } from "@/lib/3d";
 import { triggerRobotBarrelRoll } from "@/lib/stageState";
+import { usePlainViewPreference } from "@/lib/plain-view";
 
 interface CommandPaletteContextValue {
   open: boolean;
@@ -39,13 +42,15 @@ interface CommandPaletteContextValue {
 }
 
 const CommandPaletteContext = createContext<CommandPaletteContextValue | null>(
-  null
+  null,
 );
 
 export function useCommandPalette() {
   const ctx = useContext(CommandPaletteContext);
   if (!ctx) {
-    throw new Error("useCommandPalette must be used within CommandPaletteProvider");
+    throw new Error(
+      "useCommandPalette must be used within CommandPaletteProvider",
+    );
   }
   return ctx;
 }
@@ -62,23 +67,45 @@ const SECTIONS = [
 ];
 
 export function CommandPaletteProvider({ children }: { children: ReactNode }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpenState] = useState(false);
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
+
+  const captureFocus = useCallback(() => {
+    const activeElement = document.activeElement;
+    restoreFocusRef.current =
+      activeElement instanceof HTMLElement ? activeElement : null;
+  }, []);
+
+  const setOpen = useCallback(
+    (next: boolean) => {
+      if (next) captureFocus();
+      setOpenState(next);
+    },
+    [captureFocus],
+  );
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setOpen((prev) => !prev);
+        setOpenState((previous) => {
+          if (!previous) captureFocus();
+          return !previous;
+        });
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [captureFocus]);
 
   return (
     <CommandPaletteContext.Provider value={{ open, setOpen }}>
       {children}
-      <CommandPalette open={open} onOpenChange={setOpen} />
+      <CommandPalette
+        open={open}
+        onOpenChange={setOpen}
+        restoreFocusRef={restoreFocusRef}
+      />
     </CommandPaletteContext.Provider>
   );
 }
@@ -86,13 +113,16 @@ export function CommandPaletteProvider({ children }: { children: ReactNode }) {
 function CommandPalette({
   open,
   onOpenChange,
+  restoreFocusRef,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  restoreFocusRef: RefObject<HTMLElement | null>;
 }) {
   const [location, setLocation] = useLocation();
   const lenis = useLenis();
   const tier = useGraphicsTier();
+  const [plainView, setPlainView] = usePlainViewPreference();
 
   useEffect(() => {
     if (!lenis) return;
@@ -113,9 +143,8 @@ function CommandPalette({
           lenis.scrollTo(target, { offset: -84 });
         } else {
           target.scrollIntoView({
-            behavior: window.matchMedia(
-              "(prefers-reduced-motion: reduce)"
-            ).matches
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+              .matches
               ? "auto"
               : "smooth",
           });
@@ -129,7 +158,7 @@ function CommandPalette({
         window.setTimeout(jump, 40);
       }
     },
-    [lenis, location, onOpenChange, setLocation]
+    [lenis, location, onOpenChange, setLocation],
   );
 
   const openProject = useCallback(
@@ -137,7 +166,7 @@ function CommandPalette({
       onOpenChange(false);
       setLocation(`/projects/${slug}`);
     },
-    [onOpenChange, setLocation]
+    [onOpenChange, setLocation],
   );
 
   const copyEmail = useCallback(async () => {
@@ -155,7 +184,7 @@ function CommandPalette({
       onOpenChange(false);
       window.open(url, "_blank", "noopener,noreferrer");
     },
-    [onOpenChange]
+    [onOpenChange],
   );
 
   const flyRobotHome = useCallback(() => {
@@ -171,9 +200,24 @@ function CommandPalette({
     toast.success(next ? "3D effects enabled" : "3D effects paused");
   }, [onOpenChange]);
 
+  const handleTogglePlainView = useCallback(() => {
+    onOpenChange(false);
+    setPlainView(!plainView);
+  }, [onOpenChange, plainView, setPlainView]);
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="p-0 overflow-hidden bg-card border-border max-w-xl shadow-2xl">
+      <DialogContent
+        className="p-0 overflow-hidden bg-card border-border max-w-xl shadow-2xl"
+        onCloseAutoFocus={(event) => {
+          const target = restoreFocusRef.current;
+          restoreFocusRef.current = null;
+          if (target?.isConnected) {
+            event.preventDefault();
+            target.focus();
+          }
+        }}
+      >
         <DialogTitle className="sr-only">Command palette</DialogTitle>
         <DialogDescription className="sr-only">
           Jump to sections, open project case studies, or copy contact links.
@@ -279,6 +323,17 @@ function CommandPalette({
               </Command.Item>
 
               <Command.Item
+                value="toggle plain view reduce motion"
+                onSelect={handleTogglePlainView}
+                className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm text-foreground/90 cursor-pointer aria-selected:bg-secondary aria-selected:text-primary"
+              >
+                <span>Plain view / Reduce motion</span>
+                <span className="text-xs font-mono text-muted-foreground">
+                  {plainView ? "On" : "Off"}
+                </span>
+              </Command.Item>
+
+              <Command.Item
                 value="copy email pratheeksha2606@gmail.com"
                 onSelect={copyEmail}
                 className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-foreground/90 cursor-pointer aria-selected:bg-secondary aria-selected:text-primary"
@@ -301,7 +356,9 @@ function CommandPalette({
 
               <Command.Item
                 value="open github profile"
-                onSelect={() => openExternal("https://github.com/Pratheeksha26")}
+                onSelect={() =>
+                  openExternal("https://github.com/Pratheeksha26")
+                }
                 className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm text-foreground/90 cursor-pointer aria-selected:bg-secondary aria-selected:text-primary"
               >
                 <span className="flex items-center gap-3">
@@ -314,7 +371,9 @@ function CommandPalette({
               <Command.Item
                 value="open linkedin profile"
                 onSelect={() =>
-                  openExternal("https://www.linkedin.com/in/pratheeksha-89b02b259")
+                  openExternal(
+                    "https://www.linkedin.com/in/pratheeksha-89b02b259",
+                  )
                 }
                 className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm text-foreground/90 cursor-pointer aria-selected:bg-secondary aria-selected:text-primary"
               >

@@ -16,7 +16,24 @@ function collectStrings(value: unknown, out: string[] = []): string[] {
     value.forEach((item) => collectStrings(item, out));
   } else if (value && typeof value === "object") {
     Object.entries(value).forEach(([key, item]) => {
-      if (!["icon", "slug", "link", "src", "diagram", "media", "cover", "gallery", "verifyUrl", "github", "live", "demoVideo", "paper"].includes(key)) {
+      if (
+        ![
+          "icon",
+          "slug",
+          "link",
+          "src",
+          "diagram",
+          "media",
+          "cover",
+          "gallery",
+          "verifyUrl",
+          "github",
+          "live",
+          "demoVideo",
+          "paper",
+          "gesture",
+        ].includes(key)
+      ) {
         collectStrings(item, out);
       }
     });
@@ -35,18 +52,20 @@ const sourceStrings = collectStrings({
   skills: SKILL_GROUPS,
 });
 
-const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:4173";
+const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:5173";
 
 try {
   const browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 720 },
+  });
   await page.goto(`${baseUrl}/?view=plain`, { waitUntil: "networkidle" });
   const bodyText = await page.locator("body").innerText();
   await browser.close();
 
   const normalizedBody = bodyText.toLocaleLowerCase();
   const missing = [...new Set(sourceStrings)].filter(
-    (text) => !normalizedBody.includes(text.toLocaleLowerCase())
+    (text) => !normalizedBody.includes(text.toLocaleLowerCase()),
   );
   if (missing.length > 0) {
     console.error("Text parity failed:");
@@ -57,7 +76,9 @@ try {
     console.error("Text parity failed: TODO text is visible.");
     process.exit(1);
   }
-  console.log(`Verified text parity for ${sourceStrings.length} source strings in Plain view.`);
+  console.log(
+    `Verified text parity for ${sourceStrings.length} source strings in Plain view.`,
+  );
 } catch (error) {
   console.error("Text parity check could not run.");
   console.error(error instanceof Error ? error.message : String(error));

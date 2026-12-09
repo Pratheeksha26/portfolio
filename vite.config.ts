@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import type { Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
@@ -6,22 +7,48 @@ import fs from "node:fs";
 
 const rawPort = process.env.PORT || "5173";
 const port = Number(rawPort);
-const resumeAvailable = fs.existsSync(path.resolve(process.cwd(), "public/resume.pdf"));
-const profileAvailable = fs.existsSync(path.resolve(process.cwd(), "public/profile.jpg"));
+const exposeDev = process.env.EXPOSE_DEV === "1";
+const resumeAvailable = fs.existsSync(
+  path.resolve(process.cwd(), "public/resume.pdf"),
+);
+const profileAvailable = fs.existsSync(
+  path.resolve(process.cwd(), "public/profile.jpg"),
+);
 
 if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
+
+const prerenderedProjectPreview: Plugin = {
+  name: "prerendered-project-preview",
+  configurePreviewServer(server) {
+    server.middlewares.use((request, response, next) => {
+      const pathname = request.url?.split("?")[0] ?? "";
+      const match = pathname.match(/^\/projects\/([a-z0-9-]+)$/);
+      if (!match) return next();
+
+      const outputRoot = path.resolve(process.cwd(), "dist", "projects");
+      const htmlPath = path.resolve(outputRoot, match[1], "index.html");
+      if (
+        !htmlPath.startsWith(`${outputRoot}${path.sep}`) ||
+        !fs.existsSync(htmlPath)
+      ) {
+        return next();
+      }
+
+      response.statusCode = 200;
+      response.setHeader("Content-Type", "text/html; charset=utf-8");
+      response.end(fs.readFileSync(htmlPath));
+    });
+  },
+};
 
 export default defineConfig({
   define: {
     __RESUME_AVAILABLE__: JSON.stringify(resumeAvailable),
     __PROFILE_AVAILABLE__: JSON.stringify(profileAvailable),
   },
-  plugins: [
-    react(),
-    tailwindcss(),
-  ],
+  plugins: [react(), tailwindcss(), prerenderedProjectPreview],
   resolve: {
     alias: {
       "@": path.resolve(process.cwd(), "src"),
@@ -35,12 +62,10 @@ export default defineConfig({
   },
   server: {
     port,
-    host: "0.0.0.0",
-    allowedHosts: true,
+    ...(exposeDev ? { host: "0.0.0.0", allowedHosts: true } : {}),
   },
   preview: {
     port,
-    host: "0.0.0.0",
-    allowedHosts: true,
+    ...(exposeDev ? { host: "0.0.0.0", allowedHosts: true } : {}),
   },
 });
