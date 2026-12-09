@@ -106,12 +106,12 @@ export const PROJECTS: Project[] = [
     slug: "movie-recommendation-system",
     title: "Movie Recommendation System",
     summary:
-      "Content-based recommendation engine computing TF-IDF vectors and cosine similarity across movie metadata to surface related titles.",
+      "Python project using the Close Match algorithm to handle title typos and suggest movies tailored to user choices.",
     year: "2024",
     role: "Academic Project",
     category: "AI/ML",
     featured: false,
-    tags: ["Python", "TF-IDF", "Cosine Similarity", "Pandas"],
+    tags: ["Python", "Close Match Algorithm"],
     links: {
       github: "https://github.com/Pratheeksha26/Ybi_foundation_project",
     },
@@ -133,7 +133,7 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/Pratheeksha26/tailorservice",
     },
     media: {
-      cover: "/projects/tailor-service.svg",
+      cover: "/projects/tailor-service.png",
     },
   },
   {
@@ -150,7 +150,7 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/Pratheeksha26/GrievanceTracker",
     },
     media: {
-      cover: "/projects/grievance-tracker.svg",
+      cover: "/projects/grievance-tracker.png",
     },
   },
 ];

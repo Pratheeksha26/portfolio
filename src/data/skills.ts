@@ -120,10 +120,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
         usedIn: { label: "Multi-Modal RAG", slug: "multimodal-rag-system" },
       },
       {
-        name: "TF-IDF & Cosine Similarity",
-        usedIn: { label: "Movie RecSys", slug: "movie-recommendation-system" },
-      },
-      {
         name: "SQL Server",
         usedIn: { label: "Grievance Tracker", slug: "grievance-tracker" },
       },

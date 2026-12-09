@@ -1,4 +1,5 @@
 import { existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -174,7 +175,7 @@ rootHtml = setMeta(
   new URL(SITE_IMAGE, `${SITE_URL}/`).href,
 );
 rootHtml = setJsonLd(rootHtml, "person-jsonld", personJsonLd());
-rootHtml = setNoscript(rootHtml).replaceAll("__SITE_URL__", SITE_URL);
+rootHtml = setNoscript(rootHtml);
 await writeFile(path.join(dist, "index.html"), rootHtml);
 
 for (const project of PROJECTS) {
@@ -225,23 +226,44 @@ for (const project of PROJECTS) {
   await writeFile(output, html);
 }
 
-const lastmod = new Date().toISOString().slice(0, 10);
+function lastCommitDate(paths: string[]): string | undefined {
+  try {
+    const date = execFileSync(
+      "git",
+      ["log", "-1", "--format=%cs", "--", ...paths],
+      { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
+    ).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+const homeLastmod = lastCommitDate(["src/data", "src/pages/home"]);
+const projectsLastmod = lastCommitDate([
+  "src/data/projectinfo.ts",
+  "src/data/projects.ts",
+]);
 const sitemapUrls = [
-  `${SITE_URL}/`,
-  ...PROJECTS.map((project) => `${SITE_URL}/projects/${project.slug}`),
+  { url: `${SITE_URL}/`, lastmod: homeLastmod },
+  ...PROJECTS.map((project) => ({
+    url: `${SITE_URL}/projects/${project.slug}`,
+    lastmod: projectsLastmod,
+  })),
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapUrls.map((url) => `  <url><loc>${escapeHtml(url)}</loc><lastmod>${lastmod}</lastmod></url>`).join("\n")}
+${sitemapUrls.map(({ url, lastmod }) => `  <url><loc>${escapeHtml(url)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`).join("\n")}
 </urlset>
 `;
 await writeFile(path.join(dist, "sitemap.xml"), sitemap);
 
 const robotsPath = path.join(dist, "robots.txt");
-const robots = (await readFile(robotsPath, "utf8")).replaceAll(
-  "__SITE_URL__",
-  SITE_URL,
-);
+const robots = `User-agent: *
+Allow: /
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`;
 await writeFile(robotsPath, robots);
 
 console.log(`Prerendered ${PROJECTS.length} project pages using ${SITE_URL}`);

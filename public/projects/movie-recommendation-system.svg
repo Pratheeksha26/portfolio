@@ -1,50 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="1000" height="380" role="img" aria-label="Movie Recommendation System Flowchart">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Movie recommendation project artwork</title>
+  <desc id="description">An original illustration of typo-tolerant movie title matching leading to related film recommendations.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
-    </marker>
-    <style>
-      .bg { fill: #05070d; }
-      .card { fill: #0f172a; stroke: #1e293b; stroke-width: 1.5; rx: 12; }
-      .accent { fill: #0b192c; stroke: #22d3ee; stroke-width: 1.5; rx: 12; }
-      .title { fill: #f8fafc; font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 600; }
-      .sub { fill: #94a3b8; font-family: ui-monospace, monospace; font-size: 11.5px; }
-      .eyebrow { fill: #22d3ee; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; }
-      .line { stroke: #22d3ee; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
-    </style>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#11101e"/>
+      <stop offset=".55" stop-color="#191a2d"/>
+      <stop offset="1" stop-color="#10202b"/>
+    </linearGradient>
+    <linearGradient id="poster-one" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f4a261"/><stop offset="1" stop-color="#9d4edd"/>
+    </linearGradient>
+    <linearGradient id="poster-two" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2dd4bf"/><stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="poster-three" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fb7185"/><stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#a855f7" stop-opacity=".25"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".7" fill="#fff" opacity=".2"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#02040a" flood-opacity=".5"/>
+    </filter>
   </defs>
-  <rect class="bg" width="1000" height="380" rx="16" />
-  <text x="36" y="40" class="eyebrow">MOVIE RECOMMENDATION SYSTEM — CONTENT-BASED FLOW</text>
+  <rect width="1200" height="675" rx="28" fill="url(#background)"/>
+  <ellipse cx="860" cy="326" rx="400" ry="340" fill="url(#glow)"/>
+  <g opacity=".3" fill="none" stroke="#8491ab">
+    <path d="M0 548C190 436 334 650 512 536S840 434 1200 563"/>
+    <path d="M0 581C196 469 328 682 525 567S862 464 1200 596"/>
+  </g>
 
-  <rect class="card" x="36" y="120" width="195" height="145" rx="12" />
-  <text x="54" y="150" class="eyebrow">1. INPUT</text>
-  <text x="54" y="176" class="title">User Movie Title</text>
-  <text x="54" y="204" class="sub">• Handles typos</text>
-  <text x="54" y="224" class="sub">• Handles misspellings</text>
-  <text x="54" y="244" class="sub">• Minor variations</text>
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <text x="78" y="106" fill="#d8a8ff" font-size="15" font-weight="700" letter-spacing="3">PYTHON PROJECT / TITLE DISCOVERY</text>
+    <text x="74" y="226" fill="#f6f2ff" font-size="70" font-weight="650" letter-spacing="-3">Movie</text>
+    <text x="74" y="309" fill="#f6f2ff" font-size="62" font-weight="650" letter-spacing="-3">recommendations</text>
+    <text x="82" y="361" fill="#a5a2bb" font-size="18" letter-spacing=".4">Find a close title match. Discover what to watch next.</text>
+    <g transform="translate(82 416)">
+      <rect width="214" height="46" rx="23" fill="#28213b" stroke="#55416d"/>
+      <circle cx="24" cy="23" r="8" fill="none" stroke="#d8a8ff" stroke-width="2"/>
+      <path d="m30 29 7 7" stroke="#d8a8ff" stroke-width="2" stroke-linecap="round"/>
+      <text x="50" y="29" fill="#e9ddf8" font-size="13" font-weight="700" letter-spacing="1.3">CLOSE MATCH</text>
+      <rect x="228" width="198" height="46" rx="23" fill="#1e3037" stroke="#3c635f"/>
+      <path d="M249 23h18m-6-6 6 6-6 6" fill="none" stroke="#76e5d2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="278" y="29" fill="#c6f5e9" font-size="13" font-weight="700" letter-spacing="1.3">RELATED FILMS</text>
+    </g>
+    <text x="84" y="538" fill="#6f718a" font-family="ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="2">TYPO-TOLERANT TITLE LOOKUP</text>
+  </g>
 
-  <path class="line" d="M 231 192 L 272 192" />
-
-  <rect class="accent" x="280" y="120" width="205" height="145" rx="12" />
-  <text x="298" y="150" class="eyebrow">2. MATCHING</text>
-  <text x="298" y="176" class="title">Close Match Algorithm</text>
-  <text x="298" y="204" class="sub">• Finds nearest title</text>
-  <text x="298" y="224" class="sub">• Maps to dataset index</text>
-
-  <path class="line" d="M 485 192 L 527 192" />
-
-  <rect class="card" x="535" y="120" width="205" height="145" rx="12" />
-  <text x="553" y="150" class="eyebrow">3. SIMILARITY</text>
-  <text x="553" y="176" class="title">TF-IDF + Cosine</text>
-  <text x="553" y="204" class="sub">• Pandas feature matrix</text>
-  <text x="553" y="224" class="sub">• Pairwise cosine score</text>
-
-  <path class="line" d="M 740 192 L 782 192" />
-
-  <rect class="accent" x="790" y="120" width="174" height="145" rx="12" />
-  <text x="808" y="150" class="eyebrow">4. OUTPUT</text>
-  <text x="808" y="176" class="title">Ranked Movies</text>
-  <text x="808" y="204" class="sub">• Classics, thrillers,</text>
-  <text x="808" y="224" class="sub">  rom-coms tailored</text>
-  <text x="808" y="244" class="sub">  to user input</text>
+  <g transform="translate(678 106)" filter="url(#shadow)">
+    <g transform="rotate(-8 92 218)">
+      <rect x="0" y="70" width="170" height="292" rx="18" fill="#181a2b" stroke="#50506d" stroke-width="1.5"/>
+      <rect x="14" y="84" width="142" height="264" rx="11" fill="url(#poster-one)"/>
+      <circle cx="82" cy="178" r="44" fill="#ffe2a8" opacity=".78"/>
+      <path d="M14 272 67 219l30 28 25-42 34 48v95H14z" fill="#432b61" opacity=".9"/>
+      <path d="M14 294 69 251l29 29 26-18 32 39v47H14z" fill="#251d42" opacity=".86"/>
+      <rect x="26" y="314" width="69" height="4" rx="2" fill="#fff" opacity=".75"/>
+      <rect x="26" y="324" width="42" height="3" rx="1.5" fill="#fff" opacity=".45"/>
+    </g>
+    <g transform="rotate(5 242 210)">
+      <rect x="160" y="44" width="170" height="292" rx="18" fill="#181a2b" stroke="#6b5b8c" stroke-width="1.5"/>
+      <rect x="174" y="58" width="142" height="264" rx="11" fill="url(#poster-two)"/>
+      <circle cx="246" cy="155" r="52" fill="#d9fff3" opacity=".6"/>
+      <path d="M174 253 209 215l23 18 42-62 42 57v94H174z" fill="#172b60" opacity=".9"/>
+      <path d="m174 283 47-42 32 30 24-19 39 34v36H174z" fill="#182044" opacity=".88"/>
+      <path d="M198 292h72" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>
+      <path d="M198 304h45" stroke="#fff" stroke-opacity=".42" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(12 383 241)">
+      <rect x="312" y="101" width="170" height="292" rx="18" fill="#181a2b" stroke="#65507d" stroke-width="1.5"/>
+      <rect x="326" y="115" width="142" height="264" rx="11" fill="url(#poster-three)"/>
+      <circle cx="399" cy="208" r="40" fill="#ffe3e9" opacity=".73"/>
+      <path d="M326 296 366 251l32 26 33-50 37 44v108H326z" fill="#322755" opacity=".9"/>
+      <path d="M326 321 374 283l29 23 25-15 40 33v55H326z" fill="#251d40" opacity=".9"/>
+      <path d="M350 347h78" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>
+      <path d="M350 359h50" stroke="#fff" stroke-opacity=".42" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g fill="#f5d485">
+      <path d="m70 28 5 11 12 1-9 8 3 12-11-6-10 6 2-12-9-8 12-1z"/>
+      <path d="m434 64 4 9 10 1-7 6 2 10-9-5-8 5 2-10-7-6 10-1z" opacity=".75"/>
+    </g>
+  </g>
+  <rect width="1200" height="675" rx="28" fill="url(#grain)" opacity=".15"/>
 </svg>

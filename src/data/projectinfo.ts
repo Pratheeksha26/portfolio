@@ -287,9 +287,9 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
   "movie-recommendation-system": {
     slug: "movie-recommendation-system",
     tagline:
-      "Content-based movie discovery powered by close-match title lookup and similarity ranking.",
+      "Typo-tolerant movie title lookup with personalized recommendations using the Close Match algorithm.",
     overview:
-      "A content-based movie recommendation system that handles typos, misspellings, and minor variations in user-entered movie titles via a close-match algorithm and recommends closely aligned films across genres.",
+      "A movie recommendation system powered by the Close Match algorithm. It handles typos, misspellings, and minor deviations in movie titles, then suggests films tailored to the user's movie choices.",
     features: [
       {
         title: "Close-Match Title Lookup",
@@ -297,24 +297,20 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
           "Handles typos, misspellings, and partial variations in movie titles so searches remain resilient.",
       },
       {
-        title: "Content-Based Similarity",
+        title: "Tailored Movie Suggestions",
         detail:
-          "Ranks and suggests related movies across classics, thrillers, and rom-coms without needing user-rating matrices.",
+          "Suggests movies based on user choices, including classics, thrillers, and romantic comedies.",
       },
     ],
     architecture: {
       description:
-        "Handles typos and misspellings via a Close Match algorithm before ranking content-similar titles using TF-IDF vectors and cosine similarity.",
+        "The Close Match algorithm accommodates typos, misspellings, and minor title variations to find movies aligned with user choices.",
       diagram: "/diagrams/movie-recommendation-system.svg",
     },
     stack: [
       {
-        name: "Python & Pandas",
-        why: "Movie metadata preprocessing and feature combination",
-      },
-      {
-        name: "TF-IDF & Cosine Similarity",
-        why: "Vectorizing movie attributes and ranking nearest neighbors",
+        name: "Python",
+        why: "Implementation of the movie recommendation project",
       },
     ],
     links: {
@@ -373,7 +369,7 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
     links: {
       github: "https://github.com/Pratheeksha26/tailorservice",
     },
-    media: { cover: "/projects/tailor-service.svg" },
+    media: { cover: "/projects/tailor-service.png" },
   },
 
   "grievance-tracker": {
@@ -426,6 +422,6 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
     links: {
       github: "https://github.com/Pratheeksha26/GrievanceTracker",
     },
-    media: { cover: "/projects/grievance-tracker.svg" },
+    media: { cover: "/projects/grievance-tracker.png" },
   },
 };

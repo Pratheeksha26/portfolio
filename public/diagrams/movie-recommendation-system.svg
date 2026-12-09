@@ -14,30 +14,30 @@
     </style>
   </defs>
   <rect class="bg" width="1000" height="380" rx="16" />
-  <text x="36" y="40" class="eyebrow">MOVIE RECOMMENDATION SYSTEM — CONTENT-BASED FLOW</text>
+  <text x="36" y="40" class="eyebrow">MOVIE RECOMMENDATION SYSTEM — CLOSE MATCH FLOW</text>
 
   <rect class="card" x="36" y="120" width="195" height="145" rx="12" />
   <text x="54" y="150" class="eyebrow">1. INPUT</text>
   <text x="54" y="176" class="title">User Movie Title</text>
-  <text x="54" y="204" class="sub">• Handles typos</text>
-  <text x="54" y="224" class="sub">• Handles misspellings</text>
-  <text x="54" y="244" class="sub">• Minor variations</text>
+  <text x="54" y="204" class="sub">• Typos &amp; misspellings</text>
+  <text x="54" y="224" class="sub">• Minor title variations</text>
+  <text x="54" y="244" class="sub">• User movie choices</text>
 
   <path class="line" d="M 231 192 L 272 192" />
 
   <rect class="accent" x="280" y="120" width="205" height="145" rx="12" />
   <text x="298" y="150" class="eyebrow">2. MATCHING</text>
   <text x="298" y="176" class="title">Close Match Algorithm</text>
-  <text x="298" y="204" class="sub">• Finds nearest title</text>
-  <text x="298" y="224" class="sub">• Maps to dataset index</text>
+  <text x="298" y="204" class="sub">• Matches title variations</text>
+  <text x="298" y="224" class="sub">• Finds intended movie</text>
 
   <path class="line" d="M 485 192 L 527 192" />
 
   <rect class="card" x="535" y="120" width="205" height="145" rx="12" />
-  <text x="553" y="150" class="eyebrow">3. SIMILARITY</text>
-  <text x="553" y="176" class="title">TF-IDF + Cosine</text>
-  <text x="553" y="204" class="sub">• Pandas feature matrix</text>
-  <text x="553" y="224" class="sub">• Pairwise cosine score</text>
+  <text x="553" y="150" class="eyebrow">3. RECOMMENDATIONS</text>
+  <text x="553" y="176" class="title">Tailored Movie Picks</text>
+  <text x="553" y="204" class="sub">• Matches user choices</text>
+  <text x="553" y="224" class="sub">• Across favorite genres</text>
 
   <path class="line" d="M 740 192 L 782 192" />
 

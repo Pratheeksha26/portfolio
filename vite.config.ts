@@ -59,6 +59,30 @@ export default defineConfig({
   build: {
     outDir: "dist",
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          const packagePath = id.split("node_modules/").at(-1) ?? "";
+          if (
+            packagePath.startsWith("react/") ||
+            packagePath.startsWith("react-dom/") ||
+            packagePath.startsWith("scheduler/") ||
+            packagePath.startsWith("use-sync-external-store/")
+          ) {
+            return "vendor-react";
+          }
+          if (packagePath.startsWith("framer-motion/")) {
+            return "vendor-motion";
+          }
+          if (
+            packagePath.startsWith("@radix-ui/") ||
+            packagePath.startsWith("cmdk/")
+          ) {
+            return "vendor-ui";
+          }
+        },
+      },
+    },
   },
   server: {
     port,
