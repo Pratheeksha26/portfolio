@@ -233,9 +233,9 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
     challenges: [
       {
         problem:
-          "Severe class imbalance in the test set (6,320 Good vs. 722 Poor reviews) yielded 90.90% overall accuracy but only 0.22 recall (0.33 F1) on the Poor class.",
+          "The 7,042-review evaluation set was imbalanced (6,320 Good vs. 722 Poor reviews). Accuracy ranged from 89.58% to 90.90%, while Poor-class recall ranged from 0.00 to 0.22 across the four classifiers.",
         solution:
-          "Documented per-class precision/recall trade-offs and scoped class weighting, oversampling, n-grams, and macro F1 / ROC-AUC as next improvements.",
+          "Poor-class (label 0) precision/recall/F1 were 1.00/0.00/0.00 for Naive Bayes, 0.85/0.02/0.03 for Random Forest, 0.67/0.22/0.33 for Logistic Regression, and 0.45/0.07/0.12 for K-Nearest Neighbors. The per-class reports expose this minority-class weakness despite high overall accuracy; class weighting, oversampling, n-grams, and macro F1 / ROC-AUC remain possible next improvements.",
       },
     ],
     metrics: [

@@ -12,7 +12,6 @@ import { Manifesto } from "./Manifesto";
 import { ProjectsSection } from "./ProjectsSection";
 import { ScrollHud } from "./ScrollHud";
 import { SkillsSection } from "./SkillsSection";
-import { CustomCursor } from "./CustomCursor";
 
 export function HomeContent() {
   const [headlineIndex, setHeadlineIndex] = useState(0);
@@ -56,7 +55,6 @@ export function HomeContent() {
   return (
     <div className="portfolio-shell">
       <div className="portfolio-moon" aria-hidden="true" />
-      <CustomCursor />
       <ScrollHud />
       <main className="portfolio-main">
         <Hero headline={headlines[headlineIndex]} robotBroken={robotBroken} />

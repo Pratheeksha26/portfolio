@@ -17,6 +17,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { PROJECTS, getProjectDetails } from "@/data/projects";
+import { PORTFOLIO_SCROLL_POSITION_KEY } from "@/lib/scroll-restoration";
 import { cn } from "@/lib/utils";
 import NotFound from "@/pages/not-found";
 import {
@@ -108,7 +109,11 @@ export default function ProjectCaseStudy() {
 
   // Keep the document metadata aligned with the active client-side route.
   useEffect(() => {
-    window.scrollTo({ top: 0 });
+    const savedPosition =
+      window.history.state?.[PORTFOLIO_SCROLL_POSITION_KEY];
+    if (typeof savedPosition !== "number") {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
     const descriptionMeta = document.querySelector<HTMLMetaElement>(
       'meta[name="description"]',
     );

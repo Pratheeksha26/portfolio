@@ -5,12 +5,6 @@ metrics, URLs, project claims, or deployment details have been inferred.
 
 ## Project claims and evidence
 
-- **Sentiment Analysis:** The legacy case study stated 91.2% validation
-  accuracy. The current project data describes a 23,486-record Women’s
-  Clothing E-Commerce Reviews dataset, a stratified 70/30 split, and 7,042
-  test reviews. Please confirm the dataset name and size, the split and
-  evaluation metric, and whether 91.2% was validation or test accuracy. Confirm
-  how the older claim relates to the current project data before changing it.
 - **CareerGuide AI:** The removed case study described Gemini-based learning
   path and study-material generation, plus Vercel deployment. Are these claims
   accurate, and should they be included in the current project details?

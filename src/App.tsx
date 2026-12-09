@@ -7,6 +7,7 @@ import { Toaster } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CommandPaletteProvider } from "@/components/ui/CommandPalette";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { ScrollRestoration } from "@/components/ScrollRestoration";
 import Portfolio from "@/pages/Portfolio";
 
 const ProjectCaseStudy = lazy(() => import("@/pages/ProjectCaseStudy"));
@@ -44,6 +45,7 @@ function App() {
       <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
         <SmoothScroll>
           <CommandPaletteProvider>
+            <ScrollRestoration />
             <ScrollProgress />
             <Router />
             <Toaster theme="dark" position="bottom-right" />
