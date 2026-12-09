@@ -588,6 +588,9 @@ export function PlainView() {
               {repeatedProjects.map((project, index) => {
                 const info = PROJECT_INFO[project.slug];
                 const duplicate = index >= PROJECTS.length;
+                const cover = info?.media?.cover ?? project.media?.cover;
+                const githubUrl = info?.links?.github ?? project.links.github;
+                const liveUrl = info?.links?.live ?? project.links.live;
                 return (
                   <article
                     className="project-reel-card"
@@ -595,12 +598,7 @@ export function PlainView() {
                     key={`${project.slug}-${index}`}
                     aria-hidden={duplicate || undefined}
                   >
-                    <img
-                      src={project.media?.cover}
-                      alt=""
-                      loading="lazy"
-                      aria-hidden="true"
-                    />
+                    <img src={cover} alt="" loading="lazy" aria-hidden="true" />
                     <p className="project-reel-category">{project.category}</p>
                     <h3>{project.title}</h3>
                     <p className="project-reel-summary">
@@ -612,9 +610,9 @@ export function PlainView() {
                       ))}
                     </div>
                     <div className="project-reel-links">
-                      {project.links.github && (
+                      {githubUrl && (
                         <a
-                          href={project.links.github}
+                          href={githubUrl}
                           target="_blank"
                           rel="noreferrer noopener"
                           tabIndex={duplicate ? -1 : undefined}
@@ -622,9 +620,9 @@ export function PlainView() {
                           <Github size={14} aria-hidden="true" /> Source
                         </a>
                       )}
-                      {project.links.live && (
+                      {liveUrl && (
                         <a
-                          href={project.links.live}
+                          href={liveUrl}
                           target="_blank"
                           rel="noreferrer noopener"
                           tabIndex={duplicate ? -1 : undefined}
@@ -648,7 +646,9 @@ export function PlainView() {
             <div className="project-library">
               {PROJECTS.map((project, index) => {
                 const info = PROJECT_INFO[project.slug];
-                const caseStudy = project.caseStudy;
+                const cover = info?.media?.cover ?? project.media?.cover;
+                const githubUrl = info?.links?.github ?? project.links.github;
+                const liveUrl = info?.links?.live ?? project.links.live;
                 return (
                   <article
                     className="project-detail-card reveal"
@@ -667,9 +667,9 @@ export function PlainView() {
                       className="project-cover-link"
                       aria-label={`Open ${project.title} case study`}
                     >
-                      {project.media?.cover && (
+                      {cover && (
                         <img
-                          src={project.media.cover}
+                          src={cover}
                           alt=""
                           className="project-cover"
                           loading="lazy"
@@ -796,34 +796,21 @@ export function PlainView() {
                               ))}
                             </div>
                           )}
-                          {caseStudy && (
-                            <div className="project-info-block">
-                              <h4>Approach & outcome</h4>
-                              <p>{cleanUserText(caseStudy.problem)}</p>
-                              {caseStudy.approach.map((item) => (
-                                <p key={item}>{item}</p>
-                              ))}
-                              <p>{cleanUserText(caseStudy.result)}</p>
-                              {caseStudy.learnings && (
-                                <p>{cleanUserText(caseStudy.learnings)}</p>
-                              )}
-                            </div>
-                          )}
                         </>
                       )}
                       <div className="project-links">
-                        {project.links.github && (
+                        {githubUrl && (
                           <a
-                            href={project.links.github}
+                            href={githubUrl}
                             target="_blank"
                             rel="noreferrer noopener"
                           >
                             <Github size={15} aria-hidden="true" /> Source
                           </a>
                         )}
-                        {project.links.live && (
+                        {liveUrl && (
                           <a
-                            href={project.links.live}
+                            href={liveUrl}
                             target="_blank"
                             rel="noreferrer noopener"
                           >

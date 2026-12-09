@@ -23,6 +23,9 @@ export interface ProjectInfo {
   timeline?: { date: string; milestone: string }[];
   learnings?: string[];
   nextSteps?: string[];
+  media?: {
+    cover?: string;
+  };
 }
 
 export const PROJECT_INFO: Record<string, ProjectInfo> = {
@@ -65,16 +68,32 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
       diagram: "/diagrams/careerguide-ai.svg",
     },
     stack: [
-      { name: "React.js & Vite", why: "Component-based UI and fast local dev/build workflow" },
-      { name: "Node.js & Express", why: "API server handling auth, file uploads, and AI orchestration" },
-      { name: "PostgreSQL & Sequelize", why: "Relational persistence with JSONB support for chat and interview records" },
-      { name: "Groq API (Llama 3)", why: "Low-latency LLM inference for counseling, resume review, and interview scoring" },
-      { name: "Nodemailer & JWT", why: "Stateless session auth and 6-digit email OTP verification" },
+      {
+        name: "React.js & Vite",
+        why: "Component-based UI and fast local dev/build workflow",
+      },
+      {
+        name: "Node.js & Express",
+        why: "API server handling auth, file uploads, and AI orchestration",
+      },
+      {
+        name: "PostgreSQL & Sequelize",
+        why: "Relational persistence with JSONB support for chat and interview records",
+      },
+      {
+        name: "Groq API (Llama 3)",
+        why: "Low-latency LLM inference for counseling, resume review, and interview scoring",
+      },
+      {
+        name: "Nodemailer & JWT",
+        why: "Stateless session auth and 6-digit email OTP verification",
+      },
     ],
     links: {
       github: "https://github.com/Pratheeksha26/career_guide-ai",
       live: "https://career-guide-ai-beta.vercel.app",
     },
+    media: { cover: "/projects/careerguide-ai.jpg" },
   },
 
   "multimodal-rag-system": {
@@ -111,15 +130,32 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
       diagram: "/diagrams/multimodal-rag-system.svg",
     },
     stack: [
-      { name: "Gradio", why: "Unified four-tab web interface for chat, document QA, YouTube, and SQL" },
-      { name: "Pinecone & Sentence Transformers", why: "Semantic vector retrieval with page-level metadata mapping" },
-      { name: "Ollama (phi3:mini, mistral, llama3, gemma)", why: "Local LLM inference with dynamic model selection and fallback" },
-      { name: "SQLite & Pandas", why: "In-memory/local relational querying over uploaded multi-encoding CSVs" },
-      { name: "gTTS & youtube-transcript-api", why: "Audio accessibility for answers and direct YouTube transcript ingestion" },
+      {
+        name: "Gradio",
+        why: "Unified four-tab web interface for chat, document QA, YouTube, and SQL",
+      },
+      {
+        name: "Pinecone & Sentence Transformers",
+        why: "Semantic vector retrieval with page-level metadata mapping",
+      },
+      {
+        name: "Ollama (phi3:mini, mistral, llama3, gemma)",
+        why: "Local LLM inference with dynamic model selection and fallback",
+      },
+      {
+        name: "SQLite & Pandas",
+        why: "In-memory/local relational querying over uploaded multi-encoding CSVs",
+      },
+      {
+        name: "gTTS & youtube-transcript-api",
+        why: "Audio accessibility for answers and direct YouTube transcript ingestion",
+      },
     ],
     links: {
-      github: "https://github.com/Pratheeksha26/passion-project-doc-analysis-using-llms",
+      github:
+        "https://github.com/Pratheeksha26/passion-project-doc-analysis-using-llms",
     },
+    media: { cover: "/projects/multimodal-rag-system.jpg" },
   },
 
   "phoenix-aesthetics": {
@@ -152,13 +188,23 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
       diagram: "/diagrams/phoenix-aesthetics.svg",
     },
     stack: [
-      { name: "Gemini API", why: "Conversational reasoning for fashion and skincare guidance" },
-      { name: "SERP API", why: "Real-time product search grounding recommendations in live listings" },
-      { name: "Python / Node.js", why: "Backend orchestration and custom web scraping scripts" },
+      {
+        name: "Gemini API",
+        why: "Conversational reasoning for fashion and skincare guidance",
+      },
+      {
+        name: "SERP API",
+        why: "Real-time product search grounding recommendations in live listings",
+      },
+      {
+        name: "Python / Node.js",
+        why: "Backend orchestration and custom web scraping scripts",
+      },
     ],
     links: {
       github: "https://github.com/Pratheeksha26/Phoenix-Aesthetic",
     },
+    media: { cover: "/projects/phoenix-aesthetics.jpg" },
   },
 
   "sentiment-analysis": {
@@ -193,8 +239,16 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
       },
     ],
     metrics: [
-      { label: "Dataset records", value: "23,486", note: "Women's Clothing E-Commerce Reviews" },
-      { label: "Logistic Regression", value: "90.90%", note: "Accuracy on 7,042 test reviews" },
+      {
+        label: "Dataset records",
+        value: "23,486",
+        note: "Women's Clothing E-Commerce Reviews",
+      },
+      {
+        label: "Logistic Regression",
+        value: "90.90%",
+        note: "Accuracy on 7,042 test reviews",
+      },
       { label: "Random Forest", value: "89.88%", note: "Test accuracy" },
       { label: "Naive Bayes", value: "89.75%", note: "Test accuracy" },
       { label: "K-Nearest Neighbors", value: "89.58%", note: "Test accuracy" },
@@ -205,9 +259,18 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
       diagram: "/diagrams/sentiment-analysis.svg",
     },
     stack: [
-      { name: "Python & Pandas", why: "Data cleaning, rating binarization, and exploratory analysis" },
-      { name: "Scikit-Learn", why: "TfidfVectorizer, stratified splitting, and classifier benchmarking" },
-      { name: "Matplotlib & Seaborn", why: "Department/division visualizations and confusion matrices" },
+      {
+        name: "Python & Pandas",
+        why: "Data cleaning, rating binarization, and exploratory analysis",
+      },
+      {
+        name: "Scikit-Learn",
+        why: "TfidfVectorizer, stratified splitting, and classifier benchmarking",
+      },
+      {
+        name: "Matplotlib & Seaborn",
+        why: "Department/division visualizations and confusion matrices",
+      },
     ],
     nextSteps: [
       "Add regex text cleaning, stop-word removal, and lemmatization",
@@ -218,6 +281,7 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
     links: {
       github: "https://github.com/Pratheeksha26/Sentiment_Analysis",
     },
+    media: { cover: "/projects/sentiment-analysis.svg" },
   },
 
   "movie-recommendation-system": {
@@ -244,12 +308,19 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
       diagram: "/diagrams/movie-recommendation-system.svg",
     },
     stack: [
-      { name: "Python & Pandas", why: "Movie metadata preprocessing and feature combination" },
-      { name: "TF-IDF & Cosine Similarity", why: "Vectorizing movie attributes and ranking nearest neighbors" },
+      {
+        name: "Python & Pandas",
+        why: "Movie metadata preprocessing and feature combination",
+      },
+      {
+        name: "TF-IDF & Cosine Similarity",
+        why: "Vectorizing movie attributes and ranking nearest neighbors",
+      },
     ],
     links: {
       github: "https://github.com/Pratheeksha26/Ybi_foundation_project",
     },
+    media: { cover: "/projects/movie-recommendation-system.svg" },
   },
 
   "tailor-service": {
@@ -281,9 +352,18 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
       diagram: "/diagrams/tailor-service.svg",
     },
     stack: [
-      { name: "Kotlin & Android SDK (API 24–34)", why: "Native Android UI with ViewBinding, DataBinding, and Coroutines" },
-      { name: "Firebase Auth & Firestore", why: "Email/password authentication, role routing, and cloud data sync" },
-      { name: "Glide & Material Components", why: "Image loading and Material UI lists/tabs" },
+      {
+        name: "Kotlin & Android SDK (API 24–34)",
+        why: "Native Android UI with ViewBinding, DataBinding, and Coroutines",
+      },
+      {
+        name: "Firebase Auth & Firestore",
+        why: "Email/password authentication, role routing, and cloud data sync",
+      },
+      {
+        name: "Glide & Material Components",
+        why: "Image loading and Material UI lists/tabs",
+      },
     ],
     nextSteps: [
       "Introduce a repository/service layer and ViewModels with unidirectional UI state",
@@ -293,6 +373,7 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
     links: {
       github: "https://github.com/Pratheeksha26/tailorservice",
     },
+    media: { cover: "/projects/tailor-service.svg" },
   },
 
   "grievance-tracker": {
@@ -324,9 +405,18 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
       diagram: "/diagrams/grievance-tracker.svg",
     },
     stack: [
-      { name: "C# & ASP.NET Web Forms (.NET 4.7.2)", why: "Role-based web dashboards and server-side event handling" },
-      { name: "Microsoft SQL Server / LocalDB", why: "Relational storage for Users, Departments, and Grievances" },
-      { name: "Bootstrap & jQuery", why: "Responsive dashboard layout and form controls" },
+      {
+        name: "C# & ASP.NET Web Forms (.NET 4.7.2)",
+        why: "Role-based web dashboards and server-side event handling",
+      },
+      {
+        name: "Microsoft SQL Server / LocalDB",
+        why: "Relational storage for Users, Departments, and Grievances",
+      },
+      {
+        name: "Bootstrap & jQuery",
+        why: "Responsive dashboard layout and form controls",
+      },
     ],
     nextSteps: [
       "Upgrade SHA-256 password hashing to a salted adaptive hasher (PBKDF2 or Argon2)",
@@ -336,5 +426,6 @@ export const PROJECT_INFO: Record<string, ProjectInfo> = {
     links: {
       github: "https://github.com/Pratheeksha26/GrievanceTracker",
     },
+    media: { cover: "/projects/grievance-tracker.svg" },
   },
 };

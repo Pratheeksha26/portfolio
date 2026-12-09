@@ -43,7 +43,6 @@ export default function ProjectCaseStudy() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const info = project?.info;
-  const cs = project?.caseStudy;
 
   // Determine prev / next projects
   const { prevProject, nextProject } = useMemo(() => {
@@ -55,57 +54,36 @@ export default function ProjectCaseStudy() {
     };
   }, [slug]);
 
-  const overviewText = info?.overview ?? cs?.problem;
-  const featuresList = useMemo<
-    Array<{ title: string; detail?: string }> | undefined
-  >(() => {
-    if (info?.features && info.features.length > 0) return info.features;
-    if (cs?.approach && cs.approach.length > 0) {
-      return cs.approach.map((step) => ({ title: step }));
-    }
-    return undefined;
-  }, [info?.features, cs?.approach]);
-
-  const stackList = useMemo<
-    Array<{ name: string; why?: string }> | undefined
-  >(() => {
-    if (info?.stack && info.stack.length > 0) return info.stack;
-    if (cs?.stack && cs.stack.length > 0) {
-      return cs.stack.map((name) => ({ name }));
-    }
-    return undefined;
-  }, [info?.stack, cs?.stack]);
-
-  const cleanResult =
-    cs?.result && !cs.result.includes("TODO(") ? cs.result : undefined;
-  const cleanLearnings =
-    info?.learnings ??
-    (cs?.learnings && !cs.learnings.includes("TODO(")
-      ? [cs.learnings]
-      : undefined);
-
+  const overviewText = info?.overview;
+  const featuresList = info?.features;
+  const stackList = info?.stack;
+  const learnings = info?.learnings;
   const hasArchitecture = Boolean(
-    info?.architecture?.description ||
-      info?.architecture?.diagram ||
-      project?.media?.architecture
+    info?.architecture?.description || info?.architecture?.diagram,
   );
-  const architectureDiagram =
-    info?.architecture?.diagram ?? project?.media?.architecture;
+  const architectureDiagram = info?.architecture?.diagram;
 
   // Build dynamic "On this page" outline from rendered sections
   const outline = useMemo<OutlineItem[]>(() => {
     const items: OutlineItem[] = [];
     if (overviewText) items.push({ id: "overview", label: "Overview" });
-    if (featuresList?.length) items.push({ id: "features", label: "Key features" });
-    if (hasArchitecture) items.push({ id: "architecture", label: "Architecture" });
-    if (info?.challenges?.length) items.push({ id: "challenges", label: "Challenges & solutions" });
-    if (info?.decisions?.length) items.push({ id: "decisions", label: "Decisions" });
+    if (featuresList?.length)
+      items.push({ id: "features", label: "Key features" });
+    if (hasArchitecture)
+      items.push({ id: "architecture", label: "Architecture" });
+    if (info?.challenges?.length)
+      items.push({ id: "challenges", label: "Challenges & solutions" });
+    if (info?.decisions?.length)
+      items.push({ id: "decisions", label: "Decisions" });
     if (stackList?.length) items.push({ id: "stack", label: "Stack" });
-    if (info?.metrics?.length || cleanResult) items.push({ id: "results", label: "Results" });
+    if (info?.metrics?.length) items.push({ id: "results", label: "Results" });
     if (info?.gallery?.length) items.push({ id: "gallery", label: "Gallery" });
-    if (info?.timeline?.length) items.push({ id: "timeline", label: "Timeline" });
-    if (cleanLearnings?.length) items.push({ id: "learnings", label: "What I learned" });
-    if (info?.nextSteps?.length) items.push({ id: "next-steps", label: "What's next" });
+    if (info?.timeline?.length)
+      items.push({ id: "timeline", label: "Timeline" });
+    if (learnings?.length)
+      items.push({ id: "learnings", label: "What I learned" });
+    if (info?.nextSteps?.length)
+      items.push({ id: "next-steps", label: "What's next" });
     return items;
   }, [
     overviewText,
@@ -115,10 +93,9 @@ export default function ProjectCaseStudy() {
     info?.decisions,
     stackList,
     info?.metrics,
-    cleanResult,
     info?.gallery,
     info?.timeline,
-    cleanLearnings,
+    learnings,
     info?.nextSteps,
   ]);
 
@@ -126,14 +103,13 @@ export default function ProjectCaseStudy() {
   useEffect(() => {
     window.scrollTo({ top: 0 });
     const metaDesc = document.querySelector<HTMLMetaElement>(
-      'meta[name="description"]'
+      'meta[name="description"]',
     );
     const prevDesc = metaDesc?.getAttribute("content") ?? "";
 
     if (project) {
       document.title = `${project.title} — Pratheeksha`;
-      const descText =
-        info?.tagline ?? info?.overview ?? project.summary;
+      const descText = info?.tagline ?? info?.overview ?? project.summary;
       if (metaDesc && descText) {
         metaDesc.setAttribute("content", descText);
       }
@@ -166,7 +142,7 @@ export default function ProjectCaseStudy() {
           setActiveSection(visible[0].target.id);
         }
       },
-      { rootMargin: "-20% 0px -60% 0px", threshold: [0.1, 0.35] }
+      { rootMargin: "-20% 0px -60% 0px", threshold: [0.1, 0.35] },
     );
 
     els.forEach((el) => observer.observe(el));
@@ -191,7 +167,10 @@ export default function ProjectCaseStudy() {
       </a>
       <Navbar />
 
-      <main id="main-content" className="mx-auto max-w-6xl px-4 sm:px-6 pt-32 pb-24">
+      <main
+        id="main-content"
+        className="mx-auto max-w-6xl px-4 sm:px-6 pt-32 pb-24"
+      >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Main Content */}
           <div className="lg:col-span-9 max-w-4xl">
@@ -337,7 +316,10 @@ export default function ProjectCaseStudy() {
             <div className="space-y-8">
               {/* Overview */}
               {overviewText ? (
-                <section id="overview" className="surface p-6 md:p-8 scroll-mt-24">
+                <section
+                  id="overview"
+                  className="surface p-6 md:p-8 scroll-mt-24"
+                >
                   <h2 className="type-eyebrow mb-3">Overview</h2>
                   <p className="type-body text-foreground/85">{overviewText}</p>
                 </section>
@@ -347,7 +329,10 @@ export default function ProjectCaseStudy() {
 
               {/* Key Features */}
               {featuresList && featuresList.length > 0 ? (
-                <section id="features" className="surface p-6 md:p-8 scroll-mt-24">
+                <section
+                  id="features"
+                  className="surface p-6 md:p-8 scroll-mt-24"
+                >
                   <h2 className="type-eyebrow mb-4">Key features</h2>
                   <ul className="space-y-4">
                     {featuresList.map((feat) => (
@@ -376,7 +361,10 @@ export default function ProjectCaseStudy() {
 
               {/* Architecture */}
               {hasArchitecture ? (
-                <section id="architecture" className="surface p-6 md:p-8 scroll-mt-24">
+                <section
+                  id="architecture"
+                  className="surface p-6 md:p-8 scroll-mt-24"
+                >
                   <h2 className="type-eyebrow mb-4">Architecture</h2>
                   {info?.architecture?.description && (
                     <p className="type-body text-foreground/85 mb-4">
@@ -403,8 +391,13 @@ export default function ProjectCaseStudy() {
 
               {/* Challenges & Solutions */}
               {info?.challenges && info.challenges.length > 0 ? (
-                <section id="challenges" className="surface p-6 md:p-8 scroll-mt-24">
-                  <h2 className="type-eyebrow mb-4">Challenges &amp; solutions</h2>
+                <section
+                  id="challenges"
+                  className="surface p-6 md:p-8 scroll-mt-24"
+                >
+                  <h2 className="type-eyebrow mb-4">
+                    Challenges &amp; solutions
+                  </h2>
                   <div className="space-y-5">
                     {info.challenges.map((item) => (
                       <div
@@ -433,7 +426,10 @@ export default function ProjectCaseStudy() {
 
               {/* Decisions */}
               {info?.decisions && info.decisions.length > 0 && (
-                <section id="decisions" className="surface p-6 md:p-8 scroll-mt-24">
+                <section
+                  id="decisions"
+                  className="surface p-6 md:p-8 scroll-mt-24"
+                >
                   <h2 className="type-eyebrow mb-4">Engineering decisions</h2>
                   <div className="space-y-4">
                     {info.decisions.map((item) => (
@@ -475,40 +471,41 @@ export default function ProjectCaseStudy() {
               )}
 
               {/* Results & Metrics */}
-              {(info?.metrics?.length || cleanResult) && (
-                <section id="results" className="surface p-6 md:p-8 scroll-mt-24">
+              {info?.metrics && info.metrics.length > 0 && (
+                <section
+                  id="results"
+                  className="surface p-6 md:p-8 scroll-mt-24"
+                >
                   <h2 className="type-eyebrow mb-4">Results</h2>
-                  {info?.metrics && info.metrics.length > 0 && (
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
-                      {info.metrics.map((m) => (
-                        <div
-                          key={m.label}
-                          className="rounded-lg border border-border bg-secondary/40 p-4"
-                        >
-                          <div className="text-2xl font-bold text-primary font-mono">
-                            {m.value}
-                          </div>
-                          <div className="text-xs font-medium text-foreground mt-1">
-                            {m.label}
-                          </div>
-                          {m.note && (
-                            <div className="text-[11px] text-muted-foreground mt-0.5">
-                              {m.note}
-                            </div>
-                          )}
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
+                    {info.metrics.map((m) => (
+                      <div
+                        key={m.label}
+                        className="rounded-lg border border-border bg-secondary/40 p-4"
+                      >
+                        <div className="text-2xl font-bold text-primary font-mono">
+                          {m.value}
                         </div>
-                      ))}
-                    </div>
-                  )}
-                  {cleanResult && (
-                    <p className="type-body text-foreground/85">{cleanResult}</p>
-                  )}
+                        <div className="text-xs font-medium text-foreground mt-1">
+                          {m.label}
+                        </div>
+                        {m.note && (
+                          <div className="text-[11px] text-muted-foreground mt-0.5">
+                            {m.note}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
                 </section>
               )}
 
               {/* Gallery */}
               {gallery.length > 0 ? (
-                <section id="gallery" className="surface p-6 md:p-8 scroll-mt-24">
+                <section
+                  id="gallery"
+                  className="surface p-6 md:p-8 scroll-mt-24"
+                >
                   <h2 className="type-eyebrow mb-4">Gallery</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {gallery.map((img, idx) => (
@@ -542,7 +539,10 @@ export default function ProjectCaseStudy() {
 
               {/* Timeline */}
               {info?.timeline && info.timeline.length > 0 && (
-                <section id="timeline" className="surface p-6 md:p-8 scroll-mt-24">
+                <section
+                  id="timeline"
+                  className="surface p-6 md:p-8 scroll-mt-24"
+                >
                   <h2 className="type-eyebrow mb-4">Timeline</h2>
                   <ol className="space-y-3 border-l border-border ml-2 pl-5">
                     {info.timeline.map((item) => (
@@ -560,11 +560,14 @@ export default function ProjectCaseStudy() {
               )}
 
               {/* What I Learned */}
-              {cleanLearnings && cleanLearnings.length > 0 && (
-                <section id="learnings" className="surface p-6 md:p-8 scroll-mt-24">
+              {learnings && learnings.length > 0 && (
+                <section
+                  id="learnings"
+                  className="surface p-6 md:p-8 scroll-mt-24"
+                >
                   <h2 className="type-eyebrow mb-3">What I learned</h2>
                   <ul className="space-y-2">
-                    {cleanLearnings.map((item) => (
+                    {learnings.map((item) => (
                       <li
                         key={item}
                         className="flex items-start gap-3 text-sm md:text-base text-muted-foreground leading-relaxed"
@@ -582,7 +585,10 @@ export default function ProjectCaseStudy() {
 
               {/* What's Next */}
               {info?.nextSteps && info.nextSteps.length > 0 && (
-                <section id="next-steps" className="surface p-6 md:p-8 scroll-mt-24">
+                <section
+                  id="next-steps"
+                  className="surface p-6 md:p-8 scroll-mt-24"
+                >
                   <h2 className="type-eyebrow mb-3">What&apos;s next</h2>
                   <ul className="space-y-2">
                     {info.nextSteps.map((step) => (
@@ -613,7 +619,10 @@ export default function ProjectCaseStudy() {
                     href={`/projects/${prevProject.slug}`}
                     className="surface p-5 flex items-center gap-3 hover:border-primary/50 transition-colors"
                   >
-                    <ArrowLeft size={16} className="text-muted-foreground shrink-0" />
+                    <ArrowLeft
+                      size={16}
+                      className="text-muted-foreground shrink-0"
+                    />
                     <div>
                       <div className="text-xs font-mono text-muted-foreground">
                         Previous project
@@ -640,7 +649,10 @@ export default function ProjectCaseStudy() {
                         {nextProject.title}
                       </div>
                     </div>
-                    <ArrowRight size={16} className="text-muted-foreground shrink-0" />
+                    <ArrowRight
+                      size={16}
+                      className="text-muted-foreground shrink-0"
+                    />
                   </Link>
                 )}
               </nav>
@@ -666,7 +678,7 @@ export default function ProjectCaseStudy() {
                             "block pl-3.5 py-1.5 text-sm transition-colors -ml-px border-l-2",
                             isActive
                               ? "border-primary text-primary font-medium"
-                              : "border-transparent text-muted-foreground hover:text-foreground"
+                              : "border-transparent text-muted-foreground hover:text-foreground",
                           )}
                         >
                           {item.label}

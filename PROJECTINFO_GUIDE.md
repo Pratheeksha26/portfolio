@@ -1,11 +1,11 @@
 # Project Info Guide
 
-Each project case study at `/projects/:slug` is enriched by `src/data/projectinfo.ts`.
+`src/data/projectinfo.ts` is the source of truth for project content. `src/data/projects.ts` contains card metadata only (slug, title, summary, year, role, category, status, featured, and tags), plus fallback links/media for compatibility. `getProjectDetails(slug)` overlays project info on those fallback fields.
 
 ## How it works
 
-1. Base project cards, tags, and summary live in `src/data/projects.ts`.
-2. Extended case-study data lives in `src/data/projectinfo.ts`, keyed by `slug` (matching `PROJECTS` in `src/data/projects.ts`).
+1. Card metadata lives in `src/data/projects.ts`.
+2. Project content, canonical links, cover images, and case-study fields live in `src/data/projectinfo.ts`, keyed by `slug`.
 3. `getProjectDetails(slug)` merges both, with `projectinfo.ts` overriding matching fields.
 4. Any section with missing data is automatically hidden in production (and shows a subtle dashed hint in `pnpm dev`).
 
@@ -37,6 +37,7 @@ export interface ProjectInfo {
   timeline?: { date: string; milestone: string }[];
   learnings?: string[];
   nextSteps?: string[];
+  media?: { cover?: string };
 }
 ```
 
@@ -47,7 +48,10 @@ If you prefer writing updates in Markdown (like `Project.md`), use an `## <slug>
 ## Validation
 
 Run `pnpm check:projects` to verify:
+
 - Every `slug` in `projectinfo.ts` exists in `projects.ts`
+- Every project in `projects.ts` has a `projectinfo.ts` entry
+- Neither project data file contains TODO strings
 - All `gallery` images have non-empty `alt` text
 - All local `gallery` and `architecture.diagram` paths exist under `public/`
 - No empty strings or malformed URLs
