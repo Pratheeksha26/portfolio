@@ -22,16 +22,23 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm check:projects
       - run: pnpm build
+      - run: pnpm check:bundle
       - run: pnpm exec playwright install --with-deps chromium
       - name: Check rendered text
         run: |
-          pnpm serve -- --host 127.0.0.1 --port 4173 > /tmp/portfolio-preview.log 2>&1 &
+          pnpm serve --host 127.0.0.1 --port 4173 > /tmp/portfolio-preview.log 2>&1 &
           preview_pid=$!
           trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 60); do
             if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
-              BASE_URL=http://127.0.0.1:4173 pnpm check:text
-              exit $?
+              if BASE_URL=http://127.0.0.1:4173 pnpm check:text; then
+                exit 0
+              else
+                status=$?
+                echo "Text parity check failed; preview server log follows:"
+                tail -n 50 /tmp/portfolio-preview.log
+                exit "$status"
+              fi
             fi
             sleep 1
           done

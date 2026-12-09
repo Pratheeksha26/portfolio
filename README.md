@@ -43,12 +43,13 @@ pnpm dev        # Start local dev server (http://localhost:5173)
 pnpm typecheck  # Run TypeScript compiler checks
 pnpm check:projects # Validate src/data/projectinfo.ts against projects & public/
 pnpm build      # Build production bundle to dist/
+pnpm check:bundle # Check entry size and keep 3D code out of shared vendor chunks
 pnpm serve      # Preview production build locally
 pnpm check:text # Verify visible copy against project data (requires a built preview and Chromium)
-pnpm check      # Run typecheck, project checks, build, and text parity with a temporary preview
+pnpm check      # Run typecheck, project checks, build, bundle guard, and text parity
 ```
 
-Install Playwright's browser once before running checks locally:
+Install Playwright's Chromium browser before running `pnpm check:text` directly:
 
 ```bash
 pnpm exec playwright install chromium
@@ -56,9 +57,11 @@ pnpm exec playwright install chromium
 
 `pnpm check` rebuilds `dist/`, starts a temporary preview on an available local port, runs text parity, and shuts the preview down. To run `pnpm check:text` by itself, build first and serve the production output with `pnpm serve`; set `BASE_URL` if the preview uses a different address. GitHub Actions installs Chromium with its system dependencies and runs the same text-parity check against a preview server.
 
+For a standalone preview on the CI check's explicit address, use `pnpm serve --host 127.0.0.1 --port 4173` (without an extra `--` before the flags).
+
 The dev and preview servers bind to localhost by default. To expose them to a trusted hosted development environment, set `EXPOSE_DEV=1` before `pnpm dev` or `pnpm serve` (PowerShell: `$env:EXPOSE_DEV="1"; pnpm dev`).
 
-GitHub Actions runs install, typecheck, project-data validation, and production build checks on pushes and pull requests to `main`.
+GitHub Actions runs install, typecheck, project-data validation, production build and bundle checks, and text parity on pushes and pull requests to `main`.
 
 ## Screenshots
 
@@ -136,6 +139,12 @@ Deployed on Vercel. The build prerenders project pages for crawlers and generate
 ```
 
 Set `VITE_FORMSPREE_ENDPOINT` and, if using a custom origin, `VITE_SITE_URL` in Vercel Environment Variables. Vercel Web Analytics is mounted in the app; dashboard configuration is separate.
+
+## Owner checklist
+
+- Enable Vercel Web Analytics in the project dashboard; `<Analytics />` is already mounted in `src/App.tsx`.
+- Add real screenshots or GIFs for the SVG-cover projects `sentiment-analysis` and `movie-recommendation-system`.
+- Decide whether to use a custom domain. If so, set `VITE_SITE_URL` in Vercel and redeploy.
 
 ---
 
