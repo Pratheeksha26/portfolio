@@ -1565,16 +1565,6 @@
     grid-template-columns: minmax(0, 1fr) minmax(220px, 0.65fr);
   }
 
-  .dock-about,
-  .dock-experience,
-  .dock-skills,
-  .dock-education,
-  .dock-hackathons,
-  .dock-certificates,
-  .dock-contact {
-    opacity: 0.78;
-  }
-
   .project-library {
     grid-template-columns: 1fr;
     max-width: 760px;
@@ -1875,6 +1865,82 @@
     width: 3rem;
     height: 3rem;
     opacity: 0.4;
+  }
+}
+
+@media (max-width: 900px) {
+  .portfolio-hero {
+    display: flex;
+    min-height: 94svh;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding-top: clamp(4rem, 8svh, 5rem);
+    padding-bottom: 4rem;
+  }
+
+  .portfolio-hero .dock-hero {
+    position: static;
+    order: -1;
+    width: 100%;
+    height: clamp(180px, 30svh, 300px);
+    flex: none;
+    margin: 0 0 1rem;
+  }
+
+  .portfolio-hero .scroll-cue {
+    position: static;
+    align-self: flex-end;
+    margin-top: 1.5rem;
+  }
+
+  .dock-about,
+  .dock-manifesto,
+  .dock-experience,
+  .dock-skills,
+  .dock-education,
+  .dock-hackathons,
+  .dock-certificates {
+    display: none;
+  }
+
+  .contact-section {
+    display: flex;
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+    grid-template-columns: none;
+  }
+
+  .contact-section .dock-contact {
+    position: static;
+    width: 100%;
+    height: 240px;
+    flex: none;
+    margin: 0;
+  }
+
+  .portfolio-page[data-stage-enabled="false"] .dock-hero,
+  .portfolio-page[data-stage-enabled="false"] .dock-contact {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .portfolio-hero {
+    padding-top: 4rem;
+    padding-bottom: 2rem;
+  }
+
+  .portfolio-hero .dock-hero {
+    height: clamp(120px, 30svh, 150px);
+    margin-bottom: 0.5rem;
+  }
+
+  .portfolio-hero .portfolio-kicker {
+    margin-bottom: 1.25rem;
   }
 }
 
