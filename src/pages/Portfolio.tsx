@@ -104,7 +104,10 @@ export default function Portfolio() {
   }, [tier, plainView]);
 
   return (
-    <div className="portfolio-page relative min-h-screen overflow-x-clip font-sans">
+    <div
+      className="portfolio-page relative min-h-screen overflow-x-clip font-sans"
+      data-stage-enabled={String(tier !== "off" && !plainView)}
+    >
       {stageReady && tier !== "off" && (
         <Suspense fallback={null}>
           <Stage tier={tier} />

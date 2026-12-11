@@ -128,7 +128,7 @@ const ABOUT_FLIP_DURATION_SECONDS = 0.9;
 
 export function FlyingRobot({ tier }: FlyingRobotProps) {
   const { scene: source } = useGLTF(ROBOT_MODEL_URL);
-  const { viewport, camera, gl } = useThree();
+  const { viewport, camera, gl, size } = useThree();
   const groupRef = useRef<THREE.Group>(null);
   const ringsRef = useRef<THREE.Group>(null);
   const waveUntilRef = useRef(0);
@@ -137,6 +137,10 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
   const barrelRollStartRef = useRef<number | null>(null);
   const lastCommandSeqRef = useRef(0);
   const breakAmountRef = useRef(stageState.robotBroken ? 1 : 0);
+  const mobileLayout = useMemo(
+    () => window.matchMedia("(max-width: 900px)"),
+    [],
+  );
 
   const robot = useMemo(() => createRobotModel(source), [source]);
 
@@ -184,6 +188,7 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
     const pointer = new THREE.Vector2();
 
     const onClick = (event: MouseEvent) => {
+      if (mobileLayout.matches) return;
       const target = event.target;
       if (
         target instanceof Element &&
@@ -216,8 +221,32 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
 
     const dt = Math.min(delta, 0.05);
     const time = state.clock.getElapsedTime();
-    const width = window.innerWidth;
-    const height = window.innerHeight;
+    const isMobile = mobileLayout.matches;
+    const canvasBounds = isMobile ? gl.domElement.getBoundingClientRect() : null;
+    const width = isMobile
+      ? canvasBounds?.width || size.width || window.innerWidth
+      : window.innerWidth;
+    const height = isMobile
+      ? canvasBounds?.height || size.height || window.innerHeight
+      : window.innerHeight;
+    const viewportLeft = canvasBounds?.left ?? 0;
+    const viewportTop = canvasBounds?.top ?? 0;
+    const visualViewport = isMobile ? window.visualViewport : null;
+    const visibleViewportTop = Math.max(
+      viewportTop,
+      visualViewport?.offsetTop ?? viewportTop,
+      isMobile
+        ? (document
+            .querySelector<HTMLElement>(".site-header")
+            ?.getBoundingClientRect().bottom ?? 0)
+        : 60,
+    );
+    const visibleViewportBottom = Math.min(
+      viewportTop + height,
+      visualViewport
+        ? visualViewport.offsetTop + visualViewport.height
+        : viewportTop + height,
+    );
     let targetBounds: DOMRect | null = null;
     let targetVisibleBounds: {
       top: number;
@@ -233,10 +262,16 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
     )) {
       const bounds = dock.getBoundingClientRect();
       const visibleBounds = {
-        top: Math.max(bounds.top, 60),
-        bottom: Math.min(bounds.bottom, height),
-        left: Math.max(bounds.left, 0),
-        right: Math.min(bounds.right, width),
+        top: Math.max(
+          bounds.top,
+          isMobile ? visibleViewportTop : 60,
+        ),
+        bottom: Math.min(
+          bounds.bottom,
+          isMobile ? visibleViewportBottom : height,
+        ),
+        left: Math.max(bounds.left, viewportLeft),
+        right: Math.min(bounds.right, viewportLeft + width),
       };
       const visibleWidth = visibleBounds.right - visibleBounds.left;
       const visibleHeight = visibleBounds.bottom - visibleBounds.top;
@@ -254,6 +289,11 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
     }
 
     if (!targetBounds) {
+      if (isMobile) {
+        group.scale.setScalar(0);
+        group.visible = false;
+        return;
+      }
       group.scale.setScalar(THREE.MathUtils.damp(group.scale.x, 0.001, 12, dt));
       group.visible = group.scale.x > 0.002;
       return;
@@ -268,20 +308,43 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
     const centerX = visibleBounds.left + visibleWidth / 2;
     const centerY = visibleBounds.top + visibleHeight / 2;
     const drag = stageState.robotDrag;
-    const targetX = (centerX - width / 2) * worldPerPixel + drag.offsetX;
+    const targetX =
+      (centerX - (viewportLeft + width / 2)) * worldPerPixel +
+      (isMobile ? 0 : drag.offsetX);
     const targetY =
-      (height / 2 - centerY) * worldPerPixel +
-      drag.offsetY +
-      Math.sin(time * 2) * 0.05;
-    const targetScale =
-      Math.min(visibleHeight * 0.82, visibleWidth * 1.05) * worldPerPixel;
+      (height / 2 - (centerY - viewportTop)) * worldPerPixel +
+      (isMobile ? 0 : drag.offsetY) +
+      (isMobile ? 0 : Math.sin(time * 2) * 0.05);
+    const targetScale = isMobile
+      ? Math.min(visibleHeight * 0.58, visibleWidth * 0.58) * worldPerPixel
+      : Math.min(visibleHeight * 0.82, visibleWidth * 1.05) * worldPerPixel;
 
-    group.position.x = THREE.MathUtils.damp(group.position.x, targetX, 10, dt);
-    group.position.y = THREE.MathUtils.damp(group.position.y, targetY, 12, dt);
-    group.position.z = THREE.MathUtils.damp(group.position.z, 0, 8, dt);
-    group.scale.setScalar(
-      THREE.MathUtils.damp(group.scale.x, targetScale, 10, dt),
-    );
+    if (isMobile) {
+      group.position.set(targetX, targetY, 0);
+      group.scale.setScalar(
+        Math.min(
+          THREE.MathUtils.damp(group.scale.x, targetScale, 10, dt),
+          targetScale,
+        ),
+      );
+    } else {
+      group.position.x = THREE.MathUtils.damp(
+        group.position.x,
+        targetX,
+        10,
+        dt,
+      );
+      group.position.y = THREE.MathUtils.damp(
+        group.position.y,
+        targetY,
+        12,
+        dt,
+      );
+      group.position.z = THREE.MathUtils.damp(group.position.z, 0, 8, dt);
+      group.scale.setScalar(
+        THREE.MathUtils.damp(group.scale.x, targetScale, 10, dt),
+      );
+    }
 
     const yaw = scrollState.pointerX * 0.35;
     const spinDuration = 1.6;
@@ -374,7 +437,7 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
     for (const part of robot.parts) {
       part.pivot.position
         .copy(part.home)
-        .addScaledVector(part.direction, breakAmount);
+        .addScaledVector(part.direction, breakAmount * (isMobile ? 0.25 : 1));
       part.pivot.rotation.set(0, breakAmount * part.direction.x * 3, 0);
 
       if (part.pivot.name.endsWith("_Head")) {

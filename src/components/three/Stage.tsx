@@ -35,9 +35,12 @@ function FrameController() {
       notifyScrollActivity();
       invalidate();
     };
+    const visualViewport = window.visualViewport;
 
     document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener("resize", onResize, { passive: true });
+    visualViewport?.addEventListener("resize", onResize, { passive: true });
+    visualViewport?.addEventListener("scroll", onResize, { passive: true });
 
     // Trigger initial frames on mount
     notifyScrollActivity();
@@ -47,6 +50,8 @@ function FrameController() {
       unsub();
       document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("resize", onResize);
+      visualViewport?.removeEventListener("resize", onResize);
+      visualViewport?.removeEventListener("scroll", onResize);
     };
   }, [invalidate]);
 

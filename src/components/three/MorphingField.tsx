@@ -229,7 +229,10 @@ export function MorphingField({ tier }: MorphingFieldProps) {
     if (activeDock) {
       const bounds = activeDock.getBoundingClientRect();
       hasVisibleDock =
-        bounds.top < window.innerHeight * 0.75 && bounds.bottom > 0;
+        bounds.width > 0 &&
+        bounds.height > 0 &&
+        bounds.top < window.innerHeight * 0.75 &&
+        bounds.bottom > 0;
       if (hasVisibleDock) {
         robotCenterX =
           ((bounds.left + bounds.width / 2) / window.innerWidth) * 2 - 1;
