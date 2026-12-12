@@ -468,8 +468,17 @@
 .projects-section {
   width: 100%;
   max-width: none;
-  padding-right: 0;
-  padding-left: 0;
+  padding: 0;
+}
+
+.projects-sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(5.5rem, 11svh, 7rem);
 }
 
 .section-heading {
@@ -491,6 +500,7 @@
 }
 
 .project-reel {
+  width: 100%;
   overflow: hidden;
   padding: 0.5rem 0 1rem;
 }
@@ -499,12 +509,22 @@
   display: flex;
   width: max-content;
   gap: 1rem;
-  animation: reel-slide 58s linear infinite;
+  will-change: transform;
 }
 
-.project-reel:hover .project-reel-track,
-.project-reel:focus-within .project-reel-track {
-  animation-play-state: paused;
+.projects-section--reduced-motion .projects-sticky {
+  position: relative;
+  min-height: 0;
+  padding-block: 5.5rem;
+}
+
+.projects-section--reduced-motion .project-reel {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.projects-section--reduced-motion .project-reel-track {
+  transform: none !important;
 }
 
 .project-reel-card {
@@ -1535,12 +1555,6 @@
   }
 }
 
-@keyframes reel-slide {
-  to {
-    transform: translateX(calc(-50% - 0.5rem));
-  }
-}
-
 @keyframes cue-bob {
   50% {
     transform: translateY(4px);
@@ -1558,6 +1572,10 @@
     min-height: auto;
     padding-top: 6rem;
     padding-bottom: 6rem;
+  }
+
+  .projects-section {
+    padding: 0;
   }
 
   .portfolio-hero {
@@ -1720,6 +1738,10 @@
   .project-reel-card {
     width: min(86vw, 350px);
     min-height: 400px;
+  }
+
+  .projects-sticky {
+    padding-block: 6rem;
   }
 
   .project-library,
