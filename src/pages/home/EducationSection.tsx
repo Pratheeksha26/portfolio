@@ -16,13 +16,15 @@ export function EducationSection() {
         <div className="education-grid">
           {EDUCATION.map((item, index) => (
             <article className="education-card" key={item.degree}>
-              <span className="education-index">0{index + 1}</span>
-              <p className="portfolio-eyebrow">
-                {item.period} · {item.status}
-              </p>
+              <div className="education-meta-row">
+                <span className="education-index">0{index + 1}</span>
+                <span className="education-period">
+                  {item.period} · {item.status}
+                </span>
+              </div>
               <h3>{item.degree}</h3>
-              <p>{item.institution}</p>
-              <span>{item.focus}</span>
+              <p className="education-institution">{item.institution}</p>
+              <p className="education-focus">{item.focus}</p>
             </article>
           ))}
         </div>

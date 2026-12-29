@@ -22,28 +22,27 @@ export const CERTIFICATES: CertificateEntry[] = [
       "https://www.credly.com/badges/27da7e5c-c256-49e9-bcc7-3c697197459b",
   },
   {
-    title: "Computational Cyber Security",
-    issuer: "IGNOU / Uttarakhand Open University",
-    date: "Jan 2026",
-    summary:
-      "Proctored coursework on threat vectors and secure data systems (Score: 71/100, Distinction).",
-    verifyUrl: "https://www.linkedin.com/in/pratheeksha-89b02b259",
-  },
-  {
-    title: "Elements of Artificial Intelligence",
-    issuer: "University of Helsinki",
-    date: "Aug 2025",
-    summary:
-      "Foundations of probabilistic AI, decision-making agents, and AI ethics.",
-    verifyUrl: "https://www.linkedin.com/in/pratheeksha-89b02b259",
-  },
-  {
-    title: "Algorithms & Neural Data Structures",
+    title: "Introduction to Cloud Computing",
     issuer: "Infosys Springboard",
-    date: "Jan 2025",
+    date: "Jul 2026",
     summary:
-      "Python data structures and algorithmic foundations for data science workflows.",
+      "Course completion certificate in cloud computing fundamentals from Infosys Springboard (Issued July 17, 2026).",
     verifyUrl: "https://verify.onwingspan.com",
+  },
+  {
+    title: "Fundamentals of Information Security",
+    issuer: "Infosys Springboard",
+    date: "Oct 2026",
+    summary:
+      "Course completion certificate in information security fundamentals from Infosys Springboard (Issued October 7, 2026).",
+    verifyUrl: "https://verify.onwingspan.com",
+  },
+  {
+    title: "Agentic AI Certified Foundations Associate",
+    issuer: "Oracle University",
+    date: "Oct 2026",
+    summary:
+      "Oracle Certified Foundations Associate in Agentic AI, recognized by Oracle Corporation (Valid until Oct 28, 2028 · ID: 332419870AAI26OFA).",
   },
 ];
 

@@ -20,9 +20,9 @@ export function BackgroundField({ tier }: BackgroundFieldProps) {
     const colors = new Float32Array(count * 3);
 
     const primaryColor = new THREE.Color(
-      readCssHslColor("--primary", "#22d3ee"),
+      readCssHslColor("--primary", "#8f241e"),
     );
-    const mutedColor = new THREE.Color("#334155");
+    const mutedColor = new THREE.Color("#78716c");
 
     const spreadX = Math.max(viewport.width * 1.45, 16);
     const spreadY = Math.max(viewport.height * 1.5, 12);
@@ -90,7 +90,7 @@ export function BackgroundField({ tier }: BackgroundFieldProps) {
       const by = basePositions[i3 + 1];
       const bz = basePositions[i3 + 2];
 
-      let x = bx + Math.sin(t * 0.18 + i * 0.13) * 0.08;
+      let x = bx + Math.sin(t * 0.09 + i * 0.13) * 0.06;
       // Wrap Y gently for continuous parallax across scroll
       const rawY = by + scrollOffset * (0.35 + (bz + 6.7) * 0.08);
       const wrapH = Math.max(viewport.height * 1.5, 12);

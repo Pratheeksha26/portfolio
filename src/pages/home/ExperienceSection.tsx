@@ -34,51 +34,46 @@ export function ExperienceSection({
         </h2>
         <div className="experience-list">
           {EXPERIENCES.map((item, index) => {
-            const expanded =
-              includeProjectDetails || activeExperience === index;
+            const isActive = activeExperience === index;
             return (
               <article
-                className={`experience-card${expanded ? " is-active" : ""}`}
-                data-tilt
+                className={`experience-card${isActive ? " is-active" : ""}`}
                 key={item.company}
+                onMouseEnter={() => activateExperience(index)}
               >
                 <button
                   type="button"
                   className="experience-trigger"
-                  aria-expanded={expanded}
+                  aria-pressed={isActive}
                   onClick={() => activateExperience(index, true)}
-                  onMouseEnter={() => activateExperience(index)}
                 >
-                  <span className="experience-date">
-                    <CalendarDays size={15} aria-hidden="true" />
-                    {item.period}
-                  </span>
-                  <span className="experience-title">
+                  <span className="experience-meta-row">
                     <span className="experience-index">
                       0{index + 1} / {item.location}
                     </span>
+                    <span className="experience-date">
+                      <CalendarDays size={13} aria-hidden="true" />
+                      {item.period}
+                    </span>
+                  </span>
+                  <span className="experience-title">
                     <strong>{item.role}</strong>
                     <span className="experience-company">{item.company}</span>
                   </span>
-                  <span className="experience-toggle" aria-hidden="true">
-                    {expanded ? "−" : "+"}
-                  </span>
                 </button>
-                {expanded && (
-                  <div className="experience-details">
-                    <p className="experience-summary">{item.summary}</p>
-                    <ul>
-                      {item.bullets.map((bullet) => (
-                        <li key={bullet}>{cleanUserText(bullet)}</li>
-                      ))}
-                    </ul>
-                    <div className="project-tags">
-                      {item.tech.map((tech) => (
-                        <span key={tech}>{tech}</span>
-                      ))}
-                    </div>
+                <div className="experience-details">
+                  <p className="experience-summary">{item.summary}</p>
+                  <ul>
+                    {item.bullets.map((bullet) => (
+                      <li key={bullet}>{cleanUserText(bullet)}</li>
+                    ))}
+                  </ul>
+                  <div className="project-tags">
+                    {item.tech.map((tech) => (
+                      <span key={tech}>{tech}</span>
+                    ))}
                   </div>
-                )}
+                </div>
               </article>
             );
           })}

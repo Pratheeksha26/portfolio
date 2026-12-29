@@ -2,10 +2,10 @@
 @import "tw-animate-css";
 
 @theme inline {
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sans);
+  --font-sans: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --font-display: "Playfair Display", "Instrument Serif", Georgia, serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-serif: "Playfair Display", "Instrument Serif", Georgia, serif;
 
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -23,55 +23,65 @@
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
 
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.1875rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.25rem;
+  --radius-2xl: 0.375rem;
 }
 
 :root {
-  /* Deep navy-black canvas */
-  --background: 228 50% 4%;
-  --foreground: 210 40% 98%;
+  /* Crisp broadsheet newsprint canvas */
+  --background: 40 38% 95%;
+  --foreground: 30 12% 8%;
 
-  /* Soft periwinkle accent */
-  --primary: 224 63% 74%;
-  --primary-foreground: 228 50% 6%;
+  /* Vintage editorial crimson ink */
+  --primary: 3 65% 33%;
+  --primary-foreground: 40 44% 96%;
 
-  /* Deep slate surface & secondary */
-  --secondary: 225 32% 10%;
-  --secondary-foreground: 210 40% 98%;
+  /* Aged paper surface & secondary */
+  --secondary: 38 30% 83%;
+  --secondary-foreground: 32 18% 11%;
 
-  --accent: 225 32% 13%;
-  --accent-foreground: 224 80% 89%;
+  --accent: 38 28% 80%;
+  --accent-foreground: 32 18% 11%;
 
-  --muted: 225 25% 14%;
+  --muted: 37 22% 82%;
   /* >= 4.5:1 contrast against --background and --card */
-  --muted-foreground: 215 20% 70%;
+  --muted-foreground: 32 14% 20%;
 
-  --card: 228 38% 7%;
-  --card-foreground: 210 40% 98%;
+  --card: 40 44% 94%;
+  --card-foreground: 32 18% 10%;
 
-  --border: 225 28% 16%;
-  --input: 225 28% 18%;
-  --ring: 224 63% 74%;
+  --border: 35 20% 66%;
+  --input: 35 20% 68%;
+  --ring: 3 65% 33%;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
     @apply bg-background text-foreground antialiased font-sans;
-    background-image: radial-gradient(
-      ellipse 80% 50% at 50% -15%,
-      hsl(var(--primary) / 0.08) 0%,
-      transparent 65%
-    );
-    background-size: 100% 100%;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    background-image:
+      radial-gradient(
+        ellipse 95% 65% at 50% 45%,
+        transparent 55%,
+        hsl(34 26% 68% / 0.38) 100%
+      ),
+      repeating-linear-gradient(
+        0deg,
+        hsl(32 18% 10% / 0.022) 0px,
+        hsl(32 18% 10% / 0.022) 1px,
+        transparent 1px,
+        transparent 26px
+      );
+    background-size: 100% 100%, 100% 26px;
     background-attachment: fixed;
   }
 
@@ -81,8 +91,9 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-sans);
-    letter-spacing: -0.025em;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
 
   a:focus-visible,
@@ -163,60 +174,60 @@
   }
 
   .film-card {
-    @apply rounded-2xl border border-border/70 bg-card/70 backdrop-blur-sm;
+    @apply rounded-sm border border-foreground/25 bg-card/95;
   }
 
   .film-chip {
-    @apply inline-flex min-h-8 items-center rounded-full border border-border bg-secondary/70 px-3 py-1 text-xs text-foreground/85;
+    @apply inline-flex min-h-8 items-center rounded-sm border border-foreground/25 bg-secondary px-3 py-1 font-mono text-xs text-foreground/90;
   }
 
   .film-button {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-card/70 px-5 text-sm font-medium text-foreground transition-[transform,border-color,background-color] duration-200;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-foreground bg-card px-5 text-sm font-medium text-foreground transition-[transform,border-color,background-color] duration-200;
   }
   .film-button:hover {
-    @apply -translate-y-0.5 border-primary/50 text-primary;
+    @apply -translate-y-0.5 border-primary bg-primary text-primary-foreground;
   }
   .film-button-primary {
-    @apply border-primary bg-primary text-primary-foreground;
+    @apply border-foreground bg-foreground text-background;
   }
   .film-button-primary:hover {
-    @apply text-primary-foreground;
+    @apply border-primary bg-primary text-primary-foreground;
   }
 
   .film-icon-button {
-    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card/70 text-foreground transition-colors;
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-sm border border-foreground/30 bg-card text-foreground transition-colors;
   }
   .film-icon-button:hover {
-    @apply border-primary/50 text-primary;
+    @apply border-primary text-primary;
   }
 
   .film-input {
-    @apply min-h-11 w-full rounded-lg border border-border bg-background/70 px-3 text-sm text-foreground;
+    @apply min-h-11 w-full rounded-sm border border-foreground/30 bg-card px-3 text-sm text-foreground;
   }
 }
 
-/* Subtle dot pattern helper */
+/* Subtle halftone / newsprint dot pattern helper */
 .dot-grid {
   background-image: radial-gradient(
-    hsl(188 86% 53% / 0.12) 1px,
+    hsl(32 14% 9% / 0.12) 1px,
     transparent 1px
   );
-  background-size: 28px 28px;
+  background-size: 24px 24px;
 }
 
 .film-vignette {
-  box-shadow: inset 0 0 140px hsl(222 45% 2% / 0.42);
+  box-shadow: inset 0 0 160px hsl(34 28% 48% / 0.34);
 }
 
 .film-grain {
-  opacity: 0.035;
+  opacity: 0.065;
   background-image: repeating-radial-gradient(
     circle at 18% 32%,
-    hsl(210 40% 98% / 0.24) 0 1px,
+    hsl(32 18% 10% / 0.28) 0 1px,
     transparent 1px 3px
   );
-  background-size: 7px 7px;
-  mix-blend-mode: soft-light;
+  background-size: 6px 6px;
+  mix-blend-mode: multiply;
 }
 
 .film-case-entry {

@@ -17,40 +17,49 @@ export function CertificatesSection() {
           </h2>
         </div>
       </div>
-      <div className="certificate-grid">
-        {CERTIFICATES.map((item, index) => (
-          <article className="certificate-card reveal" key={item.title}>
-            <span className="certificate-index">0{index + 1}</span>
-            <p className="portfolio-eyebrow">
-              {item.issuer} · {item.date}
-            </p>
-            <h3>{item.title}</h3>
-            <p>{item.summary}</p>
-            {item.verifyUrl && !item.verifyUrl.endsWith("-") && (
-              <a
-                className="text-link"
-                href={item.verifyUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                Verify credential <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            )}
-          </article>
-        ))}
-      </div>
-      <div className="awards-row">
-        {AWARDS.map((item) => (
-          <article className="award-item" key={item.title}>
-            <Sparkles size={16} aria-hidden="true" />
-            <div>
-              <h3>{item.title}</h3>
-              <p>
-                {item.issuer} · {item.year}
-              </p>
-            </div>
-          </article>
-        ))}
+      <div className="receipts-spread">
+        <div className="certificate-ledger">
+          <p className="ledger-kicker">Official Registry · Verified Credentials</p>
+          {CERTIFICATES.map((item, index) => (
+            <article className="certificate-row reveal" key={item.title}>
+              <div className="certificate-row-meta">
+                <span className="certificate-index">No. 0{index + 1}</span>
+                <span className="certificate-issuer">{item.issuer}</span>
+                <span className="certificate-date">{item.date}</span>
+              </div>
+              <div className="certificate-row-body">
+                <h3>{item.title}</h3>
+                <p className="certificate-summary">{item.summary}</p>
+              </div>
+              {item.verifyUrl && !item.verifyUrl.endsWith("-") && (
+                <a
+                  className="certificate-verify"
+                  href={item.verifyUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  Verify <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+        <aside className="awards-wrap" aria-label="Honors and distinctions">
+          <p className="awards-heading">Honors &amp; Distinctions</p>
+          <div className="awards-row">
+            {AWARDS.map((item) => (
+              <article className="award-item" key={item.title}>
+                <Sparkles size={15} aria-hidden="true" />
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>
+                    {item.issuer} · {item.year}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </aside>
       </div>
     </section>
   );

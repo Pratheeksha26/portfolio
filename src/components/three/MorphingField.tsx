@@ -22,7 +22,177 @@ const EMPHASIZED_SECTIONS = new Set([
   "certificates",
 ]);
 
-function createShape(section: string, count: number): Float32Array {
+interface BrainNetwork {
+  nodes: [number, number, number][];
+  edges: [number, number][];
+}
+
+function buildBrainNetwork(nodeCount: number): BrainNetwork {
+  const nodes: [number, number, number][] = [];
+  const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+  const cortexCount = Math.floor(nodeCount * 0.76);
+  const cerebellumCount = Math.floor(nodeCount * 0.15);
+  const stemCount = nodeCount - cortexCount - cerebellumCount;
+
+  // Cerebral hemispheres (with arched inferior base & frontal/occipital profile)
+  for (let i = 0; i < cortexCount; i += 1) {
+    const side = i % 2 === 0 ? 1 : -1;
+    const hemiIndex = Math.floor(i / 2);
+    const hemiTotal = Math.max(1, Math.ceil(cortexCount / 2));
+    const t = (hemiIndex + 0.5) / hemiTotal;
+    const theta = hemiIndex * goldenAngle;
+
+    const ny = 1 - 2 * t;
+    const rXZ = Math.sqrt(Math.max(1 - ny * ny, 0));
+    const nx = Math.abs(Math.cos(theta)) * rXZ;
+    const nz = Math.sin(theta) * rXZ;
+
+    // Frontal taper (+z) and fuller occipital dome (-z)
+    const frontalTaper = nz > 0 ? 1 - 0.22 * nz * nz : 1 - 0.08 * nz * nz;
+    const inferiorCurve = ny < 0 ? 0.52 + 0.12 * Math.sin(nz * Math.PI) : 1;
+    const temporalBulge =
+      Math.exp(-Math.pow(ny + 0.24, 2) * 8) *
+      Math.exp(-Math.pow(nz - 0.08, 2) * 3.5) *
+      Math.max(0, nx - 0.2);
+
+    // Subtle organic surface undulation
+    const undulation =
+      1 +
+      0.045 * Math.sin(nx * 6 + nz * 5) +
+      0.035 * Math.cos(ny * 7 - nz * 4);
+
+    const x =
+      side * (nx * 1.44 * frontalTaper * undulation + temporalBulge * 0.26 + 0.07);
+    const y = (ny * 1.32 * inferiorCurve - temporalBulge * 0.1) * undulation + 0.28;
+    const z = nz * 2.02 * undulation;
+    nodes.push([x, y, z]);
+  }
+
+  // Cerebellum tucked under the occipital lobe
+  for (let i = 0; i < cerebellumCount; i += 1) {
+    const side = i % 2 === 0 ? 1 : -1;
+    const t = (i + 0.5) / cerebellumCount;
+    const theta = i * goldenAngle;
+    const ny = 1 - 2 * t;
+    const r = Math.sqrt(Math.max(1 - ny * ny, 0));
+    const nx = Math.cos(theta) * r;
+    const nz = Math.sin(theta) * r;
+
+    nodes.push([
+      side * 0.38 + nx * 0.54,
+      -0.76 + ny * 0.4,
+      -0.96 + nz * 0.54,
+    ]);
+  }
+
+  // Brainstem angled gently downward and forward
+  for (let i = 0; i < stemCount; i += 1) {
+    const u = (i + 0.5) / Math.max(1, stemCount);
+    const theta = i * goldenAngle * 2.4;
+    const radius = 0.24 * (1 - u * 0.42);
+    nodes.push([
+      Math.cos(theta) * radius,
+      -0.55 - u * 1.28,
+      -0.38 + u * 0.22 + Math.sin(theta) * radius,
+    ]);
+  }
+
+  // Connect each node to its nearest neighbors to form a crisp plexus wireframe
+  const edges: [number, number][] = [];
+  const edgeSet = new Set<string>();
+  const maxNeighbors = 4;
+  const maxDistSq = 0.78 * 0.78;
+
+  for (let i = 0; i < nodes.length; i += 1) {
+    const [ax, ay, az] = nodes[i];
+    const candidates: { j: number; d2: number }[] = [];
+    for (let j = 0; j < nodes.length; j += 1) {
+      if (i === j) continue;
+      const [bx, by, bz] = nodes[j];
+      const dx = ax - bx;
+      const dy = ay - by;
+      const dz = az - bz;
+      const d2 = dx * dx + dy * dy + dz * dz;
+      if (d2 <= maxDistSq) {
+        candidates.push({ j, d2 });
+      }
+    }
+    candidates.sort((a, b) => a.d2 - b.d2);
+    const limit = Math.min(maxNeighbors, candidates.length);
+    for (let k = 0; k < limit; k += 1) {
+      const j = candidates[k].j;
+      const key = i < j ? `${i}-${j}` : `${j}-${i}`;
+      if (!edgeSet.has(key)) {
+        edgeSet.add(key);
+        edges.push([i, j]);
+      }
+    }
+  }
+
+  return { nodes, edges };
+}
+
+function createBrainPoint(
+  index: number,
+  count: number,
+  network: BrainNetwork,
+): [number, number, number] {
+  const { nodes, edges } = network;
+  const scale = 1.28;
+  const floatingCount = Math.min(64, Math.floor(count * 0.035));
+  const nodeClusterSize = 3;
+  const nodePointCount = Math.min(nodes.length * nodeClusterSize, Math.floor(count * 0.25));
+
+  // Bright vertex node clusters
+  if (index < nodePointCount) {
+    const node = nodes[index % nodes.length];
+    const clusterIdx = Math.floor(index / nodes.length);
+    const jitter = clusterIdx === 0 ? 0 : 0.016;
+    return [
+      node[0] * scale + (Math.sin(index * 12.9898) * 0.5) * jitter,
+      node[1] * scale + (Math.cos(index * 78.233) * 0.5) * jitter,
+      node[2] * scale + (Math.sin(index * 37.719) * 0.5) * jitter,
+    ];
+  }
+
+  // Sparse floating particles around the brain silhouette
+  if (index >= count - floatingCount) {
+    const theta = index * 2.39996;
+    const phi = Math.acos(1 - 2 * (((index - (count - floatingCount)) + 0.5) / floatingCount));
+    const r = (2.1 + (index % 7) * 0.16) * scale;
+    return [
+      Math.sin(phi) * Math.cos(theta) * r * 0.85,
+      Math.cos(phi) * r * 0.72 - 0.15 * scale,
+      Math.sin(phi) * Math.sin(theta) * r * 1.15,
+    ];
+  }
+
+  // Dots evenly spaced along each plexus edge so lines are formed through dots
+  if (edges.length > 0) {
+    const edgePointIndex = index - nodePointCount;
+    const totalEdgePoints = count - floatingCount - nodePointCount;
+    const pointsPerEdge = Math.max(1, Math.floor(totalEdgePoints / edges.length));
+    const edgeIdx = Math.min(edges.length - 1, Math.floor(edgePointIndex / pointsPerEdge));
+    const stepInEdge = edgePointIndex % pointsPerEdge;
+    const t = (stepInEdge + 0.5) / pointsPerEdge;
+    const [aIdx, bIdx] = edges[edgeIdx];
+    const a = nodes[aIdx];
+    const b = nodes[bIdx];
+    return [
+      (a[0] + (b[0] - a[0]) * t) * scale,
+      (a[1] + (b[1] - a[1]) * t) * scale,
+      (a[2] + (b[2] - a[2]) * t) * scale,
+    ];
+  }
+
+  return [0, 0, 0];
+}
+
+function createShape(
+  section: string,
+  count: number,
+  brainNetwork: BrainNetwork,
+): Float32Array {
   const positions = new Float32Array(count * 3);
   const goldenAngle = Math.PI * (3 - Math.sqrt(5));
   const randomOffset = () => Math.random() - 0.5;
@@ -77,11 +247,7 @@ function createShape(section: string, count: number): Float32Array {
         break;
       }
       case "experience": {
-        const spiralAngle = u * Math.PI * 8 + (index % 2) * Math.PI;
-        const spiralRadius = index % 9 ? 1.7 : 1.7 * Math.random();
-        x = Math.cos(spiralAngle) * spiralRadius;
-        shapeY = (u - 0.5) * 6;
-        z = Math.sin(spiralAngle) * spiralRadius;
+        [x, shapeY, z] = createBrainPoint(index, count, brainNetwork);
         break;
       }
       case "education": {
@@ -153,10 +319,13 @@ export function MorphingField({ tier }: MorphingFieldProps) {
   const { geometry, material, targets } = useMemo(() => {
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
-    const targets = SECTION_IDS.map((section) => createShape(section, count));
-    const primary = new THREE.Color("#8fa8e8");
-    const highlight = new THREE.Color("#c9d6ff");
-    const muted = new THREE.Color("#5c6fa8");
+    const brainNetwork = buildBrainNetwork(tier === "full" ? 260 : 150);
+    const targets = SECTION_IDS.map((section) =>
+      createShape(section, count, brainNetwork),
+    );
+    const primary = new THREE.Color("#1b1712");
+    const highlight = new THREE.Color("#8b231d");
+    const muted = new THREE.Color("#6e6252");
 
     for (let index = 0; index < count; index += 1) {
       const offset = index * 3;
@@ -174,7 +343,7 @@ export function MorphingField({ tier }: MorphingFieldProps) {
     geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
     const material = new THREE.PointsMaterial({
-      size: tier === "full" ? 0.042 : 0.05,
+      size: tier === "full" ? 0.048 : 0.055,
       vertexColors: true,
       transparent: true,
       opacity: 0.4,
@@ -263,7 +432,7 @@ export function MorphingField({ tier }: MorphingFieldProps) {
     } else if (isFlat) {
       points.rotation.y = THREE.MathUtils.damp(points.rotation.y, 0, 3, delta);
     } else {
-      points.rotation.y += delta * (emphasized ? 0.32 : 0.18);
+      points.rotation.y += delta * (emphasized ? 0.16 : 0.09);
     }
     points.rotation.x = THREE.MathUtils.damp(
       points.rotation.x,

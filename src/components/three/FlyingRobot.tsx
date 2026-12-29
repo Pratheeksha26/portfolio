@@ -19,6 +19,42 @@ interface RobotPart {
   side: number;
 }
 
+function makeWhiteEyeTexture(
+  source: THREE.Texture | null,
+): THREE.Texture | null {
+  if (!source || !source.image) return source;
+  const img = source.image as HTMLImageElement | HTMLCanvasElement | ImageBitmap;
+  const width = "width" in img ? img.width : 0;
+  const height = "height" in img ? img.height : 0;
+  if (!width || !height) return source;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return source;
+
+  ctx.drawImage(img, 0, 0, width, height);
+  const imageData = ctx.getImageData(0, 0, width, height);
+  const data = imageData.data;
+  for (let i = 0; i < data.length; i += 4) {
+    const lum = Math.max(data[i], data[i + 1], data[i + 2]);
+    const v = lum > 30 ? Math.min(255, Math.round(lum * 1.15)) : 0;
+    data[i] = v;
+    data[i + 1] = v;
+    data[i + 2] = v;
+  }
+  ctx.putImageData(imageData, 0, 0);
+
+  const next = new THREE.CanvasTexture(canvas);
+  next.flipY = source.flipY;
+  next.colorSpace = source.colorSpace;
+  next.wrapS = source.wrapS;
+  next.wrapT = source.wrapT;
+  next.needsUpdate = true;
+  return next;
+}
+
 function createRobotModel(source: THREE.Group): {
   root: THREE.Group;
   height: number;
@@ -55,6 +91,11 @@ function createRobotModel(source: THREE.Group): {
   );
   model.updateMatrixWorld(true);
 
+  const newspaperPaper = new THREE.Color("#efe7d6");
+  const newspaperInk = new THREE.Color("#231e18");
+  const newspaperCrimson = new THREE.Color("#8b231d");
+  const eyeWhite = new THREE.Color("#ffffff");
+
   model.traverse((object) => {
     if (!(object instanceof THREE.Mesh)) return;
     const materials = Array.isArray(object.material)
@@ -62,7 +103,42 @@ function createRobotModel(source: THREE.Group): {
       : [object.material];
     materials.forEach((material) => {
       if (material instanceof THREE.MeshStandardMaterial) {
-        material.metalness = Math.min(material.metalness, 0.35);
+        const objName = object.name.toLowerCase();
+        const matName = material.name.toLowerCase();
+        const isEye = objName.includes("eye") || matName.includes("eye");
+        const isAntennaBulb =
+          objName.includes("antenna") ||
+          objName.includes("bulb") ||
+          matName.includes("antenna") ||
+          matName.includes("bulb") ||
+          matName.includes("glow") ||
+          (!isEye &&
+            (material.emissive.b > material.emissive.r + 0.08 ||
+              material.color.b > material.color.r + 0.08));
+
+        if (isEye) {
+          if (material.map) material.map = makeWhiteEyeTexture(material.map);
+          if (material.emissiveMap) {
+            material.emissiveMap = makeWhiteEyeTexture(material.emissiveMap);
+          }
+          material.color.copy(eyeWhite);
+          material.emissive.copy(eyeWhite);
+          material.emissiveIntensity = 1;
+        } else if (isAntennaBulb) {
+          material.map = null;
+          material.emissiveMap = null;
+          material.color.copy(newspaperCrimson);
+          material.emissive.copy(newspaperCrimson);
+          material.emissiveIntensity = 0.55;
+        } else {
+          const hsl = { h: 0, s: 0, l: 0 };
+          material.color.getHSL(hsl);
+          const target = hsl.l > 0.42 ? newspaperPaper : newspaperInk;
+          material.color.lerp(target, 0.82);
+          material.emissive.multiplyScalar(0.15);
+          material.roughness = Math.max(material.roughness, 0.45);
+        }
+        material.metalness = Math.min(material.metalness, 0.22);
         material.needsUpdate = true;
       }
     });
@@ -493,9 +569,9 @@ export function FlyingRobot({ tier }: FlyingRobotProps) {
               args={[radius, index % 2 === 0 ? 0.004 : 0.008, 6, 90]}
             />
             <meshBasicMaterial
-              color={index % 2 === 0 ? "#8fa8e8" : "#c9d6ff"}
+              color={index % 2 === 0 ? "#8b231d" : "#1b1712"}
               transparent
-              opacity={0.25}
+              opacity={0.22}
               depthWrite={false}
             />
           </mesh>
