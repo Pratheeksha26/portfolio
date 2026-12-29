@@ -48,14 +48,16 @@ export function HomeContent() {
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.12 },
+      { threshold: 0.08 },
     );
+
     const observeReveals = (root: ParentNode) => {
       root.querySelectorAll<HTMLElement>(".reveal").forEach((element) => {
         observer.observe(element);
       });
     };
     observeReveals(document);
+
     const mutations = new MutationObserver((records) => {
       for (const record of records) {
         record.addedNodes.forEach((node) => {
@@ -65,10 +67,43 @@ export function HomeContent() {
           }
         });
       }
+      scheduleSectionUpdate();
     });
     const main = document.querySelector(".portfolio-main");
     if (main) mutations.observe(main, { childList: true, subtree: true });
+
+    let frame = 0;
+    const updateSections = () => {
+      frame = 0;
+      const vh = window.innerHeight || 1;
+      const startY = vh * 0.94;
+      const endY = vh * 0.28;
+      const span = Math.max(startY - endY, 1);
+
+      document
+        .querySelectorAll<HTMLElement>("[data-portfolio-section]")
+        .forEach((section) => {
+          const top = section.getBoundingClientRect().top;
+          const raw = Math.min(Math.max((startY - top) / span, 0), 1);
+          const smooth = raw * raw * (3 - 2 * raw);
+          section.style.setProperty("--sec-p", smooth.toFixed(4));
+          section.style.setProperty("--sec-inv", (1 - smooth).toFixed(4));
+        });
+    };
+
+    const scheduleSectionUpdate = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(updateSections);
+    };
+
+    updateSections();
+    window.addEventListener("scroll", scheduleSectionUpdate, { passive: true });
+    window.addEventListener("resize", scheduleSectionUpdate, { passive: true });
+
     return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleSectionUpdate);
+      window.removeEventListener("resize", scheduleSectionUpdate);
       observer.disconnect();
       mutations.disconnect();
     };
@@ -91,7 +126,6 @@ export function HomeContent() {
 
   return (
     <div className="portfolio-shell">
-      <div className="portfolio-moon" aria-hidden="true" />
       <ScrollHud />
       <main className="portfolio-main">
         <Hero headline={headlines[headlineIndex]} robotBroken={robotBroken} />

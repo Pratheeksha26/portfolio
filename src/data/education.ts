@@ -8,17 +8,18 @@ export interface EducationEntry {
 
 export const EDUCATION: EducationEntry[] = [
   {
-    degree: "Master of Computer Applications (MCA)",
-    institution: "St. Aloysius Institute of Management (AIMIT)",
-    period: "2025 – Present",
+    degree: "Master of Computer Applications",
+    institution:
+      "St Aloysius Institute of Management & Information Technology (AIMIT)",
+    period: "Expected 05/2027",
     status: "In progress",
-    focus: "Specialization in AI & Data Science",
+    focus: "CGPA: 9.08 · Specialization in AI, ML and Deep Learning",
   },
   {
-    degree: "Bachelor of Computer Applications (BCA)",
-    institution: "NITTE Institute of Professional Education",
-    period: "2022 – 2025",
+    degree: "Bachelor of Computer Applications",
+    institution: "Nitte Institute of Professional Education",
+    period: "05/2025",
     status: "Completed",
-    focus: "Foundations in computer science and software development",
+    focus: "CGPA: 8.92 · Specialization in Artificial Intelligence",
   },
 ];

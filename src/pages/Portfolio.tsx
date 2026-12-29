@@ -11,7 +11,7 @@ export default function Portfolio() {
   const tier = useGraphicsTier();
   const [stageReady, setStageReady] = useState(false);
   const prefersReducedMotion = useReducedMotion();
-  const motionDisabled = prefersReducedMotion || tier === "off";
+  const motionDisabled = Boolean(prefersReducedMotion || tier === "off");
 
   useEffect(() => {
     const targetId = decodeURIComponent(window.location.hash.slice(1));
