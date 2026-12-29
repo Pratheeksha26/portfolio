@@ -30,7 +30,7 @@ export const HACKATHONS: HackathonEntry[] = [
     summary:
       "Built a surplus food redistribution platform matching donors with nearby NGOs in real time.",
     highlights: ["NGO matching", "Logistics workflow"],
-    link: "https://github.com/Parvathi2008/ciphera-CS01SW-",
+    link: "https://food-waster-reduction-project.vercel.app/",
   },
   {
     name: "MSME Hackathon",
