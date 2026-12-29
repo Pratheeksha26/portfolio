@@ -1,42 +1,8 @@
 import { useEffect, useState } from "react";
 
 export const ROBOT_MODEL_URL = "/ai_robot.glb";
-export const GRAPHICS_STORAGE_KEY = "portfolio-3d-enabled";
 
 export type GraphicsTier = "full" | "lite" | "off";
-
-type Listener = () => void;
-const listeners = new Set<Listener>();
-
-function notifyListeners() {
-  listeners.forEach((fn) => fn());
-}
-
-export function is3DEffectsUserEnabled(): boolean {
-  if (typeof window === "undefined") return true;
-  try {
-    const stored = window.localStorage.getItem(GRAPHICS_STORAGE_KEY);
-    return stored !== "false";
-  } catch {
-    return true;
-  }
-}
-
-export function set3DEffectsEnabled(enabled: boolean): void {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(GRAPHICS_STORAGE_KEY, String(enabled));
-  } catch {
-    // Ignore storage errors in private browsing
-  }
-  notifyListeners();
-}
-
-export function toggle3DEffects(): boolean {
-  const next = !is3DEffectsUserEnabled();
-  set3DEffectsEnabled(next);
-  return next;
-}
 
 function hasWebGLSupport(): boolean {
   if (typeof window === "undefined") return false;
@@ -60,8 +26,6 @@ export function computeGraphicsTier(): GraphicsTier {
     "(prefers-reduced-motion: reduce)"
   ).matches;
   if (prefersReducedMotion) return "off";
-
-  if (!is3DEffectsUserEnabled()) return "off";
 
   if (!hasWebGLSupport()) return "off";
 
@@ -90,19 +54,10 @@ export function useGraphicsTier(): GraphicsTier {
     motionMql.addEventListener("change", update);
     desktopMql.addEventListener("change", update);
     pointerMql.addEventListener("change", update);
-    listeners.add(update);
-
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === GRAPHICS_STORAGE_KEY) update();
-    };
-    window.addEventListener("storage", onStorage);
-
     return () => {
       motionMql.removeEventListener("change", update);
       desktopMql.removeEventListener("change", update);
       pointerMql.removeEventListener("change", update);
-      listeners.delete(update);
-      window.removeEventListener("storage", onStorage);
     };
   }, []);
 

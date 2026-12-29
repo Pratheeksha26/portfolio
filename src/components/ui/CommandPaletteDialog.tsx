@@ -18,7 +18,6 @@ import {
   Linkedin,
   Rocket,
   Search,
-  Sparkles,
 } from "lucide-react";
 import {
   Dialog,
@@ -28,9 +27,7 @@ import {
 } from "@/components/ui/dialog";
 import { PROJECTS } from "@/data/projects";
 import { PROJECT_INFO } from "@/data/projectinfo";
-import { toggle3DEffects, useGraphicsTier } from "@/lib/3d";
 import { triggerRobotBarrelRoll } from "@/lib/stageState";
-import { usePlainViewPreference } from "@/lib/plain-view";
 
 const SECTIONS = [
   { label: "About", href: "#about" },
@@ -54,8 +51,6 @@ export default function CommandPaletteDialog({
 }) {
   const [location, setLocation] = useLocation();
   const lenis = useLenis();
-  const tier = useGraphicsTier();
-  const [plainView, setPlainView] = usePlainViewPreference();
 
   useEffect(() => {
     if (!lenis) return;
@@ -126,17 +121,6 @@ export default function CommandPaletteDialog({
       triggerRobotBarrelRoll();
     }, 120);
   }, [jumpToSection]);
-
-  const handleToggle3D = useCallback(() => {
-    onOpenChange(false);
-    const next = toggle3DEffects();
-    toast.success(next ? "3D effects enabled" : "3D effects paused");
-  }, [onOpenChange]);
-
-  const handleTogglePlainView = useCallback(() => {
-    onOpenChange(false);
-    setPlainView(!plainView);
-  }, [onOpenChange, plainView, setPlainView]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -239,31 +223,6 @@ export default function CommandPaletteDialog({
               >
                 <Rocket size={14} className="text-muted-foreground" />
                 <span>Fly robot home</span>
-              </Command.Item>
-
-              <Command.Item
-                value="toggle 3d effects graphics performance"
-                onSelect={handleToggle3D}
-                className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm text-foreground/90 cursor-pointer aria-selected:bg-secondary aria-selected:text-primary"
-              >
-                <span className="flex items-center gap-3">
-                  <Sparkles size={14} className="text-muted-foreground" />
-                  <span>Toggle 3D effects</span>
-                </span>
-                <span className="text-xs font-mono text-muted-foreground">
-                  {tier === "off" ? "Off" : tier === "lite" ? "Lite" : "On"}
-                </span>
-              </Command.Item>
-
-              <Command.Item
-                value="toggle plain view reduce motion"
-                onSelect={handleTogglePlainView}
-                className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm text-foreground/90 cursor-pointer aria-selected:bg-secondary aria-selected:text-primary"
-              >
-                <span>Plain view / Reduce motion</span>
-                <span className="text-xs font-mono text-muted-foreground">
-                  {plainView ? "On" : "Off"}
-                </span>
               </Command.Item>
 
               <Command.Item

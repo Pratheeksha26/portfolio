@@ -4,7 +4,6 @@ import { scheduleRobotPreload, useGraphicsTier } from "@/lib/3d";
 import { updatePointerMetrics, updateScrollMetrics } from "@/lib/scrollState";
 import { useReducedMotion } from "framer-motion";
 import { HomeContent } from "./home/HomeContent";
-import { usePlainViewPreference } from "@/lib/plain-view";
 
 const Stage = lazy(() => import("@/components/three/Stage"));
 
@@ -12,10 +11,7 @@ export default function Portfolio() {
   const tier = useGraphicsTier();
   const [stageReady, setStageReady] = useState(false);
   const prefersReducedMotion = useReducedMotion();
-  const [plainViewPreference] = usePlainViewPreference();
-  const plainView = Boolean(
-    prefersReducedMotion || tier === "off" || plainViewPreference,
-  );
+  const motionDisabled = prefersReducedMotion || tier === "off";
 
   useEffect(() => {
     const targetId = decodeURIComponent(window.location.hash.slice(1));
@@ -75,7 +71,7 @@ export default function Portfolio() {
   }, []);
 
   useEffect(() => {
-    if (plainView) {
+    if (motionDisabled) {
       setStageReady(false);
       return;
     }
@@ -101,12 +97,12 @@ export default function Portfolio() {
       cancelPreload();
       globalThis.clearTimeout(timer);
     };
-  }, [tier, plainView]);
+  }, [tier, motionDisabled]);
 
   return (
     <div
       className="portfolio-page relative min-h-screen overflow-x-clip font-sans"
-      data-stage-enabled={String(tier !== "off" && !plainView)}
+      data-stage-enabled={String(tier !== "off" && !motionDisabled)}
     >
       {stageReady && tier !== "off" && (
         <Suspense fallback={null}>
