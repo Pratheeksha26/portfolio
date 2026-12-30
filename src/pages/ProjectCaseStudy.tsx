@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { useLenis } from "lenis/react";
 import { Link, useRoute } from "wouter";
 import {
   ArrowLeft,
@@ -17,7 +19,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { PROJECTS, getProjectDetails } from "@/data/projects";
-import { PORTFOLIO_SCROLL_POSITION_KEY } from "@/lib/scroll-restoration";
+import { consumeCaseStudyOrigin } from "@/lib/caseStudyTransition";
 import { cn } from "@/lib/utils";
 import NotFound from "@/pages/not-found";
 import {
@@ -33,15 +35,6 @@ interface OutlineItem {
   label: string;
 }
 
-function DevMissingHint({ label }: { label: string }) {
-  if (!import.meta.env.DEV) return null;
-  return (
-    <div className="rounded-xl border border-dashed border-border/70 bg-secondary/20 px-4 py-3 text-xs font-mono text-muted-foreground">
-      missing: {label}
-    </div>
-  );
-}
-
 export default function ProjectCaseStudy() {
   const [, params] = useRoute("/projects/:slug");
   const slug = params?.slug ?? "";
@@ -49,6 +42,9 @@ export default function ProjectCaseStudy() {
 
   const [activeSection, setActiveSection] = useState<string>("");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const lenis = useLenis();
+  const [entryOrigin] = useState(() => consumeCaseStudyOrigin());
 
   const info = project?.info;
 
@@ -107,13 +103,17 @@ export default function ProjectCaseStudy() {
     info?.nextSteps,
   ]);
 
-  // Keep the document metadata aligned with the active client-side route.
+  // Reset scroll immediately on route change (synced with Lenis to avoid momentum fight).
   useEffect(() => {
-    const savedPosition =
-      window.history.state?.[PORTFOLIO_SCROLL_POSITION_KEY];
-    if (typeof savedPosition !== "number") {
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true });
+    } else {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
+  }, [slug, lenis]);
+
+  // Keep the document metadata aligned with the active client-side route.
+  useEffect(() => {
     const descriptionMeta = document.querySelector<HTMLMetaElement>(
       'meta[name="description"]',
     );
@@ -205,8 +205,16 @@ export default function ProjectCaseStudy() {
   const activeLightbox =
     lightboxIndex !== null ? gallery[lightboxIndex] : undefined;
 
+  const clampedOrigin = useMemo(() => {
+    if (!entryOrigin || typeof window === "undefined") return "50% 32%";
+    const x = Math.min(Math.max(entryOrigin.x, 0), window.innerWidth);
+    const y = Math.min(Math.max(entryOrigin.y, 0), window.innerHeight);
+    return `${Math.round(x)}px ${Math.round(y)}px`;
+  }, [entryOrigin]);
+  const animateEntry = !prefersReducedMotion;
+
   return (
-    <div className="film-case-entry min-h-screen font-sans selection:bg-primary/30 selection:text-foreground">
+    <div className="min-h-screen font-sans selection:bg-primary/30 selection:text-foreground">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-primary-foreground focus:text-sm focus:font-medium"
@@ -215,10 +223,30 @@ export default function ProjectCaseStudy() {
       </a>
       <Navbar />
 
-      <main
-        id="main-content"
-        className="mx-auto max-w-6xl px-4 sm:px-6 pt-32 pb-24"
+      <motion.div
+        key={slug}
+        style={{
+          transformOrigin: clampedOrigin,
+          willChange: animateEntry ? "transform, opacity" : "auto",
+        }}
+        initial={
+          animateEntry
+            ? entryOrigin
+              ? { opacity: 0, scale: 0.86 }
+              : { opacity: 0, scale: 0.96 }
+            : false
+        }
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{
+          duration: entryOrigin ? 0.34 : 0.24,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className="bg-background"
       >
+        <main
+          id="main-content"
+          className="mx-auto max-w-6xl px-4 sm:px-6 pt-32 pb-24"
+        >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Main Content */}
           <div className="lg:col-span-9 max-w-4xl">
@@ -344,25 +372,21 @@ export default function ProjectCaseStudy() {
                 />
               </div>
             ) : project.media?.cover ? (
-              <div className="mb-10 aspect-video w-full">
+              <div className="mb-10 w-full">
                 <img
                   src={project.media.cover}
                   alt={`${project.title} cover`}
                   decoding="async"
                   width={1200}
                   height={675}
-                  className="w-full h-full object-cover rounded-xl border border-border"
+                  className="w-full h-auto object-contain rounded-xl border border-border bg-card/40"
                 />
               </div>
-            ) : (
-              <div className="mb-8">
-                <DevMissingHint label="cover screenshot or demo video" />
-              </div>
-            )}
+            ) : null}
 
             <div className="space-y-8">
               {/* Overview */}
-              {overviewText ? (
+              {overviewText && (
                 <section
                   id="overview"
                   className="surface p-6 md:p-8 scroll-mt-24"
@@ -370,12 +394,10 @@ export default function ProjectCaseStudy() {
                   <h2 className="type-eyebrow mb-3">Overview</h2>
                   <p className="type-body text-foreground/85">{overviewText}</p>
                 </section>
-              ) : (
-                <DevMissingHint label="overview" />
               )}
 
               {/* Key Features */}
-              {featuresList && featuresList.length > 0 ? (
+              {featuresList && featuresList.length > 0 && (
                 <section
                   id="features"
                   className="surface p-6 md:p-8 scroll-mt-24"
@@ -402,12 +424,10 @@ export default function ProjectCaseStudy() {
                     ))}
                   </ul>
                 </section>
-              ) : (
-                <DevMissingHint label="features" />
               )}
 
               {/* Architecture */}
-              {hasArchitecture ? (
+              {hasArchitecture && (
                 <section
                   id="architecture"
                   className="surface p-6 md:p-8 scroll-mt-24"
@@ -418,7 +438,7 @@ export default function ProjectCaseStudy() {
                       {info.architecture.description}
                     </p>
                   )}
-                  {architectureDiagram ? (
+                  {architectureDiagram && (
                     <img
                       src={architectureDiagram}
                       alt={`${project.title} system architecture diagram`}
@@ -428,16 +448,12 @@ export default function ProjectCaseStudy() {
                       height={675}
                       className="w-full rounded-xl border border-border bg-card"
                     />
-                  ) : (
-                    <DevMissingHint label="architecture diagram (public/diagrams/)" />
                   )}
                 </section>
-              ) : (
-                <DevMissingHint label="architecture" />
               )}
 
               {/* Challenges & Solutions */}
-              {info?.challenges && info.challenges.length > 0 ? (
+              {info?.challenges && info.challenges.length > 0 && (
                 <section
                   id="challenges"
                   className="surface p-6 md:p-8 scroll-mt-24"
@@ -467,8 +483,6 @@ export default function ProjectCaseStudy() {
                     ))}
                   </div>
                 </section>
-              ) : (
-                <DevMissingHint label="challenges" />
               )}
 
               {/* Decisions */}
@@ -548,7 +562,7 @@ export default function ProjectCaseStudy() {
               )}
 
               {/* Gallery */}
-              {gallery.length > 0 ? (
+              {gallery.length > 0 && (
                 <section
                   id="gallery"
                   className="surface p-6 md:p-8 scroll-mt-24"
@@ -569,7 +583,7 @@ export default function ProjectCaseStudy() {
                           decoding="async"
                           width={800}
                           height={450}
-                          className="w-full aspect-video object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                          className="w-full h-auto object-contain bg-card/40"
                         />
                         {img.caption && (
                           <p className="px-3 py-2 text-xs text-muted-foreground">
@@ -580,8 +594,6 @@ export default function ProjectCaseStudy() {
                     ))}
                   </div>
                 </section>
-              ) : (
-                <DevMissingHint label="gallery screenshots" />
               )}
 
               {/* Timeline */}
@@ -774,7 +786,8 @@ export default function ProjectCaseStudy() {
         </DialogContent>
       </Dialog>
 
-      <Footer />
+        <Footer />
+      </motion.div>
     </div>
   );
 }

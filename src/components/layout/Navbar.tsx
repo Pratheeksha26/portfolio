@@ -178,7 +178,7 @@ export function Navbar() {
               className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-border bg-card/60 text-xs font-mono text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
             >
               <span>Search</span>
-              <kbd className="text-[11px] text-foreground/80">⌘K</kbd>
+              <kbd className="text-[11px] text-foreground/80">Ctrl+K</kbd>
             </button>
 
             <a
@@ -253,7 +253,7 @@ export function Navbar() {
                   }}
                 >
                   <span>Command palette</span>
-                  <kbd className="text-xs font-mono text-muted-foreground">⌘K</kbd>
+                  <kbd className="text-xs font-mono text-muted-foreground">Ctrl+K</kbd>
                 </Button>
                 <a
                   href="/resume.pdf"
