@@ -94,7 +94,7 @@ function createRobotModel(source: THREE.Group): {
   const newspaperPaper = new THREE.Color("#efe7d6");
   const newspaperInk = new THREE.Color("#231e18");
   const newspaperCrimson = new THREE.Color("#8b231d");
-  const antennaTipColor = new THREE.Color("#292e2b");
+  const antennaTipColor = new THREE.Color("#8b231d");
   const antennaBlack = new THREE.Color("#000000");
   const eyeWhite = new THREE.Color("#ffffff");
 
