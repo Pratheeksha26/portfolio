@@ -47,6 +47,7 @@ PORTFOLIO_UPGRADE_PROMPT.md
 ai-robot/
 
 # Local tooling and notes
+.a11y-history/
 .playwright-mcp/
 AGENT PROMPT.md
 CHANGELOG_AGENT.md
