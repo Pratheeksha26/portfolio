@@ -11,9 +11,11 @@ export function About() {
       <RobotDock className="dock-about" />
       <div className="portfolio-copy reveal">
         <p className="portfolio-eyebrow">01 / A little about me</p>
-        <h2 id="about-title" className="portfolio-heading">
-          Engineering ML systems <em>end to end.</em>
-        </h2>
+        <div className="about-ribbon-wrap">
+          <h2 id="about-title" className="portfolio-heading about-heading-ribbon">
+            Engineering ML systems <em>end to end.</em>
+          </h2>
+        </div>
         <div className="about-copy">
           <p>
             I&apos;m an AI/ML engineer and MCA student in Mangalore, focused on

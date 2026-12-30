@@ -28,7 +28,7 @@ export function RobotBubbleControl() {
           className="max-w-[240px] rounded-2xl border border-primary/40 bg-card/95 backdrop-blur-md px-3.5 py-2.5 text-xs text-foreground shadow-lg"
         >
           Hi, I&apos;m just here for the ride. Try{" "}
-          <kbd className="font-mono text-primary">⌘K</kbd>.
+          <kbd className="font-mono text-primary">Ctrl+K</kbd>.
         </div>
       )}
 

@@ -20,31 +20,35 @@ export function HackathonsSection() {
       <div className="hackathon-grid">
         {HACKATHONS.map((item, index) => (
           <article className="hackathon-card reveal" key={item.projectTitle}>
-            <span className="hackathon-index">0{index + 1}</span>
-            <p className="portfolio-eyebrow">
-              {item.result}
-              {item.year ? ` · ${item.year}` : ""}
-            </p>
-            <h3>{item.projectTitle}</h3>
-            <p className="hackathon-event">
-              {item.name} · {item.organizer}
-            </p>
-            <p>{item.summary}</p>
-            <div className="project-tags">
-              {item.highlights.map((highlight) => (
-                <span key={highlight}>{highlight}</span>
-              ))}
+            <div className="hackathon-card-inner">
+              <div className="hackathon-card-head">
+                <span className="hackathon-index">0{index + 1}</span>
+                <p className="portfolio-eyebrow">
+                  {item.result}
+                  {item.year ? ` · ${item.year}` : ""}
+                </p>
+              </div>
+              <h3>{item.projectTitle}</h3>
+              <p className="hackathon-event">
+                {item.name} · {item.organizer}
+              </p>
+              <p className="hackathon-summary">{item.summary}</p>
+              <div className="project-tags">
+                {item.highlights.map((highlight) => (
+                  <span key={highlight}>{highlight}</span>
+                ))}
+              </div>
+              {item.link && (
+                <a
+                  className="text-link"
+                  href={item.link}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  View project <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
             </div>
-            {item.link && (
-              <a
-                className="text-link"
-                href={item.link}
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                View project <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            )}
           </article>
         ))}
       </div>

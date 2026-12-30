@@ -16,11 +16,7 @@ const SECTION_IDS = [
   "certificates",
   "contact",
 ];
-const EMPHASIZED_SECTIONS = new Set([
-  "education",
-  "hackathons",
-  "certificates",
-]);
+const VISIBLE_PARTICLE_SECTIONS = new Set(["about", "skills", "contact"]);
 
 interface BrainNetwork {
   nodes: [number, number, number][];
@@ -346,7 +342,7 @@ export function MorphingField({ tier }: MorphingFieldProps) {
       size: tier === "full" ? 0.048 : 0.055,
       vertexColors: true,
       transparent: true,
-      opacity: 0.4,
+      opacity: 0,
       depthWrite: false,
       sizeAttenuation: true,
     });
@@ -377,6 +373,18 @@ export function MorphingField({ tier }: MorphingFieldProps) {
       }
     });
 
+    const activeSection = SECTION_IDS[activeIndex];
+    const isVisibleSection = VISIBLE_PARTICLE_SECTIONS.has(activeSection);
+
+    if (!isVisibleSection) {
+      material.opacity = THREE.MathUtils.damp(material.opacity, 0, 5, delta);
+      if (material.opacity < 0.01) {
+        points.visible = false;
+      }
+      return;
+    }
+
+    points.visible = true;
     const position = geometry.getAttribute("position") as THREE.BufferAttribute;
     const current = position.array as Float32Array;
     const target = targets[activeIndex];
@@ -385,12 +393,8 @@ export function MorphingField({ tier }: MorphingFieldProps) {
       current[index] += (target[index] - current[index]) * mix;
     }
     position.needsUpdate = true;
-    const activeSection = SECTION_IDS[activeIndex];
     const pointerX = scrollState.pointerX;
     const pointerY = scrollState.pointerY;
-    const isFlat =
-      SECTION_IDS[activeIndex] === "manifesto" ||
-      SECTION_IDS[activeIndex] === "projects";
     let robotCenterX = 0;
     let hasVisibleDock = false;
     const activeDock =
@@ -409,30 +413,27 @@ export function MorphingField({ tier }: MorphingFieldProps) {
     }
     points.position.x = THREE.MathUtils.damp(
       points.position.x,
-      hasVisibleDock && !isFlat ? robotCenterX * (viewport.width / 2) : 0,
+      hasVisibleDock ? robotCenterX * (viewport.width / 2) : 0,
       3,
       delta,
     );
-    const emphasized = EMPHASIZED_SECTIONS.has(activeSection);
     points.scale.setScalar(
       THREE.MathUtils.damp(
         points.scale.x,
-        emphasized ? 1 + Math.sin(state.clock.elapsedTime * 0.65) * 0.025 : 1,
+        1 + Math.sin(state.clock.elapsedTime * 0.65) * 0.02,
         2,
         delta,
       ),
     );
-    if (activeIndex === 0 || activeIndex === SECTION_IDS.length - 1) {
+    if (activeSection === "contact") {
       points.rotation.y = THREE.MathUtils.damp(
         points.rotation.y,
         pointerX * 0.4,
         3,
         delta,
       );
-    } else if (isFlat) {
-      points.rotation.y = THREE.MathUtils.damp(points.rotation.y, 0, 3, delta);
     } else {
-      points.rotation.y += delta * (emphasized ? 0.16 : 0.09);
+      points.rotation.y += delta * 0.1;
     }
     points.rotation.x = THREE.MathUtils.damp(
       points.rotation.x,
@@ -442,8 +443,8 @@ export function MorphingField({ tier }: MorphingFieldProps) {
     );
     material.opacity = THREE.MathUtils.damp(
       material.opacity,
-      hasVisibleDock ? 0.9 : emphasized ? 0.68 : 0.4,
-      2,
+      hasVisibleDock ? 0.9 : 0.58,
+      2.5,
       delta,
     );
   });
