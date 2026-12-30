@@ -40,71 +40,58 @@ export function HomeContent() {
   );
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.08 },
-    );
+    const slideSelector =
+      "#about, #experience, #skills, #education, #hackathons, #certificates, #contact";
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
-    const observeReveals = (root: ParentNode) => {
-      root.querySelectorAll<HTMLElement>(".reveal").forEach((element) => {
-        observer.observe(element);
+    const getSections = () =>
+      Array.from(document.querySelectorAll<HTMLElement>(slideSelector));
+
+    if (prefersReduced) {
+      getSections().forEach((el) => {
+        el.style.setProperty("--sec-p", "1");
+        el.style.setProperty("--sec-inv", "0");
       });
-    };
-    observeReveals(document);
+      return;
+    }
 
-    const mutations = new MutationObserver((records) => {
-      for (const record of records) {
-        record.addedNodes.forEach((node) => {
-          if (node instanceof HTMLElement) {
-            if (node.matches(".reveal")) observer.observe(node);
-            observeReveals(node);
-          }
-        });
-      }
-      scheduleSectionUpdate();
-    });
-    const main = document.querySelector(".portfolio-main");
-    if (main) mutations.observe(main, { childList: true, subtree: true });
-
-    let frame = 0;
-    const updateSections = () => {
-      frame = 0;
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
       const vh = window.innerHeight || 1;
-      const startY = vh * 0.94;
+      const startY = vh * 0.96;
       const endY = vh * 0.28;
       const span = Math.max(startY - endY, 1);
 
-      document
-        .querySelectorAll<HTMLElement>("[data-portfolio-section]")
-        .forEach((section) => {
-          const top = section.getBoundingClientRect().top;
-          const raw = Math.min(Math.max((startY - top) / span, 0), 1);
-          const smooth = raw * raw * (3 - 2 * raw);
-          section.style.setProperty("--sec-p", smooth.toFixed(4));
-          section.style.setProperty("--sec-inv", (1 - smooth).toFixed(4));
-        });
+      getSections().forEach((el) => {
+        const top = el.getBoundingClientRect().top;
+        const raw = Math.min(Math.max((startY - top) / span, 0), 1);
+        // Smoothstep easing for silky scroll-linked glide
+        const smooth = raw * raw * (3 - 2 * raw);
+        el.style.setProperty("--sec-p", smooth.toFixed(4));
+        el.style.setProperty("--sec-inv", (1 - smooth).toFixed(4));
+      });
     };
 
-    const scheduleSectionUpdate = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(updateSections);
+    const schedule = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(update);
     };
 
-    updateSections();
-    window.addEventListener("scroll", scheduleSectionUpdate, { passive: true });
-    window.addEventListener("resize", scheduleSectionUpdate, { passive: true });
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+
+    const main = document.querySelector(".portfolio-main");
+    const mutations = new MutationObserver(() => schedule());
+    if (main) mutations.observe(main, { childList: true, subtree: true });
 
     return () => {
-      if (frame) window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", scheduleSectionUpdate);
-      window.removeEventListener("resize", scheduleSectionUpdate);
-      observer.disconnect();
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
       mutations.disconnect();
     };
   }, []);

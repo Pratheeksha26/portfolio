@@ -9,6 +9,7 @@ export function Manifesto({ manifestoText }: { manifestoText: string }) {
         data-portfolio-section
         aria-label="My approach"
       >
+        <div className="manifesto-journal-backdrop" aria-hidden="true" />
         <div className="manifesto-inner reveal">
           <p className="portfolio-eyebrow">The way I think about building</p>
           <p className="manifesto-copy">

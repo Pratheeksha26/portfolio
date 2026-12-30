@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useLocation } from "wouter";
 import {
   motion,
   useReducedMotion,
@@ -8,19 +9,44 @@ import {
 import { ArrowUpRight, Github } from "lucide-react";
 import { PROJECT_INFO } from "@/data/projectinfo";
 import { PROJECTS } from "@/data/projects";
+import { setCaseStudyOrigin } from "@/lib/caseStudyTransition";
 import { cleanUserText } from "@/lib/text";
+
+const preloadCaseStudy = () => {
+  void import("@/pages/ProjectCaseStudy");
+};
 
 export function ProjectsSection({
   includeProjectDetails,
 }: {
   includeProjectDetails: boolean;
 }) {
+  const [, setLocation] = useLocation();
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const reelRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [scrollDistance, setScrollDistance] = useState(0);
   const prefersReducedMotion = useReducedMotion();
   const reducedMotion = prefersReducedMotion === true;
+
+  const handleCaseStudyClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    slug: string,
+  ) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    event.preventDefault();
+    setCaseStudyOrigin(event.currentTarget);
+    setLocation(`/projects/${slug}`);
+  };
   const { scrollYProgress } = useScroll({
     target: scrollAreaRef,
     offset: ["start start", "end end"],
@@ -142,7 +168,14 @@ export function ProjectsSection({
                           Live <ArrowUpRight size={14} aria-hidden="true" />
                         </a>
                       )}
-                      <a href={`/projects/${project.slug}`}>
+                      <a
+                        href={`/projects/${project.slug}`}
+                        onMouseEnter={preloadCaseStudy}
+                        onFocus={preloadCaseStudy}
+                        onClick={(event) =>
+                          handleCaseStudyClick(event, project.slug)
+                        }
+                      >
                         Case study <ArrowUpRight size={14} aria-hidden="true" />
                       </a>
                     </div>
@@ -177,6 +210,11 @@ export function ProjectsSection({
                   href={`/projects/${project.slug}`}
                   className="project-cover-link"
                   aria-label={`Open ${project.title} case study`}
+                  onMouseEnter={preloadCaseStudy}
+                  onFocus={preloadCaseStudy}
+                  onClick={(event) =>
+                    handleCaseStudyClick(event, project.slug)
+                  }
                 >
                   {cover && (
                     <img
@@ -331,7 +369,14 @@ export function ProjectsSection({
                         <ArrowUpRight size={15} aria-hidden="true" />
                       </a>
                     )}
-                    <a href={`/projects/${project.slug}`}>
+                    <a
+                      href={`/projects/${project.slug}`}
+                      onMouseEnter={preloadCaseStudy}
+                      onFocus={preloadCaseStudy}
+                      onClick={(event) =>
+                        handleCaseStudyClick(event, project.slug)
+                      }
+                    >
                       Case study <ArrowUpRight size={15} aria-hidden="true" />
                     </a>
                   </div>
