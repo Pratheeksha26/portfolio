@@ -94,6 +94,8 @@ function createRobotModel(source: THREE.Group): {
   const newspaperPaper = new THREE.Color("#efe7d6");
   const newspaperInk = new THREE.Color("#231e18");
   const newspaperCrimson = new THREE.Color("#8b231d");
+  const antennaTipColor = new THREE.Color("#292e2b");
+  const antennaBlack = new THREE.Color("#000000");
   const eyeWhite = new THREE.Color("#ffffff");
 
   model.traverse((object) => {
@@ -106,10 +108,14 @@ function createRobotModel(source: THREE.Group): {
         const objName = object.name.toLowerCase();
         const matName = material.name.toLowerCase();
         const isEye = objName.includes("eye") || matName.includes("eye");
+        const isAntennaTip =
+          objName.includes("antenna_light") || matName === "light";
+        const isAntennaStem =
+          objName.includes("antenna_antenna") || matName === "antenna";
+        const isAntennaHolder =
+          objName.includes("antenna_holder") || matName === "holder";
         const isAntennaBulb =
-          objName.includes("antenna") ||
           objName.includes("bulb") ||
-          matName.includes("antenna") ||
           matName.includes("bulb") ||
           matName.includes("glow") ||
           (!isEye &&
@@ -124,6 +130,17 @@ function createRobotModel(source: THREE.Group): {
           material.color.copy(eyeWhite);
           material.emissive.copy(eyeWhite);
           material.emissiveIntensity = 1;
+        } else if (isAntennaTip) {
+          material.map = null;
+          material.emissiveMap = null;
+          material.color.copy(antennaTipColor);
+          material.emissive.copy(antennaTipColor);
+          material.emissiveIntensity = 0.55;
+        } else if (isAntennaStem || isAntennaHolder) {
+          material.map = null;
+          material.emissiveMap = null;
+          material.color.copy(antennaBlack);
+          material.emissive.copy(antennaBlack);
         } else if (isAntennaBulb) {
           material.map = null;
           material.emissiveMap = null;
